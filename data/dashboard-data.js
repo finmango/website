@@ -1,11 +1,11 @@
 // Financial Health Barometer Data
-// Auto-generated: 2026-12-10T05:15:18.029Z
+// Auto-generated: 2026-12-11T05:15:31.355Z
 // Sources: BLS, FRED, Census Bureau, HUD, Harvard JCHS, Google Trends APIs
 
 const DASHBOARD_DATA = {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "meta": {
-    "generated": "2026-12-10T05:15:17.995Z",
+    "generated": "2026-12-11T05:15:31.315Z",
     "version": "2.5",
     "source": "BLS, FRED, Census Bureau, HUD, Harvard JCHS, Google Trends APIs",
     "update_frequency": "daily",
@@ -20,35 +20,35 @@ const DASHBOARD_DATA = {
       "trends": "Google Health Trends API (boost applied, all 51 states covered)"
     },
     "carried_forward": {},
-    "unemployment_observed": "2026-12-10",
+    "unemployment_observed": "2026-12-11",
     "trends_coverage": {
       "financial_anxiety": {
         "states_covered": 51,
         "states_total": 51,
         "complete": true,
-        "oldest_reading": "2026-12-05",
-        "newest_reading": "2026-12-10"
+        "oldest_reading": "2026-12-06",
+        "newest_reading": "2026-12-11"
       },
       "food_insecurity": {
         "states_covered": 51,
         "states_total": 51,
         "complete": true,
-        "oldest_reading": "2026-12-05",
-        "newest_reading": "2026-12-10"
+        "oldest_reading": "2026-12-06",
+        "newest_reading": "2026-12-11"
       },
       "housing_stress": {
         "states_covered": 51,
         "states_total": 51,
         "complete": true,
-        "oldest_reading": "2026-12-05",
-        "newest_reading": "2026-12-10"
+        "oldest_reading": "2026-12-06",
+        "newest_reading": "2026-12-11"
       },
       "affordability": {
         "states_covered": 51,
         "states_total": 51,
         "complete": true,
-        "oldest_reading": "2026-12-05",
-        "newest_reading": "2026-12-10"
+        "oldest_reading": "2026-12-06",
+        "newest_reading": "2026-12-11"
       }
     },
     "trends_run": {
@@ -268,47 +268,47 @@ const DASHBOARD_DATA = {
           },
           "IA": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KS": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KY": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "LA": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "ME": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MD": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MA": {
-            "value": 28,
-            "fetched": "2026-12-06",
+            "value": 99,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MI": {
             "value": 0,
-            "fetched": "2026-12-06",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MN": {
-            "value": 100,
-            "fetched": "2026-12-06",
+            "value": 0,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MS": {
@@ -524,48 +524,48 @@ const DASHBOARD_DATA = {
             "scheme": "per-term"
           },
           "IA": {
-            "value": 25,
-            "fetched": "2026-12-05",
+            "value": 37,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KS": {
-            "value": 21,
-            "fetched": "2026-12-05",
+            "value": 49,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KY": {
-            "value": 15,
-            "fetched": "2026-12-05",
+            "value": 26,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "LA": {
-            "value": 32,
-            "fetched": "2026-12-05",
+            "value": 30,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "ME": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MD": {
-            "value": 20,
-            "fetched": "2026-12-05",
+            "value": 42,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MA": {
-            "value": 21,
-            "fetched": "2026-12-06",
+            "value": 33,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MI": {
-            "value": 27,
-            "fetched": "2026-12-06",
+            "value": 37,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MN": {
-            "value": 20,
-            "fetched": "2026-12-06",
+            "value": 12,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MS": {
@@ -782,47 +782,47 @@ const DASHBOARD_DATA = {
           },
           "IA": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KS": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KY": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "LA": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "ME": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MD": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MA": {
             "value": 0,
-            "fetched": "2026-12-06",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MI": {
             "value": 0,
-            "fetched": "2026-12-06",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MN": {
             "value": 0,
-            "fetched": "2026-12-06",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MS": {
@@ -1038,48 +1038,48 @@ const DASHBOARD_DATA = {
             "scheme": "per-term"
           },
           "IA": {
-            "value": 14,
-            "fetched": "2026-12-05",
+            "value": 15,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KS": {
-            "value": 21,
-            "fetched": "2026-12-05",
+            "value": 19,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "KY": {
-            "value": 13,
-            "fetched": "2026-12-05",
+            "value": 12,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "LA": {
-            "value": 16,
-            "fetched": "2026-12-05",
+            "value": 27,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "ME": {
             "value": 0,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MD": {
             "value": 27,
-            "fetched": "2026-12-05",
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MA": {
-            "value": 29,
-            "fetched": "2026-12-06",
+            "value": 33,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MI": {
-            "value": 13,
-            "fetched": "2026-12-06",
+            "value": 17,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MN": {
-            "value": 13,
-            "fetched": "2026-12-06",
+            "value": 14,
+            "fetched": "2026-12-11",
             "scheme": "per-term"
           },
           "MS": {
@@ -1099,9 +1099,9 @@ const DASHBOARD_DATA = {
           }
         }
       },
-      "cursor": 15,
-      "updated": "2026-12-10",
-      "last_successful_fetch": "2026-12-10"
+      "cursor": 24,
+      "updated": "2026-12-11",
+      "last_successful_fetch": "2026-12-11"
     },
     "tier_estimates": {
       "note": "Author-assigned fallback bands, not measurements. Used only when a component has no live read and nothing to carry forward. states_scored counts how many states are affected in this reading.",
@@ -1246,15 +1246,15 @@ const DASHBOARD_DATA = {
       ]
     },
     "data_age": {
-      "oldest_observation": "2026-12-10",
+      "oldest_observation": "2026-12-11",
       "oldest_source": "unemployment",
       "age_days": 0
     },
-    "augmented_at": "2026-12-10T05:15:18.029Z"
+    "augmented_at": "2026-12-11T05:15:31.354Z"
   },
   "national": {
     "financial_anxiety": {
-      "value": 137.1,
+      "value": 136.9,
       "change": null,
       "change_coverage": {
         "states_with_change": 51,
@@ -1263,7 +1263,7 @@ const DASHBOARD_DATA = {
       "trend": "flat"
     },
     "food_insecurity": {
-      "value": 110.1,
+      "value": 107.9,
       "change": null,
       "change_coverage": {
         "states_with_change": 0,
@@ -1281,7 +1281,7 @@ const DASHBOARD_DATA = {
       "trend": "up"
     },
     "affordability": {
-      "value": 141.9,
+      "value": 140.9,
       "change": null,
       "change_coverage": {
         "states_with_change": 0,
@@ -1301,10 +1301,10 @@ const DASHBOARD_DATA = {
         "rank": 19
       },
       "food_insecurity": {
-        "value": 155,
+        "value": 152,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 4
+        "rank": 3
       },
       "housing_stress": {
         "value": 163,
@@ -1313,7 +1313,7 @@ const DASHBOARD_DATA = {
         "rank": 13
       },
       "affordability": {
-        "value": 170,
+        "value": 169,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 4
@@ -1321,10 +1321,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 15.2,
+        "poverty_rate": 14.8,
         "rent_burden_pct": 29.8,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1333,7 +1333,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 11.755328932578536,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.25,
         "trends_boost": {
           "financial_anxiety": {
@@ -1383,7 +1383,7 @@ const DASHBOARD_DATA = {
         "value": 94,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 36
+        "rank": 33
       },
       "housing_stress": {
         "value": 152,
@@ -1400,10 +1400,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4.3,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.3,
+        "poverty_rate": 10.4,
         "rent_burden_pct": 27.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1412,7 +1412,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 14.411520230045149,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.08,
         "trends_boost": {
           "financial_anxiety": {
@@ -1459,10 +1459,10 @@ const DASHBOARD_DATA = {
         "rank": 3
       },
       "food_insecurity": {
-        "value": 116,
+        "value": 117,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 21
+        "rank": 15
       },
       "housing_stress": {
         "value": 154,
@@ -1474,15 +1474,15 @@ const DASHBOARD_DATA = {
         "value": 149,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 21
+        "rank": 20
       },
       "metrics": {
         "unemployment_rate": 4.9,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.9,
+        "poverty_rate": 12,
         "rent_burden_pct": 32.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1491,7 +1491,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 5.930342470733654,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.1,
         "trends_boost": {
           "financial_anxiety": {
@@ -1538,10 +1538,10 @@ const DASHBOARD_DATA = {
         "rank": 15
       },
       "food_insecurity": {
-        "value": 152,
+        "value": 149,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 5
+        "rank": 6
       },
       "housing_stress": {
         "value": 148,
@@ -1550,7 +1550,7 @@ const DASHBOARD_DATA = {
         "rank": 28
       },
       "affordability": {
-        "value": 160,
+        "value": 158,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 12
@@ -1558,10 +1558,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.8,
         "unemployment_period": "2026-10",
-        "poverty_rate": 15.3,
+        "poverty_rate": 14.8,
         "rent_burden_pct": 27.8,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1570,7 +1570,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 12.477734853917507,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.22,
         "trends_boost": {
           "financial_anxiety": {
@@ -1617,7 +1617,7 @@ const DASHBOARD_DATA = {
         "rank": 2
       },
       "food_insecurity": {
-        "value": 117,
+        "value": 115,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 18
@@ -1632,15 +1632,15 @@ const DASHBOARD_DATA = {
         "value": 168,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 6
+        "rank": 5
       },
       "metrics": {
         "unemployment_rate": 5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.8,
+        "poverty_rate": 11.4,
         "rent_burden_pct": 32.9,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1649,7 +1649,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 6.043025555300628,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.12,
         "trends_boost": {
           "financial_anxiety": {
@@ -1696,10 +1696,10 @@ const DASHBOARD_DATA = {
         "rank": 26
       },
       "food_insecurity": {
-        "value": 94,
+        "value": 92,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 37
+        "rank": 36
       },
       "housing_stress": {
         "value": 142,
@@ -1708,7 +1708,7 @@ const DASHBOARD_DATA = {
         "rank": 34
       },
       "affordability": {
-        "value": 133,
+        "value": 132,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 36
@@ -1716,10 +1716,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.6,
+        "poverty_rate": 9.2,
         "rent_burden_pct": 30.9,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1728,7 +1728,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 3.4629773588572528,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.02,
         "trends_boost": {
           "financial_anxiety": {
@@ -1775,10 +1775,10 @@ const DASHBOARD_DATA = {
         "rank": 17
       },
       "food_insecurity": {
-        "value": 97,
+        "value": 92,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 31
+        "rank": 37
       },
       "housing_stress": {
         "value": 180,
@@ -1787,7 +1787,7 @@ const DASHBOARD_DATA = {
         "rank": 6
       },
       "affordability": {
-        "value": 157,
+        "value": 155,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 14
@@ -1795,10 +1795,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 5.1,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.1,
+        "poverty_rate": 9.2,
         "rent_burden_pct": 32.7,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1807,7 +1807,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 23.19654712287697,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.02,
         "trends_boost": {
           "financial_anxiety": {
@@ -1857,7 +1857,7 @@ const DASHBOARD_DATA = {
         "value": 86,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 43
+        "rank": 42
       },
       "housing_stress": {
         "value": 145,
@@ -1877,7 +1877,7 @@ const DASHBOARD_DATA = {
         "poverty_rate": 10.1,
         "rent_burden_pct": 30.3,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1886,7 +1886,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 13.374951341531983,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1,
         "trends_boost": {
           "financial_anxiety": {
@@ -1933,7 +1933,7 @@ const DASHBOARD_DATA = {
         "rank": 1
       },
       "food_insecurity": {
-        "value": 146,
+        "value": 141,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 8
@@ -1945,18 +1945,18 @@ const DASHBOARD_DATA = {
         "rank": 15
       },
       "affordability": {
-        "value": 153,
+        "value": 151,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 16
+        "rank": 18
       },
       "metrics": {
         "unemployment_rate": 5.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 16.4,
+        "poverty_rate": 15.8,
         "rent_burden_pct": 29.6,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -1965,7 +1965,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 0.3437427173153297,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.18,
         "trends_boost": {
           "financial_anxiety": {
@@ -2009,13 +2009,13 @@ const DASHBOARD_DATA = {
         "value": 165,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 6
+        "rank": 5
       },
       "food_insecurity": {
-        "value": 122,
+        "value": 116,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 14
+        "rank": 16
       },
       "housing_stress": {
         "value": 174,
@@ -2024,18 +2024,18 @@ const DASHBOARD_DATA = {
         "rank": 7
       },
       "affordability": {
-        "value": 163,
+        "value": 161,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 8
+        "rank": 9
       },
       "metrics": {
         "unemployment_rate": 4.3,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12.1,
+        "poverty_rate": 11.2,
         "rent_burden_pct": 35.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2044,7 +2044,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 4.008046456902123,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.15,
         "trends_boost": {
           "financial_anxiety": {
@@ -2091,10 +2091,10 @@ const DASHBOARD_DATA = {
         "rank": 32
       },
       "food_insecurity": {
-        "value": 122,
+        "value": 120,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 15
+        "rank": 13
       },
       "housing_stress": {
         "value": 156,
@@ -2106,15 +2106,15 @@ const DASHBOARD_DATA = {
         "value": 152,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 18
+        "rank": 16
       },
       "metrics": {
         "unemployment_rate": 3.3,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12.8,
+        "poverty_rate": 12.5,
         "rent_burden_pct": 31.4,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2123,7 +2123,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 9.833847575362565,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.1,
         "trends_boost": {
           "financial_anxiety": {
@@ -2170,10 +2170,10 @@ const DASHBOARD_DATA = {
         "rank": 30
       },
       "food_insecurity": {
-        "value": 102,
+        "value": 97,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 27
+        "rank": 29
       },
       "housing_stress": {
         "value": 197,
@@ -2182,18 +2182,18 @@ const DASHBOARD_DATA = {
         "rank": 1
       },
       "affordability": {
-        "value": 169,
+        "value": 167,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 5
+        "rank": 6
       },
       "metrics": {
         "unemployment_rate": 2.8,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10,
+        "poverty_rate": 9.3,
         "rent_burden_pct": 32.8,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2202,7 +2202,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 7.732914987174786,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.2,
         "trends_boost": {
           "financial_anxiety": {
@@ -2249,10 +2249,10 @@ const DASHBOARD_DATA = {
         "rank": 29
       },
       "food_insecurity": {
-        "value": 102,
+        "value": 97,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 28
+        "rank": 30
       },
       "housing_stress": {
         "value": 140,
@@ -2261,7 +2261,7 @@ const DASHBOARD_DATA = {
         "rank": 35
       },
       "affordability": {
-        "value": 135,
+        "value": 133,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 35
@@ -2269,10 +2269,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.7,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.4,
+        "poverty_rate": 9.7,
         "rent_burden_pct": 29.6,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2281,7 +2281,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 9.75056974855516,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.05,
         "trends_boost": {
           "financial_anxiety": {
@@ -2328,7 +2328,7 @@ const DASHBOARD_DATA = {
         "rank": 14
       },
       "food_insecurity": {
-        "value": 109,
+        "value": 108,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 25
@@ -2343,15 +2343,15 @@ const DASHBOARD_DATA = {
         "value": 152,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 19
+        "rank": 17
       },
       "metrics": {
         "unemployment_rate": 4.5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.5,
+        "poverty_rate": 11.4,
         "rent_burden_pct": 29.9,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2360,7 +2360,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 21.021615136909897,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.05,
         "trends_boost": {
           "financial_anxiety": {
@@ -2407,10 +2407,10 @@ const DASHBOARD_DATA = {
         "rank": 38
       },
       "food_insecurity": {
-        "value": 112,
+        "value": 110,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 23
+        "rank": 22
       },
       "housing_stress": {
         "value": 143,
@@ -2419,7 +2419,7 @@ const DASHBOARD_DATA = {
         "rank": 32
       },
       "affordability": {
-        "value": 141,
+        "value": 140,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 26
@@ -2427,10 +2427,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12.1,
+        "poverty_rate": 11.8,
         "rent_burden_pct": 29.3,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2439,7 +2439,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 16.13858643540516,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.04,
         "trends_boost": {
           "financial_anxiety": {
@@ -2486,10 +2486,10 @@ const DASHBOARD_DATA = {
         "rank": 45
       },
       "food_insecurity": {
-        "value": 95,
+        "value": 93,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 33
+        "rank": 34
       },
       "housing_stress": {
         "value": 115,
@@ -2498,7 +2498,7 @@ const DASHBOARD_DATA = {
         "rank": 48
       },
       "affordability": {
-        "value": 117,
+        "value": 116,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 44
@@ -2506,10 +2506,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.3,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.2,
+        "poverty_rate": 10.9,
         "rent_burden_pct": 28.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2518,7 +2518,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 12.617265232635265,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.92,
         "trends_boost": {
           "financial_anxiety": {
@@ -2565,10 +2565,10 @@ const DASHBOARD_DATA = {
         "rank": 35
       },
       "food_insecurity": {
-        "value": 100,
+        "value": 97,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 29
+        "rank": 31
       },
       "housing_stress": {
         "value": 129,
@@ -2577,7 +2577,7 @@ const DASHBOARD_DATA = {
         "rank": 46
       },
       "affordability": {
-        "value": 127,
+        "value": 126,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 39
@@ -2585,10 +2585,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.9,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.9,
+        "poverty_rate": 10.3,
         "rent_burden_pct": 27.1,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2597,7 +2597,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.621130347421794,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1,
         "trends_boost": {
           "financial_anxiety": {
@@ -2641,13 +2641,13 @@ const DASHBOARD_DATA = {
         "value": 165,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 7
+        "rank": 6
       },
       "food_insecurity": {
-        "value": 149,
+        "value": 151,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 7
+        "rank": 5
       },
       "housing_stress": {
         "value": 156,
@@ -2656,18 +2656,18 @@ const DASHBOARD_DATA = {
         "rank": 17
       },
       "affordability": {
-        "value": 163,
+        "value": 164,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 9
+        "rank": 8
       },
       "metrics": {
         "unemployment_rate": 4.6,
         "unemployment_period": "2026-10",
-        "poverty_rate": 15.4,
+        "poverty_rate": 15.7,
         "rent_burden_pct": 28.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2676,7 +2676,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.831243141558243,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.18,
         "trends_boost": {
           "financial_anxiety": {
@@ -2720,7 +2720,7 @@ const DASHBOARD_DATA = {
         "value": 165,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 8
+        "rank": 7
       },
       "food_insecurity": {
         "value": 160,
@@ -2744,10 +2744,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.9,
         "unemployment_period": "2026-10",
-        "poverty_rate": 18.6,
+        "poverty_rate": 17.8,
         "rent_burden_pct": 31.7,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2756,7 +2756,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 8.470621310092774,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.3,
         "trends_boost": {
           "financial_anxiety": {
@@ -2803,7 +2803,7 @@ const DASHBOARD_DATA = {
         "rank": 43
       },
       "food_insecurity": {
-        "value": 84,
+        "value": 81,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 44
@@ -2815,18 +2815,18 @@ const DASHBOARD_DATA = {
         "rank": 40
       },
       "affordability": {
-        "value": 116,
+        "value": 115,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 45
+        "rank": 46
       },
       "metrics": {
         "unemployment_rate": 3.3,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.6,
+        "poverty_rate": 10,
         "rent_burden_pct": 29.7,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2835,7 +2835,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.629588540477037,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.95,
         "trends_boost": {
           "financial_anxiety": {
@@ -2882,10 +2882,10 @@ const DASHBOARD_DATA = {
         "rank": 36
       },
       "food_insecurity": {
-        "value": 90,
+        "value": 93,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 41
+        "rank": 35
       },
       "housing_stress": {
         "value": 152,
@@ -2894,18 +2894,18 @@ const DASHBOARD_DATA = {
         "rank": 21
       },
       "affordability": {
-        "value": 137,
+        "value": 138,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 34
+        "rank": 31
       },
       "metrics": {
         "unemployment_rate": 3.8,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.2,
+        "poverty_rate": 9.7,
         "rent_burden_pct": 31,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2914,7 +2914,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 10.221205186880244,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1,
         "trends_boost": {
           "financial_anxiety": {
@@ -2961,10 +2961,10 @@ const DASHBOARD_DATA = {
         "rank": 23
       },
       "food_insecurity": {
-        "value": 95,
+        "value": 96,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 34
+        "rank": 32
       },
       "housing_stress": {
         "value": 168,
@@ -2976,15 +2976,15 @@ const DASHBOARD_DATA = {
         "value": 149,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 22
+        "rank": 21
       },
       "metrics": {
         "unemployment_rate": 4.2,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.8,
+        "poverty_rate": 9.9,
         "rent_burden_pct": 31.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -2993,7 +2993,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 14.036532029843073,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.02,
         "trends_boost": {
           "financial_anxiety": {
@@ -3037,13 +3037,13 @@ const DASHBOARD_DATA = {
         "value": 159,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 12
+        "rank": 11
       },
       "food_insecurity": {
-        "value": 124,
+        "value": 119,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 13
+        "rank": 14
       },
       "housing_stress": {
         "value": 159,
@@ -3052,7 +3052,7 @@ const DASHBOARD_DATA = {
         "rank": 14
       },
       "affordability": {
-        "value": 155,
+        "value": 153,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 15
@@ -3060,10 +3060,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 13.4,
+        "poverty_rate": 12.6,
         "rent_burden_pct": 30.9,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3072,7 +3072,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 16.943534782177235,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.08,
         "trends_boost": {
           "financial_anxiety": {
@@ -3113,16 +3113,16 @@ const DASHBOARD_DATA = {
       "name": "Minnesota",
       "abbr": "MN",
       "financial_anxiety": {
-        "value": 167,
+        "value": 157,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 5
+        "rank": 13
       },
       "food_insecurity": {
-        "value": 100,
+        "value": 98,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 30
+        "rank": 27
       },
       "housing_stress": {
         "value": 149,
@@ -3134,15 +3134,15 @@ const DASHBOARD_DATA = {
         "value": 139,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 30
+        "rank": 28
       },
       "metrics": {
         "unemployment_rate": 4.6,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.3,
+        "poverty_rate": 9,
         "rent_burden_pct": 29.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3151,11 +3151,11 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 10.634977578475329,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.12,
         "trends_boost": {
           "financial_anxiety": {
-            "value": 10,
+            "value": 0,
             "applied": true
           },
           "food_insecurity": {
@@ -3195,7 +3195,7 @@ const DASHBOARD_DATA = {
         "value": 160,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 11
+        "rank": 10
       },
       "food_insecurity": {
         "value": 160,
@@ -3219,10 +3219,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 17.8,
+        "poverty_rate": 18,
         "rent_burden_pct": 31.7,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3231,7 +3231,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.423185970807518,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.35,
         "trends_boost": {
           "financial_anxiety": {
@@ -3278,10 +3278,10 @@ const DASHBOARD_DATA = {
         "rank": 33
       },
       "food_insecurity": {
-        "value": 113,
+        "value": 109,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 22
+        "rank": 23
       },
       "housing_stress": {
         "value": 138,
@@ -3290,18 +3290,18 @@ const DASHBOARD_DATA = {
         "rank": 39
       },
       "affordability": {
-        "value": 138,
+        "value": 136,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 31
+        "rank": 34
       },
       "metrics": {
         "unemployment_rate": 3.6,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12.2,
+        "poverty_rate": 11.6,
         "rent_burden_pct": 28,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3310,7 +3310,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.136397830304476,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.05,
         "trends_boost": {
           "financial_anxiety": {
@@ -3357,10 +3357,10 @@ const DASHBOARD_DATA = {
         "rank": 42
       },
       "food_insecurity": {
-        "value": 87,
+        "value": 90,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 42
+        "rank": 40
       },
       "housing_stress": {
         "value": 133,
@@ -3369,18 +3369,18 @@ const DASHBOARD_DATA = {
         "rank": 43
       },
       "affordability": {
-        "value": 115,
+        "value": 116,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 46
+        "rank": 45
       },
       "metrics": {
         "unemployment_rate": 3.1,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.4,
+        "poverty_rate": 10.9,
         "rent_burden_pct": 29.4,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3389,7 +3389,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 11.609334952111166,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1,
         "trends_boost": {
           "financial_anxiety": {
@@ -3436,10 +3436,10 @@ const DASHBOARD_DATA = {
         "rank": 47
       },
       "food_insecurity": {
-        "value": 84,
+        "value": 80,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 45
+        "rank": 46
       },
       "housing_stress": {
         "value": 119,
@@ -3448,7 +3448,7 @@ const DASHBOARD_DATA = {
         "rank": 47
       },
       "affordability": {
-        "value": 115,
+        "value": 113,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 47
@@ -3456,10 +3456,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 2.8,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.6,
+        "poverty_rate": 9.9,
         "rent_burden_pct": 27.6,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3468,7 +3468,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 12.588498698993478,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.95,
         "trends_boost": {
           "financial_anxiety": {
@@ -3512,10 +3512,10 @@ const DASHBOARD_DATA = {
         "value": 159,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 13
+        "rank": 12
       },
       "food_insecurity": {
-        "value": 117,
+        "value": 115,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 19
@@ -3527,7 +3527,7 @@ const DASHBOARD_DATA = {
         "rank": 36
       },
       "affordability": {
-        "value": 141,
+        "value": 140,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 27
@@ -3535,10 +3535,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4.7,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.8,
+        "poverty_rate": 11.5,
         "rent_burden_pct": 31.7,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3547,7 +3547,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": -1.6000411586150196,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.12,
         "trends_boost": {
           "financial_anxiety": {
@@ -3594,7 +3594,7 @@ const DASHBOARD_DATA = {
         "rank": 49
       },
       "food_insecurity": {
-        "value": 61,
+        "value": 56,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 51
@@ -3606,7 +3606,7 @@ const DASHBOARD_DATA = {
         "rank": 44
       },
       "affordability": {
-        "value": 104,
+        "value": 102,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 48
@@ -3614,10 +3614,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 2.5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 7.3,
+        "poverty_rate": 6.4,
         "rent_burden_pct": 29.4,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3626,7 +3626,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.063895538077679,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.88,
         "trends_boost": {
           "financial_anxiety": {
@@ -3673,7 +3673,7 @@ const DASHBOARD_DATA = {
         "rank": 27
       },
       "food_insecurity": {
-        "value": 94,
+        "value": 92,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 38
@@ -3685,7 +3685,7 @@ const DASHBOARD_DATA = {
         "rank": 5
       },
       "affordability": {
-        "value": 158,
+        "value": 157,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 13
@@ -3693,10 +3693,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4.2,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.2,
+        "poverty_rate": 8.8,
         "rent_burden_pct": 31.6,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3705,7 +3705,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 22.064185814185823,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.05,
         "trends_boost": {
           "financial_anxiety": {
@@ -3752,10 +3752,10 @@ const DASHBOARD_DATA = {
         "rank": 4
       },
       "food_insecurity": {
-        "value": 151,
+        "value": 147,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 6
+        "rank": 7
       },
       "housing_stress": {
         "value": 151,
@@ -3764,18 +3764,18 @@ const DASHBOARD_DATA = {
         "rank": 23
       },
       "affordability": {
-        "value": 161,
+        "value": 159,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 10
+        "rank": 11
       },
       "metrics": {
         "unemployment_rate": 4.8,
         "unemployment_period": "2026-10",
-        "poverty_rate": 15.8,
+        "poverty_rate": 15.2,
         "rent_burden_pct": 29,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3784,7 +3784,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 11.073186998568035,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.18,
         "trends_boost": {
           "financial_anxiety": {
@@ -3828,10 +3828,10 @@ const DASHBOARD_DATA = {
         "value": 162,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 10
+        "rank": 9
       },
       "food_insecurity": {
-        "value": 135,
+        "value": 133,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 10
@@ -3843,7 +3843,7 @@ const DASHBOARD_DATA = {
         "rank": 2
       },
       "affordability": {
-        "value": 181,
+        "value": 180,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 2
@@ -3851,10 +3851,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4.2,
         "unemployment_period": "2026-10",
-        "poverty_rate": 14,
+        "poverty_rate": 13.7,
         "rent_burden_pct": 31.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3863,7 +3863,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 20.352317085376843,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.15,
         "trends_boost": {
           "financial_anxiety": {
@@ -3910,10 +3910,10 @@ const DASHBOARD_DATA = {
         "rank": 34
       },
       "food_insecurity": {
-        "value": 119,
+        "value": 115,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 17
+        "rank": 20
       },
       "housing_stress": {
         "value": 147,
@@ -3922,18 +3922,18 @@ const DASHBOARD_DATA = {
         "rank": 30
       },
       "affordability": {
-        "value": 146,
+        "value": 144,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 23
+        "rank": 24
       },
       "metrics": {
         "unemployment_rate": 3.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12.6,
+        "poverty_rate": 12.1,
         "rent_burden_pct": 30,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -3942,7 +3942,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 10.948234231146712,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.08,
         "trends_boost": {
           "financial_anxiety": {
@@ -3989,10 +3989,10 @@ const DASHBOARD_DATA = {
         "rank": 50
       },
       "food_insecurity": {
-        "value": 76,
+        "value": 70,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 49
+        "rank": 50
       },
       "housing_stress": {
         "value": 99,
@@ -4001,7 +4001,7 @@ const DASHBOARD_DATA = {
         "rank": 51
       },
       "affordability": {
-        "value": 90,
+        "value": 87,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 51
@@ -4009,10 +4009,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 2.2,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.8,
+        "poverty_rate": 9.5,
         "rent_burden_pct": 23.8,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4021,7 +4021,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 14.857070685808104,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.85,
         "trends_boost": {
           "financial_anxiety": {
@@ -4068,10 +4068,10 @@ const DASHBOARD_DATA = {
         "rank": 37
       },
       "food_insecurity": {
-        "value": 117,
+        "value": 115,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 20
+        "rank": 21
       },
       "housing_stress": {
         "value": 149,
@@ -4080,18 +4080,18 @@ const DASHBOARD_DATA = {
         "rank": 26
       },
       "affordability": {
-        "value": 146,
+        "value": 145,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 24
+        "rank": 23
       },
       "metrics": {
         "unemployment_rate": 3.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12.6,
+        "poverty_rate": 12.3,
         "rent_burden_pct": 29.3,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4100,7 +4100,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 18.071805843417792,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.06,
         "trends_boost": {
           "financial_anxiety": {
@@ -4147,7 +4147,7 @@ const DASHBOARD_DATA = {
         "rank": 20
       },
       "food_insecurity": {
-        "value": 141,
+        "value": 137,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 9
@@ -4159,18 +4159,18 @@ const DASHBOARD_DATA = {
         "rank": 37
       },
       "affordability": {
-        "value": 150,
+        "value": 148,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 20
+        "rank": 22
       },
       "metrics": {
         "unemployment_rate": 4.1,
         "unemployment_period": "2026-10",
-        "poverty_rate": 14.8,
+        "poverty_rate": 14.3,
         "rent_burden_pct": 28.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4179,7 +4179,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 10.225394026231664,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.15,
         "trends_boost": {
           "financial_anxiety": {
@@ -4226,7 +4226,7 @@ const DASHBOARD_DATA = {
         "rank": 18
       },
       "food_insecurity": {
-        "value": 110,
+        "value": 109,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 24
@@ -4238,7 +4238,7 @@ const DASHBOARD_DATA = {
         "rank": 33
       },
       "affordability": {
-        "value": 140,
+        "value": 139,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 29
@@ -4246,10 +4246,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4.9,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.7,
+        "poverty_rate": 11.6,
         "rent_burden_pct": 31.6,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4258,7 +4258,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 4.179163426765902,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.05,
         "trends_boost": {
           "financial_anxiety": {
@@ -4305,7 +4305,7 @@ const DASHBOARD_DATA = {
         "rank": 39
       },
       "food_insecurity": {
-        "value": 106,
+        "value": 104,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 26
@@ -4317,7 +4317,7 @@ const DASHBOARD_DATA = {
         "rank": 27
       },
       "affordability": {
-        "value": 142,
+        "value": 141,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 25
@@ -4325,10 +4325,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 11.6,
+        "poverty_rate": 11.2,
         "rent_burden_pct": 29.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4337,7 +4337,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 17.561947532377182,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.02,
         "trends_boost": {
           "financial_anxiety": {
@@ -4384,10 +4384,10 @@ const DASHBOARD_DATA = {
         "rank": 41
       },
       "food_insecurity": {
-        "value": 95,
+        "value": 85,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 35
+        "rank": 43
       },
       "housing_stress": {
         "value": 150,
@@ -4396,18 +4396,18 @@ const DASHBOARD_DATA = {
         "rank": 24
       },
       "affordability": {
-        "value": 128,
+        "value": 124,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 38
+        "rank": 41
       },
       "metrics": {
         "unemployment_rate": 3.5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 12,
+        "poverty_rate": 10.3,
         "rent_burden_pct": 29.8,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4416,7 +4416,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 17.849340110576065,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.98,
         "trends_boost": {
           "financial_anxiety": {
@@ -4463,7 +4463,7 @@ const DASHBOARD_DATA = {
         "rank": 21
       },
       "food_insecurity": {
-        "value": 131,
+        "value": 130,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 11
@@ -4475,18 +4475,18 @@ const DASHBOARD_DATA = {
         "rank": 12
       },
       "affordability": {
-        "value": 161,
+        "value": 160,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 11
+        "rank": 10
       },
       "metrics": {
         "unemployment_rate": 3.9,
         "unemployment_period": "2026-10",
-        "poverty_rate": 13.3,
+        "poverty_rate": 13.2,
         "rent_burden_pct": 31.3,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4495,7 +4495,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 12.937442054150894,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.15,
         "trends_boost": {
           "financial_anxiety": {
@@ -4542,10 +4542,10 @@ const DASHBOARD_DATA = {
         "rank": 51
       },
       "food_insecurity": {
-        "value": 77,
+        "value": 81,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 47
+        "rank": 45
       },
       "housing_stress": {
         "value": 105,
@@ -4554,7 +4554,7 @@ const DASHBOARD_DATA = {
         "rank": 50
       },
       "affordability": {
-        "value": 94,
+        "value": 95,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 50
@@ -4562,10 +4562,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 2,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.5,
+        "poverty_rate": 11.1,
         "rent_burden_pct": 28,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4574,7 +4574,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 10.373472236407574,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.88,
         "trends_boost": {
           "financial_anxiety": {
@@ -4621,7 +4621,7 @@ const DASHBOARD_DATA = {
         "rank": 28
       },
       "food_insecurity": {
-        "value": 127,
+        "value": 123,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 12
@@ -4633,18 +4633,18 @@ const DASHBOARD_DATA = {
         "rank": 19
       },
       "affordability": {
-        "value": 153,
+        "value": 151,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 17
+        "rank": 19
       },
       "metrics": {
         "unemployment_rate": 3.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 13.3,
+        "poverty_rate": 12.6,
         "rent_burden_pct": 30.1,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4653,7 +4653,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 11.779771538111032,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.12,
         "trends_boost": {
           "financial_anxiety": {
@@ -4700,10 +4700,10 @@ const DASHBOARD_DATA = {
         "rank": 16
       },
       "food_insecurity": {
-        "value": 121,
+        "value": 116,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 16
+        "rank": 17
       },
       "housing_stress": {
         "value": 137,
@@ -4712,18 +4712,18 @@ const DASHBOARD_DATA = {
         "rank": 41
       },
       "affordability": {
-        "value": 141,
+        "value": 139,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 28
+        "rank": 30
       },
       "metrics": {
         "unemployment_rate": 4.4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 13.4,
+        "poverty_rate": 12.7,
         "rent_burden_pct": 30.8,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4732,7 +4732,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 5.111454250306855,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.05,
         "trends_boost": {
           "financial_anxiety": {
@@ -4779,7 +4779,7 @@ const DASHBOARD_DATA = {
         "rank": 40
       },
       "food_insecurity": {
-        "value": 77,
+        "value": 78,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
         "rank": 48
@@ -4791,18 +4791,18 @@ const DASHBOARD_DATA = {
         "rank": 38
       },
       "affordability": {
-        "value": 124,
+        "value": 125,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 41
+        "rank": 40
       },
       "metrics": {
         "unemployment_rate": 3.5,
         "unemployment_period": "2026-10",
-        "poverty_rate": 8.4,
+        "poverty_rate": 8.5,
         "rent_burden_pct": 30.1,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4811,7 +4811,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 7.7560165139462285,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.02,
         "trends_boost": {
           "financial_anxiety": {
@@ -4861,7 +4861,7 @@ const DASHBOARD_DATA = {
         "value": 74,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 50
+        "rank": 49
       },
       "housing_stress": {
         "value": 130,
@@ -4878,10 +4878,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 2.6,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.3,
+        "poverty_rate": 9.2,
         "rent_burden_pct": 29.9,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4890,7 +4890,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 11.915097069666206,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.92,
         "trends_boost": {
           "financial_anxiety": {
@@ -4937,10 +4937,10 @@ const DASHBOARD_DATA = {
         "rank": 31
       },
       "food_insecurity": {
-        "value": 92,
+        "value": 90,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 39
+        "rank": 41
       },
       "housing_stress": {
         "value": 152,
@@ -4949,18 +4949,18 @@ const DASHBOARD_DATA = {
         "rank": 22
       },
       "affordability": {
-        "value": 138,
+        "value": 137,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 32
+        "rank": 33
       },
       "metrics": {
         "unemployment_rate": 3.6,
         "unemployment_period": "2026-10",
-        "poverty_rate": 9.8,
+        "poverty_rate": 9.5,
         "rent_burden_pct": 30.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -4969,7 +4969,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 15.603200656544935,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.98,
         "trends_boost": {
           "financial_anxiety": {
@@ -5016,10 +5016,10 @@ const DASHBOARD_DATA = {
         "rank": 24
       },
       "food_insecurity": {
-        "value": 97,
+        "value": 98,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 32
+        "rank": 28
       },
       "housing_stress": {
         "value": 148,
@@ -5031,15 +5031,15 @@ const DASHBOARD_DATA = {
         "value": 138,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 33
+        "rank": 32
       },
       "metrics": {
         "unemployment_rate": 4.7,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10,
+        "poverty_rate": 10.2,
         "rent_burden_pct": 30.3,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -5048,7 +5048,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 6.88791222557443,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.02,
         "trends_boost": {
           "financial_anxiety": {
@@ -5092,13 +5092,13 @@ const DASHBOARD_DATA = {
         "value": 165,
         "change": null,
         "change_basis": "year-over-year unemployment rate",
-        "rank": 9
+        "rank": 8
       },
       "food_insecurity": {
-        "value": 156,
+        "value": 152,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 3
+        "rank": 4
       },
       "housing_stress": {
         "value": 174,
@@ -5107,7 +5107,7 @@ const DASHBOARD_DATA = {
         "rank": 8
       },
       "affordability": {
-        "value": 167,
+        "value": 165,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 7
@@ -5115,10 +5115,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 4,
         "unemployment_period": "2026-10",
-        "poverty_rate": 16.2,
+        "poverty_rate": 15.6,
         "rent_burden_pct": 29.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -5127,7 +5127,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 17.7149178255373,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 1.28,
         "trends_boost": {
           "financial_anxiety": {
@@ -5177,7 +5177,7 @@ const DASHBOARD_DATA = {
         "value": 92,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 40
+        "rank": 39
       },
       "housing_stress": {
         "value": 134,
@@ -5189,15 +5189,15 @@ const DASHBOARD_DATA = {
         "value": 127,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
-        "rank": 40
+        "rank": 38
       },
       "metrics": {
         "unemployment_rate": 3.3,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10.3,
+        "poverty_rate": 10.2,
         "rent_burden_pct": 28.2,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -5206,7 +5206,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 19.07374770617199,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.95,
         "trends_boost": {
           "financial_anxiety": {
@@ -5253,10 +5253,10 @@ const DASHBOARD_DATA = {
         "rank": 46
       },
       "food_insecurity": {
-        "value": 81,
+        "value": 79,
         "change": null,
         "change_basis": "not available - SAIPE poverty data is annual",
-        "rank": 46
+        "rank": 47
       },
       "housing_stress": {
         "value": 113,
@@ -5265,7 +5265,7 @@ const DASHBOARD_DATA = {
         "rank": 49
       },
       "affordability": {
-        "value": 100,
+        "value": 99,
         "change": null,
         "change_basis": "not available - derived index, no independent change series",
         "rank": 49
@@ -5273,10 +5273,10 @@ const DASHBOARD_DATA = {
       "metrics": {
         "unemployment_rate": 3.1,
         "unemployment_period": "2026-10",
-        "poverty_rate": 10,
+        "poverty_rate": 9.7,
         "rent_burden_pct": 25.5,
         "rent_burden_source": "census_acs",
-        "rent_burden_pct_observed": "2026-12-10",
+        "rent_burden_pct_observed": "2026-12-11",
         "fair_market_rent_2br": null,
         "fair_market_rent_source": null,
         "fair_market_rent_2br_observed": null,
@@ -5285,7 +5285,7 @@ const DASHBOARD_DATA = {
         "fmr_score_source": "jchs_2025",
         "housing_price_change": 12.428756065004125,
         "housing_price_change_source": "FRED FHFA HPI",
-        "housing_price_change_observed": "2026-12-10",
+        "housing_price_change_observed": "2026-12-11",
         "regional_stress_multiplier": 0.95,
         "trends_boost": {
           "financial_anxiety": {
@@ -5328,23 +5328,23 @@ const DASHBOARD_DATA = {
       "financial_anxiety": [
         {
           "date": "2017-01-01",
-          "value": 50
+          "value": 51
         },
         {
           "date": "2017-02-01",
-          "value": 46
+          "value": 47
         },
         {
           "date": "2017-03-01",
-          "value": 47
+          "value": 48
         },
         {
           "date": "2017-04-01",
-          "value": 47
+          "value": 46
         },
         {
           "date": "2017-05-01",
-          "value": 47
+          "value": 46
         },
         {
           "date": "2017-06-01",
@@ -5356,23 +5356,23 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-08-01",
-          "value": 46
+          "value": 47
         },
         {
           "date": "2017-09-01",
-          "value": 49
+          "value": 48
         },
         {
           "date": "2017-10-01",
-          "value": 50
-        },
-        {
-          "date": "2017-11-01",
           "value": 49
         },
         {
+          "date": "2017-11-01",
+          "value": 48
+        },
+        {
           "date": "2017-12-01",
-          "value": 45
+          "value": 44
         },
         {
           "date": "2018-01-01",
@@ -5384,11 +5384,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-03-01",
-          "value": 44
+          "value": 45
         },
         {
           "date": "2018-04-01",
-          "value": 46
+          "value": 47
         },
         {
           "date": "2018-05-01",
@@ -5396,7 +5396,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-06-01",
-          "value": 43
+          "value": 44
         },
         {
           "date": "2018-07-01",
@@ -5408,7 +5408,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-09-01",
-          "value": 41
+          "value": 42
         },
         {
           "date": "2018-10-01",
@@ -5416,31 +5416,31 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-11-01",
-          "value": 45
-        },
-        {
-          "date": "2018-12-01",
           "value": 44
         },
         {
+          "date": "2018-12-01",
+          "value": 43
+        },
+        {
           "date": "2019-01-01",
-          "value": 46
+          "value": 45
         },
         {
           "date": "2019-02-01",
-          "value": 47
+          "value": 46
         },
         {
           "date": "2019-03-01",
-          "value": 50
-        },
-        {
-          "date": "2019-04-01",
           "value": 49
         },
         {
+          "date": "2019-04-01",
+          "value": 48
+        },
+        {
           "date": "2019-05-01",
-          "value": 47
+          "value": 48
         },
         {
           "date": "2019-06-01",
@@ -5452,7 +5452,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-08-01",
-          "value": 43
+          "value": 42
         },
         {
           "date": "2019-09-01",
@@ -5460,11 +5460,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-10-01",
-          "value": 48
+          "value": 47
         },
         {
           "date": "2019-11-01",
-          "value": 49
+          "value": 48
         },
         {
           "date": "2019-12-01",
@@ -5472,15 +5472,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2020-01-01",
-          "value": 47
+          "value": 48
         },
         {
           "date": "2020-02-01",
-          "value": 51
+          "value": 52
         },
         {
           "date": "2020-03-01",
-          "value": 53
+          "value": 52
         },
         {
           "date": "2020-04-01",
@@ -5492,11 +5492,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2020-06-01",
-          "value": 42
+          "value": 43
         },
         {
           "date": "2020-07-01",
-          "value": 39
+          "value": 40
         },
         {
           "date": "2020-08-01",
@@ -5504,7 +5504,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2020-09-01",
-          "value": 40
+          "value": 41
         },
         {
           "date": "2020-10-01",
@@ -5532,11 +5532,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-04-01",
-          "value": 47
+          "value": 46
         },
         {
           "date": "2021-05-01",
-          "value": 47
+          "value": 46
         },
         {
           "date": "2021-06-01",
@@ -5564,7 +5564,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-12-01",
-          "value": 45
+          "value": 44
         },
         {
           "date": "2022-01-01",
@@ -5580,15 +5580,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-04-01",
-          "value": 65
+          "value": 64
         },
         {
           "date": "2022-05-01",
-          "value": 67
+          "value": 66
         },
         {
           "date": "2022-06-01",
-          "value": 63
+          "value": 62
         },
         {
           "date": "2022-07-01",
@@ -5596,11 +5596,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-08-01",
-          "value": 50
+          "value": 51
         },
         {
           "date": "2022-09-01",
-          "value": 55
+          "value": 56
         },
         {
           "date": "2022-10-01",
@@ -5608,15 +5608,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-11-01",
-          "value": 65
-        },
-        {
-          "date": "2022-12-01",
           "value": 64
         },
         {
-          "date": "2023-01-01",
+          "date": "2022-12-01",
           "value": 63
+        },
+        {
+          "date": "2023-01-01",
+          "value": 64
         },
         {
           "date": "2023-02-01",
@@ -5624,7 +5624,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-03-01",
-          "value": 71
+          "value": 72
         },
         {
           "date": "2023-04-01",
@@ -5644,11 +5644,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-08-01",
-          "value": 55
+          "value": 56
         },
         {
           "date": "2023-09-01",
-          "value": 62
+          "value": 63
         },
         {
           "date": "2023-10-01",
@@ -5656,15 +5656,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-11-01",
-          "value": 84
+          "value": 85
         },
         {
           "date": "2023-12-01",
-          "value": 84
+          "value": 86
         },
         {
           "date": "2024-01-01",
-          "value": 81
+          "value": 83
         },
         {
           "date": "2024-02-01",
@@ -5676,7 +5676,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-04-01",
-          "value": 93
+          "value": 94
         },
         {
           "date": "2024-05-01",
@@ -5692,7 +5692,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-08-01",
-          "value": 62
+          "value": 61
         },
         {
           "date": "2024-09-01",
@@ -5704,7 +5704,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-11-01",
-          "value": 89
+          "value": 90
         },
         {
           "date": "2024-12-01",
@@ -5716,19 +5716,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-02-01",
-          "value": 91
+          "value": 94
         },
         {
           "date": "2025-03-01",
-          "value": 96
+          "value": 101
         },
         {
           "date": "2025-04-01",
-          "value": 102
+          "value": 106
         },
         {
           "date": "2025-05-01",
-          "value": 95
+          "value": 97
         },
         {
           "date": "2025-06-01",
@@ -5744,7 +5744,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-09-01",
-          "value": 102
+          "value": 103
         },
         {
           "date": "2025-10-01",
@@ -5752,19 +5752,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-11-01",
-          "value": 120
+          "value": 123
         },
         {
           "date": "2025-12-01",
-          "value": 119
+          "value": 122
         },
         {
           "date": "2026-01-01",
-          "value": 120
+          "value": 125
         },
         {
           "date": "2026-02-01",
-          "value": 129
+          "value": 130
         },
         {
           "date": "2026-03-01",
@@ -5772,19 +5772,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-04-01",
-          "value": 164
+          "value": 166
         },
         {
           "date": "2026-05-01",
-          "value": 175
+          "value": 176
         },
         {
           "date": "2026-06-01",
-          "value": 183
+          "value": 185
         },
         {
           "date": "2026-07-01",
-          "value": 167
+          "value": 164
         },
         {
           "date": "2026-08-01",
@@ -5792,7 +5792,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-09-01",
-          "value": 118
+          "value": 117
         },
         {
           "date": "2026-10-01",
@@ -5800,7 +5800,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-11-01",
-          "value": 134
+          "value": 135
         },
         {
           "date": "2026-12-01",
@@ -5810,11 +5810,11 @@ const DASHBOARD_DATA = {
       "food_insecurity": [
         {
           "date": "2017-01-01",
-          "value": 110
+          "value": 109
         },
         {
           "date": "2017-02-01",
-          "value": 99
+          "value": 97
         },
         {
           "date": "2017-03-01",
@@ -5822,31 +5822,31 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-04-01",
-          "value": 89
+          "value": 88
         },
         {
           "date": "2017-05-01",
-          "value": 89
+          "value": 88
         },
         {
           "date": "2017-06-01",
-          "value": 97
+          "value": 95
         },
         {
           "date": "2017-07-01",
-          "value": 102
+          "value": 104
         },
         {
           "date": "2017-08-01",
-          "value": 107
+          "value": 108
         },
         {
           "date": "2017-09-01",
-          "value": 119
+          "value": 121
         },
         {
           "date": "2017-10-01",
-          "value": 134
+          "value": 135
         },
         {
           "date": "2017-11-01",
@@ -5854,15 +5854,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-12-01",
-          "value": 116
+          "value": 115
         },
         {
           "date": "2018-01-01",
-          "value": 106
+          "value": 104
         },
         {
           "date": "2018-02-01",
-          "value": 110
+          "value": 111
         },
         {
           "date": "2018-03-01",
@@ -5870,51 +5870,51 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-04-01",
-          "value": 100
+          "value": 99
         },
         {
           "date": "2018-05-01",
-          "value": 90
+          "value": 88
         },
         {
           "date": "2018-06-01",
-          "value": 95
+          "value": 92
         },
         {
           "date": "2018-07-01",
-          "value": 100
+          "value": 98
         },
         {
           "date": "2018-08-01",
-          "value": 108
+          "value": 105
         },
         {
           "date": "2018-09-01",
-          "value": 109
+          "value": 106
         },
         {
           "date": "2018-10-01",
-          "value": 108
+          "value": 104
         },
         {
           "date": "2018-11-01",
-          "value": 101
+          "value": 99
         },
         {
           "date": "2018-12-01",
-          "value": 95
+          "value": 93
         },
         {
           "date": "2019-01-01",
-          "value": 131
+          "value": 132
         },
         {
           "date": "2019-02-01",
-          "value": 139
+          "value": 140
         },
         {
           "date": "2019-03-01",
-          "value": 139
+          "value": 142
         },
         {
           "date": "2019-04-01",
@@ -5926,7 +5926,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-06-01",
-          "value": 94
+          "value": 93
         },
         {
           "date": "2019-07-01",
@@ -5938,39 +5938,39 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-09-01",
-          "value": 110
+          "value": 112
         },
         {
           "date": "2019-10-01",
-          "value": 102
+          "value": 104
         },
         {
           "date": "2019-11-01",
-          "value": 95
-        },
-        {
-          "date": "2019-12-01",
-          "value": 94
-        },
-        {
-          "date": "2020-01-01",
           "value": 96
         },
         {
+          "date": "2019-12-01",
+          "value": 93
+        },
+        {
+          "date": "2020-01-01",
+          "value": 94
+        },
+        {
           "date": "2020-02-01",
-          "value": 98
+          "value": 95
         },
         {
           "date": "2020-03-01",
-          "value": 131
+          "value": 129
         },
         {
           "date": "2020-04-01",
-          "value": 208
+          "value": 206
         },
         {
           "date": "2020-05-01",
-          "value": 238
+          "value": 237
         },
         {
           "date": "2020-06-01",
@@ -5978,27 +5978,27 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2020-07-01",
-          "value": 166
+          "value": 167
         },
         {
           "date": "2020-08-01",
-          "value": 159
+          "value": 158
         },
         {
           "date": "2020-09-01",
-          "value": 151
+          "value": 149
         },
         {
           "date": "2020-10-01",
-          "value": 152
+          "value": 150
         },
         {
           "date": "2020-11-01",
-          "value": 146
+          "value": 145
         },
         {
           "date": "2020-12-01",
-          "value": 147
+          "value": 149
         },
         {
           "date": "2021-01-01",
@@ -6014,7 +6014,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-04-01",
-          "value": 140
+          "value": 141
         },
         {
           "date": "2021-05-01",
@@ -6022,7 +6022,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-06-01",
-          "value": 141
+          "value": 139
         },
         {
           "date": "2021-07-01",
@@ -6030,47 +6030,47 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-08-01",
-          "value": 164
+          "value": 163
         },
         {
           "date": "2021-09-01",
-          "value": 176
+          "value": 175
         },
         {
           "date": "2021-10-01",
-          "value": 176
+          "value": 175
         },
         {
           "date": "2021-11-01",
-          "value": 163
+          "value": 164
         },
         {
           "date": "2021-12-01",
-          "value": 149
+          "value": 145
         },
         {
           "date": "2022-01-01",
-          "value": 156
+          "value": 150
         },
         {
           "date": "2022-02-01",
-          "value": 160
+          "value": 154
         },
         {
           "date": "2022-03-01",
-          "value": 163
+          "value": 158
         },
         {
           "date": "2022-04-01",
-          "value": 152
+          "value": 153
         },
         {
           "date": "2022-05-01",
-          "value": 148
+          "value": 149
         },
         {
           "date": "2022-06-01",
-          "value": 154
+          "value": 160
         },
         {
           "date": "2022-07-01",
@@ -6078,55 +6078,55 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-08-01",
-          "value": 182
+          "value": 181
         },
         {
           "date": "2022-09-01",
-          "value": 190
-        },
-        {
-          "date": "2022-10-01",
-          "value": 193
-        },
-        {
-          "date": "2022-11-01",
           "value": 184
         },
         {
+          "date": "2022-10-01",
+          "value": 186
+        },
+        {
+          "date": "2022-11-01",
+          "value": 178
+        },
+        {
           "date": "2022-12-01",
-          "value": 167
+          "value": 164
         },
         {
           "date": "2023-01-01",
-          "value": 158
+          "value": 156
         },
         {
           "date": "2023-02-01",
-          "value": 152
+          "value": 150
         },
         {
           "date": "2023-03-01",
-          "value": 148
+          "value": 143
         },
         {
           "date": "2023-04-01",
-          "value": 132
-        },
-        {
-          "date": "2023-05-01",
           "value": 129
         },
         {
+          "date": "2023-05-01",
+          "value": 127
+        },
+        {
           "date": "2023-06-01",
-          "value": 133
+          "value": 134
         },
         {
           "date": "2023-07-01",
-          "value": 144
+          "value": 145
         },
         {
           "date": "2023-08-01",
-          "value": 151
+          "value": 153
         },
         {
           "date": "2023-09-01",
@@ -6134,7 +6134,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-10-01",
-          "value": 148
+          "value": 149
         },
         {
           "date": "2023-11-01",
@@ -6142,59 +6142,59 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-12-01",
-          "value": 128
-        },
-        {
-          "date": "2024-01-01",
           "value": 127
         },
         {
+          "date": "2024-01-01",
+          "value": 125
+        },
+        {
           "date": "2024-02-01",
-          "value": 124
+          "value": 122
         },
         {
           "date": "2024-03-01",
-          "value": 119
+          "value": 118
         },
         {
           "date": "2024-04-01",
-          "value": 110
+          "value": 109
         },
         {
           "date": "2024-05-01",
-          "value": 107
+          "value": 106
         },
         {
           "date": "2024-06-01",
-          "value": 115
+          "value": 112
         },
         {
           "date": "2024-07-01",
-          "value": 123
+          "value": 121
         },
         {
           "date": "2024-08-01",
-          "value": 132
+          "value": 129
         },
         {
           "date": "2024-09-01",
-          "value": 132
+          "value": 129
         },
         {
           "date": "2024-10-01",
-          "value": 132
+          "value": 129
         },
         {
           "date": "2024-11-01",
-          "value": 124
+          "value": 123
         },
         {
           "date": "2024-12-01",
-          "value": 115
+          "value": 116
         },
         {
           "date": "2025-01-01",
-          "value": 120
+          "value": 121
         },
         {
           "date": "2025-02-01",
@@ -6206,35 +6206,35 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-04-01",
-          "value": 110
+          "value": 109
         },
         {
           "date": "2025-05-01",
-          "value": 107
+          "value": 105
         },
         {
           "date": "2025-06-01",
-          "value": 110
+          "value": 107
         },
         {
           "date": "2025-07-01",
-          "value": 117
+          "value": 114
         },
         {
           "date": "2025-08-01",
-          "value": 121
+          "value": 118
         },
         {
           "date": "2025-09-01",
-          "value": 120
+          "value": 117
         },
         {
           "date": "2025-10-01",
-          "value": 176
+          "value": 174
         },
         {
           "date": "2025-11-01",
-          "value": 218
+          "value": 217
         },
         {
           "date": "2025-12-01",
@@ -6242,65 +6242,65 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-01-01",
-          "value": 157
+          "value": 155
         },
         {
           "date": "2026-02-01",
-          "value": 109
+          "value": 107
         },
         {
           "date": "2026-03-01",
-          "value": 109
+          "value": 106
         },
         {
           "date": "2026-04-01",
-          "value": 108
+          "value": 104
         },
         {
           "date": "2026-05-01",
-          "value": 109
+          "value": 107
         },
         {
           "date": "2026-06-01",
-          "value": 113
+          "value": 111
         },
         {
           "date": "2026-07-01",
-          "value": 115
-        },
-        {
-          "date": "2026-08-01",
-          "value": 118
-        },
-        {
-          "date": "2026-09-01",
-          "value": 118
-        },
-        {
-          "date": "2026-10-01",
-          "value": 117
-        },
-        {
-          "date": "2026-11-01",
           "value": 112
         },
         {
-          "date": "2026-12-01",
+          "date": "2026-08-01",
+          "value": 115
+        },
+        {
+          "date": "2026-09-01",
+          "value": 116
+        },
+        {
+          "date": "2026-10-01",
+          "value": 114
+        },
+        {
+          "date": "2026-11-01",
           "value": 110
+        },
+        {
+          "date": "2026-12-01",
+          "value": 108
         }
       ],
       "housing_stress": [
         {
           "date": "2017-01-01",
-          "value": 72
+          "value": 71
         },
         {
           "date": "2017-02-01",
-          "value": 63
+          "value": 60
         },
         {
           "date": "2017-03-01",
-          "value": 61
+          "value": 60
         },
         {
           "date": "2017-04-01",
@@ -6308,15 +6308,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-05-01",
-          "value": 62
+          "value": 61
         },
         {
           "date": "2017-06-01",
-          "value": 69
+          "value": 68
         },
         {
           "date": "2017-07-01",
-          "value": 78
+          "value": 77
         },
         {
           "date": "2017-08-01",
@@ -6328,19 +6328,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-10-01",
-          "value": 76
+          "value": 74
         },
         {
           "date": "2017-11-01",
-          "value": 71
-        },
-        {
-          "date": "2017-12-01",
           "value": 69
         },
         {
+          "date": "2017-12-01",
+          "value": 67
+        },
+        {
           "date": "2018-01-01",
-          "value": 68
+          "value": 67
         },
         {
           "date": "2018-02-01",
@@ -6348,15 +6348,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-03-01",
-          "value": 64
+          "value": 63
         },
         {
           "date": "2018-04-01",
-          "value": 60
+          "value": 59
         },
         {
           "date": "2018-05-01",
-          "value": 65
+          "value": 63
         },
         {
           "date": "2018-06-01",
@@ -6364,15 +6364,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-07-01",
-          "value": 76
+          "value": 77
         },
         {
           "date": "2018-08-01",
-          "value": 80
+          "value": 81
         },
         {
           "date": "2018-09-01",
-          "value": 81
+          "value": 82
         },
         {
           "date": "2018-10-01",
@@ -6384,15 +6384,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-12-01",
-          "value": 72
+          "value": 71
         },
         {
           "date": "2019-01-01",
-          "value": 72
+          "value": 71
         },
         {
           "date": "2019-02-01",
-          "value": 70
+          "value": 69
         },
         {
           "date": "2019-03-01",
@@ -6400,15 +6400,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-04-01",
-          "value": 65
+          "value": 63
         },
         {
           "date": "2019-05-01",
-          "value": 69
+          "value": 66
         },
         {
           "date": "2019-06-01",
-          "value": 71
+          "value": 69
         },
         {
           "date": "2019-07-01",
@@ -6416,7 +6416,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-08-01",
-          "value": 76
+          "value": 77
         },
         {
           "date": "2019-09-01",
@@ -6424,87 +6424,87 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-10-01",
-          "value": 79
+          "value": 78
         },
         {
           "date": "2019-11-01",
-          "value": 76
+          "value": 74
         },
         {
           "date": "2019-12-01",
-          "value": 75
+          "value": 73
         },
         {
           "date": "2020-01-01",
-          "value": 75
+          "value": 73
         },
         {
           "date": "2020-02-01",
-          "value": 72
+          "value": 70
         },
         {
           "date": "2020-03-01",
-          "value": 71
+          "value": 69
         },
         {
           "date": "2020-04-01",
-          "value": 60
-        },
-        {
-          "date": "2020-05-01",
-          "value": 55
-        },
-        {
-          "date": "2020-06-01",
-          "value": 50
-        },
-        {
-          "date": "2020-07-01",
           "value": 59
         },
         {
+          "date": "2020-05-01",
+          "value": 54
+        },
+        {
+          "date": "2020-06-01",
+          "value": 49
+        },
+        {
+          "date": "2020-07-01",
+          "value": 58
+        },
+        {
           "date": "2020-08-01",
-          "value": 74
+          "value": 72
         },
         {
           "date": "2020-09-01",
-          "value": 88
+          "value": 86
         },
         {
           "date": "2020-10-01",
-          "value": 92
+          "value": 89
         },
         {
           "date": "2020-11-01",
-          "value": 84
+          "value": 82
         },
         {
           "date": "2020-12-01",
-          "value": 85
+          "value": 83
         },
         {
           "date": "2021-01-01",
-          "value": 90
+          "value": 89
         },
         {
           "date": "2021-02-01",
-          "value": 94
+          "value": 93
         },
         {
           "date": "2021-03-01",
-          "value": 88
+          "value": 87
         },
         {
           "date": "2021-04-01",
-          "value": 74
+          "value": 73
         },
         {
           "date": "2021-05-01",
-          "value": 71
+          "value": 70
         },
         {
           "date": "2021-06-01",
-          "value": 68
+          "value": 69
         },
         {
           "date": "2021-07-01",
@@ -6516,19 +6516,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-09-01",
-          "value": 94
+          "value": 93
         },
         {
           "date": "2021-10-01",
-          "value": 92
+          "value": 90
         },
         {
           "date": "2021-11-01",
-          "value": 84
+          "value": 83
         },
         {
           "date": "2021-12-01",
-          "value": 78
+          "value": 76
         },
         {
           "date": "2022-01-01",
@@ -6540,15 +6540,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-03-01",
-          "value": 98
+          "value": 99
         },
         {
           "date": "2022-04-01",
-          "value": 95
+          "value": 96
         },
         {
           "date": "2022-05-01",
-          "value": 93
+          "value": 94
         },
         {
           "date": "2022-06-01",
@@ -6556,7 +6556,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-07-01",
-          "value": 110
+          "value": 109
         },
         {
           "date": "2022-08-01",
@@ -6564,35 +6564,35 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-09-01",
-          "value": 118
+          "value": 117
         },
         {
           "date": "2022-10-01",
-          "value": 115
+          "value": 112
         },
         {
           "date": "2022-11-01",
-          "value": 113
+          "value": 110
         },
         {
           "date": "2022-12-01",
-          "value": 110
-        },
-        {
-          "date": "2023-01-01",
-          "value": 110
-        },
-        {
-          "date": "2023-02-01",
-          "value": 107
-        },
-        {
-          "date": "2023-03-01",
           "value": 108
         },
         {
-          "date": "2023-04-01",
+          "date": "2023-01-01",
+          "value": 108
+        },
+        {
+          "date": "2023-02-01",
           "value": 106
+        },
+        {
+          "date": "2023-03-01",
+          "value": 107
+        },
+        {
+          "date": "2023-04-01",
+          "value": 107
         },
         {
           "date": "2023-05-01",
@@ -6600,51 +6600,51 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-06-01",
-          "value": 110
+          "value": 109
         },
         {
           "date": "2023-07-01",
-          "value": 114
+          "value": 113
         },
         {
           "date": "2023-08-01",
-          "value": 117
-        },
-        {
-          "date": "2023-09-01",
           "value": 116
         },
         {
+          "date": "2023-09-01",
+          "value": 114
+        },
+        {
           "date": "2023-10-01",
-          "value": 117
+          "value": 116
         },
         {
           "date": "2023-11-01",
-          "value": 120
-        },
-        {
-          "date": "2023-12-01",
           "value": 119
         },
         {
+          "date": "2023-12-01",
+          "value": 118
+        },
+        {
           "date": "2024-01-01",
-          "value": 117
+          "value": 115
         },
         {
           "date": "2024-02-01",
-          "value": 108
+          "value": 106
         },
         {
           "date": "2024-03-01",
-          "value": 107
+          "value": 105
         },
         {
           "date": "2024-04-01",
-          "value": 101
+          "value": 99
         },
         {
           "date": "2024-05-01",
-          "value": 103
+          "value": 102
         },
         {
           "date": "2024-06-01",
@@ -6652,15 +6652,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-07-01",
-          "value": 111
+          "value": 110
         },
         {
           "date": "2024-08-01",
-          "value": 115
+          "value": 114
         },
         {
           "date": "2024-09-01",
-          "value": 119
+          "value": 118
         },
         {
           "date": "2024-10-01",
@@ -6668,19 +6668,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-11-01",
-          "value": 116
-        },
-        {
-          "date": "2024-12-01",
           "value": 114
         },
         {
-          "date": "2025-01-01",
+          "date": "2024-12-01",
           "value": 111
         },
         {
+          "date": "2025-01-01",
+          "value": 108
+        },
+        {
           "date": "2025-02-01",
-          "value": 107
+          "value": 105
         },
         {
           "date": "2025-03-01",
@@ -6696,59 +6696,59 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-06-01",
-          "value": 105
+          "value": 104
         },
         {
           "date": "2025-07-01",
-          "value": 116
+          "value": 115
         },
         {
           "date": "2025-08-01",
-          "value": 127
+          "value": 125
         },
         {
           "date": "2025-09-01",
-          "value": 133
+          "value": 130
         },
         {
           "date": "2025-10-01",
-          "value": 133
+          "value": 130
         },
         {
           "date": "2025-11-01",
-          "value": 135
+          "value": 134
         },
         {
           "date": "2025-12-01",
-          "value": 144
+          "value": 143
         },
         {
           "date": "2026-01-01",
-          "value": 159
+          "value": 158
         },
         {
           "date": "2026-02-01",
-          "value": 168
+          "value": 166
         },
         {
           "date": "2026-03-01",
-          "value": 175
+          "value": 173
         },
         {
           "date": "2026-04-01",
-          "value": 185
+          "value": 183
         },
         {
           "date": "2026-05-01",
-          "value": 208
+          "value": 206
         },
         {
           "date": "2026-06-01",
-          "value": 241
+          "value": 239
         },
         {
           "date": "2026-07-01",
-          "value": 245
+          "value": 243
         },
         {
           "date": "2026-08-01",
@@ -6760,11 +6760,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-10-01",
-          "value": 163
+          "value": 162
         },
         {
           "date": "2026-11-01",
-          "value": 156
+          "value": 154
         },
         {
           "date": "2026-12-01",
@@ -6774,7 +6774,7 @@ const DASHBOARD_DATA = {
       "affordability": [
         {
           "date": "2017-01-01",
-          "value": 132
+          "value": 134
         },
         {
           "date": "2017-02-01",
@@ -6786,7 +6786,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-04-01",
-          "value": 132
+          "value": 133
         },
         {
           "date": "2017-05-01",
@@ -6794,15 +6794,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-06-01",
-          "value": 132
+          "value": 131
         },
         {
           "date": "2017-07-01",
-          "value": 134
+          "value": 132
         },
         {
           "date": "2017-08-01",
-          "value": 133
+          "value": 132
         },
         {
           "date": "2017-09-01",
@@ -6810,47 +6810,47 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2017-10-01",
-          "value": 121
+          "value": 122
         },
         {
           "date": "2017-11-01",
-          "value": 119
+          "value": 120
         },
         {
           "date": "2017-12-01",
-          "value": 121
+          "value": 124
         },
         {
           "date": "2018-01-01",
-          "value": 127
+          "value": 128
         },
         {
           "date": "2018-02-01",
-          "value": 130
+          "value": 132
         },
         {
           "date": "2018-03-01",
-          "value": 136
+          "value": 135
         },
         {
           "date": "2018-04-01",
-          "value": 139
+          "value": 138
         },
         {
           "date": "2018-05-01",
-          "value": 141
+          "value": 139
         },
         {
           "date": "2018-06-01",
-          "value": 143
+          "value": 144
         },
         {
           "date": "2018-07-01",
-          "value": 142
+          "value": 144
         },
         {
           "date": "2018-08-01",
-          "value": 143
+          "value": 145
         },
         {
           "date": "2018-09-01",
@@ -6858,39 +6858,39 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2018-10-01",
-          "value": 139
+          "value": 135
         },
         {
           "date": "2018-11-01",
-          "value": 135
+          "value": 132
         },
         {
           "date": "2018-12-01",
-          "value": 133
+          "value": 129
         },
         {
           "date": "2019-01-01",
-          "value": 134
+          "value": 133
         },
         {
           "date": "2019-02-01",
-          "value": 140
+          "value": 137
         },
         {
           "date": "2019-03-01",
-          "value": 143
+          "value": 144
         },
         {
           "date": "2019-04-01",
-          "value": 139
+          "value": 142
         },
         {
           "date": "2019-05-01",
-          "value": 135
+          "value": 138
         },
         {
           "date": "2019-06-01",
-          "value": 137
+          "value": 138
         },
         {
           "date": "2019-07-01",
@@ -6898,7 +6898,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-08-01",
-          "value": 139
+          "value": 140
         },
         {
           "date": "2019-09-01",
@@ -6910,43 +6910,43 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2019-11-01",
-          "value": 128
+          "value": 130
         },
         {
           "date": "2019-12-01",
-          "value": 128
+          "value": 129
         },
         {
           "date": "2020-01-01",
-          "value": 136
+          "value": 135
         },
         {
           "date": "2020-02-01",
-          "value": 146
+          "value": 144
         },
         {
           "date": "2020-03-01",
-          "value": 137
+          "value": 136
         },
         {
           "date": "2020-04-01",
-          "value": 115
+          "value": 114
         },
         {
           "date": "2020-05-01",
-          "value": 99
+          "value": 96
         },
         {
           "date": "2020-06-01",
-          "value": 99
+          "value": 98
         },
         {
           "date": "2020-07-01",
-          "value": 108
+          "value": 109
         },
         {
           "date": "2020-08-01",
-          "value": 114
+          "value": 116
         },
         {
           "date": "2020-09-01",
@@ -6954,19 +6954,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2020-10-01",
-          "value": 117
+          "value": 116
         },
         {
           "date": "2020-11-01",
-          "value": 112
+          "value": 111
         },
         {
           "date": "2020-12-01",
-          "value": 110
+          "value": 111
         },
         {
           "date": "2021-01-01",
-          "value": 113
+          "value": 114
         },
         {
           "date": "2021-02-01",
@@ -6974,11 +6974,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-03-01",
-          "value": 123
+          "value": 121
         },
         {
           "date": "2021-04-01",
-          "value": 118
+          "value": 116
         },
         {
           "date": "2021-05-01",
@@ -6986,27 +6986,27 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2021-06-01",
-          "value": 114
+          "value": 115
         },
         {
           "date": "2021-07-01",
-          "value": 117
+          "value": 118
         },
         {
           "date": "2021-08-01",
-          "value": 118
+          "value": 119
         },
         {
           "date": "2021-09-01",
-          "value": 118
+          "value": 119
         },
         {
           "date": "2021-10-01",
-          "value": 121
+          "value": 122
         },
         {
           "date": "2021-11-01",
-          "value": 122
+          "value": 121
         },
         {
           "date": "2021-12-01",
@@ -7014,31 +7014,31 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-01-01",
-          "value": 127
+          "value": 128
         },
         {
           "date": "2022-02-01",
-          "value": 143
+          "value": 144
         },
         {
           "date": "2022-03-01",
-          "value": 160
+          "value": 161
         },
         {
           "date": "2022-04-01",
-          "value": 162
+          "value": 163
         },
         {
           "date": "2022-05-01",
-          "value": 159
+          "value": 160
         },
         {
           "date": "2022-06-01",
-          "value": 158
+          "value": 157
         },
         {
           "date": "2022-07-01",
-          "value": 157
+          "value": 156
         },
         {
           "date": "2022-08-01",
@@ -7046,27 +7046,27 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2022-09-01",
-          "value": 151
+          "value": 150
         },
         {
           "date": "2022-10-01",
-          "value": 151
+          "value": 149
         },
         {
           "date": "2022-11-01",
-          "value": 148
+          "value": 144
         },
         {
           "date": "2022-12-01",
-          "value": 140
+          "value": 138
         },
         {
           "date": "2023-01-01",
-          "value": 135
+          "value": 134
         },
         {
           "date": "2023-02-01",
-          "value": 137
+          "value": 138
         },
         {
           "date": "2023-03-01",
@@ -7078,7 +7078,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-05-01",
-          "value": 145
+          "value": 144
         },
         {
           "date": "2023-06-01",
@@ -7086,15 +7086,15 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-07-01",
-          "value": 145
+          "value": 146
         },
         {
           "date": "2023-08-01",
-          "value": 144
+          "value": 147
         },
         {
           "date": "2023-09-01",
-          "value": 147
+          "value": 148
         },
         {
           "date": "2023-10-01",
@@ -7102,35 +7102,35 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2023-11-01",
-          "value": 147
-        },
-        {
-          "date": "2023-12-01",
-          "value": 142
-        },
-        {
-          "date": "2024-01-01",
-          "value": 144
-        },
-        {
-          "date": "2024-02-01",
           "value": 148
         },
         {
+          "date": "2023-12-01",
+          "value": 144
+        },
+        {
+          "date": "2024-01-01",
+          "value": 145
+        },
+        {
+          "date": "2024-02-01",
+          "value": 143
+        },
+        {
           "date": "2024-03-01",
-          "value": 152
+          "value": 147
         },
         {
           "date": "2024-04-01",
-          "value": 151
+          "value": 146
         },
         {
           "date": "2024-05-01",
-          "value": 151
+          "value": 150
         },
         {
           "date": "2024-06-01",
-          "value": 149
+          "value": 148
         },
         {
           "date": "2024-07-01",
@@ -7138,11 +7138,11 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-08-01",
-          "value": 144
+          "value": 145
         },
         {
           "date": "2024-09-01",
-          "value": 145
+          "value": 146
         },
         {
           "date": "2024-10-01",
@@ -7150,19 +7150,19 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2024-11-01",
-          "value": 148
+          "value": 147
         },
         {
           "date": "2024-12-01",
-          "value": 145
+          "value": 143
         },
         {
           "date": "2025-01-01",
-          "value": 148
+          "value": 147
         },
         {
           "date": "2025-02-01",
-          "value": 147
+          "value": 146
         },
         {
           "date": "2025-03-01",
@@ -7170,7 +7170,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-04-01",
-          "value": 150
+          "value": 148
         },
         {
           "date": "2025-05-01",
@@ -7178,43 +7178,43 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2025-06-01",
-          "value": 143
+          "value": 142
         },
         {
           "date": "2025-07-01",
-          "value": 162
+          "value": 161
         },
         {
           "date": "2025-08-01",
-          "value": 175
+          "value": 171
         },
         {
           "date": "2025-09-01",
-          "value": 177
+          "value": 173
         },
         {
           "date": "2025-10-01",
-          "value": 163
+          "value": 160
         },
         {
           "date": "2025-11-01",
-          "value": 184
+          "value": 182
         },
         {
           "date": "2025-12-01",
-          "value": 216
+          "value": 212
         },
         {
           "date": "2026-01-01",
-          "value": 252
+          "value": 246
         },
         {
           "date": "2026-02-01",
-          "value": 270
+          "value": 264
         },
         {
           "date": "2026-03-01",
-          "value": 275
+          "value": 272
         },
         {
           "date": "2026-04-01",
@@ -7222,27 +7222,27 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-05-01",
-          "value": 249
+          "value": 248
         },
         {
           "date": "2026-06-01",
-          "value": 238
+          "value": 236
         },
         {
           "date": "2026-07-01",
-          "value": 223
+          "value": 226
         },
         {
           "date": "2026-08-01",
-          "value": 195
+          "value": 198
         },
         {
           "date": "2026-09-01",
-          "value": 166
+          "value": 170
         },
         {
           "date": "2026-10-01",
-          "value": 154
+          "value": 155
         },
         {
           "date": "2026-11-01",
@@ -7250,7 +7250,7 @@ const DASHBOARD_DATA = {
         },
         {
           "date": "2026-12-01",
-          "value": 142
+          "value": 141
         }
       ]
     }
