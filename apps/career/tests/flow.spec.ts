@@ -208,7 +208,7 @@ test('classroom mode: one link, teacher prompts, stories wait for the teacher, t
   await page.getByRole('button', { name: 'Line cook in Las Vegas' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'Teacher prompt' }).first()).toBeVisible();
-  await expect(page.getByText('🍎 Classroom mode')).toBeVisible();
+  await expect(page.getByText('Classroom mode', { exact: true })).toBeVisible();
 
   await page.goto('./#/story/read-the-gap');
   await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
@@ -219,5 +219,5 @@ test('classroom mode: one link, teacher prompts, stories wait for the teacher, t
   await page.goto('./#/home');
   await page.getByRole('button', { name: 'Turn off' }).click();
   await expect(page.getByRole('complementary', { name: 'Teacher prompt' })).toHaveCount(0);
-  await expect(page.getByText('🍎 Classroom mode')).toHaveCount(0);
+  await expect(page.getByText('Classroom mode', { exact: true })).toHaveCount(0);
 });

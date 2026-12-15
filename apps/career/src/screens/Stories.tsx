@@ -1,26 +1,31 @@
+// Stories: a list, like Podcasts. A blue dot marks one you have not watched.
+import { Icon } from '../components/Icon';
 import { TeacherPrompt } from '../components/TeacherPrompt';
-import { coverOf } from '../components/StoryRings';
 import { STORIES } from '../content/mango-stories';
 
 export function Stories({ seen }: { seen: Set<string> }) {
   return (
     <main className="screen" id="main" tabIndex={-1}>
-      <header className="top"><h1>Stories</h1></header>
-      <p className="muted lead">Two-minute lessons. Tap to start.</p>
+      <header className="title-row"><h1 className="large-title">Stories</h1></header>
+      <p className="lead">Two-minute lessons. Tap one to start.</p>
       <TeacherPrompt id="stories" />
-      <ul className="story-grid">
-        {[...STORIES].sort((a, b) => Number(seen.has(a.id)) - Number(seen.has(b.id))).map((s) => (
-          <li key={s.id}>
-            <a href={`#/story/${s.id}`} className="story-tile" style={{ background: coverOf(s.id) }}>
-              <span className="story-tile-top">
-                <span className="story-tile-emoji" aria-hidden="true">{s.emoji}</span>
-                {!seen.has(s.id) && <span className="new-pill">New</span>}
-              </span>
-              <span className="story-tile-title">{s.title}</span>
-              <span className="story-tile-meta">{s.cards.length} cards{seen.has(s.id) ? ' · Watched' : ''}{s.sample ? ' · Sample' : ''}</span>
-            </a>
-          </li>
-        ))}
+      <ul className="list">
+        {[...STORIES].sort((a, b) => Number(seen.has(a.id)) - Number(seen.has(b.id))).map((s) => {
+          const watched = seen.has(s.id);
+          return (
+            <li key={s.id}>
+              <a href={`#/story/${s.id}`} className="row">
+                {watched ? <span className="dot-space" /> : <span className="unread-dot" />}
+                <span className="story-thumb"><Icon name={s.icon} size={28} stroke={1.6} /></span>
+                <span className="row-main">
+                  <span className="row-title strong">{s.title}</span>
+                  <span className="row-sub">{s.cards.length} cards{watched ? ' · Watched' : ' · New'}{s.sample ? ' · Draft' : ''}</span>
+                </span>
+                <span className="chev"><Icon name="next" size={16} stroke={2.4} /></span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

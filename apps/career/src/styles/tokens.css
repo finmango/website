@@ -1,62 +1,69 @@
-/* Design tokens. System fonts, big bold numbers, soft cards, one accent gradient
-   used only for story rings, the main button and the gap number. */
+/* Design tokens. The iPhone's own look, as in the CourtTally redesign:
+   system type, grouped lists on a gray page, light and dark following the
+   phone, and one colour (blue) used once per screen: the main action and what
+   you picked. Red means short and green means covers, nothing else.
+   No gradients, no emoji. */
 :root {
   color-scheme: light dark;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-num: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
 
-  /* Type scale (px): caption 13, body 16, title 20, headline 28, number 44 */
-  --t-caption: 0.8125rem;
-  --t-body: 1rem;
-  --t-title: 1.25rem;
-  --t-headline: 1.75rem;
-  --t-number: 2.75rem;
+  /* iOS text styles (px): footnote 13, subhead 15, body 17, title3 20, title2 22, title1 28, large title 34 */
+  --t-foot: 0.8125rem;
+  --t-sub: 0.9375rem;
+  --t-body: 1.0625rem;
+  --t-title3: 1.25rem;
+  --t-title2: 1.375rem;
+  --t-title1: 1.75rem;
+  --t-large: 2.125rem;
 
-  /* 4px spacing grid */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
 
-  --r-card: 20px;
-  --r-sheet: 24px;
-  --r-pill: 999px;
+  --r-cell: 12px;
+  --r-btn: 14px;
+  --r-field: 10px;
+  --r-sheet: 14px;
   --tap: 44px;
-  --tabbar-h: 64px;
-  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --tabbar-h: 50px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --dur: 200ms;
 
   /* Light */
-  --bg: #ffffff;
-  --bg-outer: #f2f2f5;
-  --surface: #ffffff;
-  --surface-2: #f4f4f6;
-  --text: #0b0b0f;
-  --text-2: #55555f;           /* 7.3:1 on white */
-  --line: rgba(0, 0, 0, 0.06);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08);
-  --short: #b42318;            /* gap below zero */
-  --covers: #067647;           /* gap above zero */
-  --focus: #1d4ed8;
+  --bg-outer: #e5e5ea;
+  --group: #f2f2f7;            /* the page behind grouped lists */
+  --cell: #ffffff;
+  --fill: rgba(118, 118, 128, 0.12);
+  --label: #000000;
+  --label-2: #5c5c61;          /* 6:1 on the gray page, 6.6:1 on white */
+  --label-3: rgba(60, 60, 67, 0.3);
+  --sep: rgba(60, 60, 67, 0.22);
+  --bar: rgba(249, 249, 249, 0.88);
+  --seg-on: #ffffff;
+  --accent: #1d4ed8;           /* 6.7:1 on white */
+  --on-accent: #ffffff;
+  --short: #d70015;            /* gap below zero, 5.4:1 */
+  --covers: #1e7a46;           /* gap above zero, 5.4:1 */
+  --mark: #111113;             /* logo tile */
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
 }
-
-/* Accent "Lagoon". --g1/--g2: strong stops (white text passes 4.5:1).
-   --on-accent: text color on the gradient. */
-:root { --g1: #0f766e; --g2: #1d4ed8; --on-accent: #ffffff; }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #000000;
-    --bg-outer: #0c0c0e;
-    --surface: #141417;
-    --surface-2: #1e1e22;
-    --text: #f5f5f7;
-    --text-2: #a1a1aa;         /* 8.1:1 on black */
-    --line: rgba(255, 255, 255, 0.08);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.5);
-    --short: #fda29b;
-    --covers: #75e0a7;
-    --focus: #93c5fd;
+    --bg-outer: #000000;
+    --group: #000000;
+    --cell: #1c1c1e;
+    --fill: rgba(118, 118, 128, 0.24);
+    --label: #ffffff;
+    --label-2: #a1a1a8;        /* 8:1 on black, 6.9:1 on cells */
+    --label-3: rgba(235, 235, 245, 0.3);
+    --sep: rgba(84, 84, 88, 0.65);
+    --bar: rgba(22, 22, 24, 0.88);
+    --seg-on: #636366;
+    --accent: #5a9bff;         /* 7.6:1 under black text, 5:1 as text on sheet cells */
+    --on-accent: #000000;
+    --short: #ff453a;
+    --covers: #30d158;
+    --mark: #1c1c1e;
+    --shadow-seg: none;
   }
-  /* Light stops on dark: black text passes 4.5:1. */
-  :root { --g1: #5eead4; --g2: #93c5fd; --on-accent: #000000; }
 }
-
-:root { --accent: linear-gradient(135deg, var(--g1), var(--g2)); }

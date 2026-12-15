@@ -22,7 +22,7 @@ npm run test:golden    # built data reproduces the BLUEPRINT golden numbers
 npm run build          # typecheck, then build into /career
 ```
 
-The accent gradient is "Lagoon" (teal to blue), set in `src/styles/tokens.css`.
+The look follows the CourtTally redesign: the iPhone's own type, grouped lists on a gray page, light and dark following the phone, line icons and no emoji. One colour, blue, marks the main action and what you picked; red means short and green means covers. Tokens live in `src/styles/tokens.css`.
 The logo mark (rising steps into an arrow) is `src/components/Logo.tsx` and
 `public/icon.svg`. The home header shows "powered by" with FinMango's own
 wordmark (`public/brand/`, copied from the main site).

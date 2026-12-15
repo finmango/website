@@ -4,8 +4,6 @@
 export const APP_NAME = 'NextStep';
 export const MADE_BY = 'Made by FinMango';
 
-/** Accent gradient: "Lagoon", teal to blue. Stops live in styles/tokens.css. */
-
 /** Stories advance on their own after this many ms (never with reduced motion). */
 export const STORY_CARD_MS = 6000;
 

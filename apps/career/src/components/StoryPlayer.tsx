@@ -3,7 +3,7 @@
 // the same for keyboards and screen readers. No auto-advance with reduced motion.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { STORY_CARD_MS } from '../config';
-import { STORY_BACKGROUNDS, type Story } from '../content/mango-stories';
+import type { Story } from '../content/mango-stories';
 import { useReducedMotion } from '../lib/motion';
 import { useClassroom } from '../lib/classroom';
 import { Icon } from './Icon';
@@ -80,10 +80,7 @@ export function StoryPlayer({ story, onClose, onAction }: { story: Story; onClos
       role="dialog"
       aria-modal="true"
       aria-label={story.title}
-      style={{
-        background: card.bg ?? STORY_BACKGROUNDS[i % STORY_BACKGROUNDS.length],
-        ...(dragY ? { transform: `translateY(${dragY}px)`, opacity: 1 - dragY / 600 } : {}),
-      }}
+      style={dragY ? { transform: `translateY(${dragY}px)`, opacity: 1 - dragY / 600 } : undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -103,7 +100,10 @@ export function StoryPlayer({ story, onClose, onAction }: { story: Story; onClos
       </div>
 
       <div className="story-top">
-        <span className="story-name">{story.sample ? 'Sample story' : 'Mango Story'}</span>
+        <span className="story-name">
+          <span className="ring-inner" aria-hidden="true"><Icon name={story.icon} size={18} /></span>
+          {story.sample ? 'Sample story' : 'Mango Story'}
+        </span>
         {!reduce && i < last && (
           <button className="icon-btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play' : 'Pause'}>
             <Icon name={paused ? 'play' : 'pause'} />
@@ -116,7 +116,7 @@ export function StoryPlayer({ story, onClose, onAction }: { story: Story; onClos
 
       <div className="story-card" key={i} aria-live="polite">
         <p className="sr-only">Card {i + 1} of {story.cards.length}</p>
-        <div className="story-emoji" aria-hidden="true">{card.emoji}</div>
+        <div className="story-icon"><Icon name={card.icon} size={64} stroke={1.4} /></div>
         <h2>{card.title}</h2>
         <p>{card.body}</p>
         {i === last && (

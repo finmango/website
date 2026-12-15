@@ -2,6 +2,7 @@
 // then the AI snapshot. Inputs live in the URL so the link can be shared.
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { NavBar } from '../components/NavBar';
 import { PlaceSearch } from '../components/PlaceSearch';
 import { NextStep } from '../components/NextStep';
 import { TeacherPrompt } from '../components/TeacherPrompt';
@@ -29,19 +30,19 @@ function TaskList({ tasks, label }: { tasks: TaskEntry[]; label: string }) {
   return (
     <section className="task-group" aria-label={label}>
       <h3>{label} <span className="count">{tasks.length}</span></h3>
-      <ul className="tasks">
+      <ul className="list tasks">
         {shown.map(([text, , ai, tag], n) => (
-          <li key={n}>
+          <li key={n} className="row">
             <span>{text}</span>
-            {ai && tag && <span className={`tag tag-${tag}`}>{TAG_WORDS[tag]}</span>}
+            {ai && tag && <span className="tag-text">{TAG_WORDS[tag]}</span>}
           </li>
         ))}
+        {tasks.length > SHOW && (
+          <li><button className="row more-row" onClick={() => setAll((a) => !a)} aria-expanded={all}>
+            {all ? 'Show fewer' : `Show all ${tasks.length}`}
+          </button></li>
+        )}
       </ul>
-      {tasks.length > SHOW && (
-        <button className="link-btn" onClick={() => setAll((a) => !a)} aria-expanded={all}>
-          {all ? 'Show fewer' : `Show all ${tasks.length}`}
-        </button>
-      )}
     </section>
   );
 }
@@ -78,20 +79,14 @@ export function Result({ params }: { params: URLSearchParams }) {
   }, [soc, placeParam]); // eslint-disable-line react-hooks/exhaustive-deps
   const placeData = usePlaceData(place);
 
-  const back = (
-    <header className="top">
-      <button className="icon-btn" onClick={() => (history.length > 1 ? history.back() : go('home'))} aria-label="Back"><Icon name="back" /></button>
-      <span className="top-title">Your real picture</span>
-      <span style={{ width: 44 }} />
-    </header>
-  );
+  const back = <NavBar title="Your real picture" />;
 
   if (failed) {
     return (
       <main className="screen" id="main" tabIndex={-1}>
         {back}
-        <section className="card empty"><h1 className="h2">We could not find that job</h1><p className="muted">Try another title.</p>
-          <button className="btn-accent" onClick={() => go('home')}>Search again</button></section>
+        <section className="cell empty"><h1 className="group-title">We could not find that job</h1><p className="muted">Try another title.</p>
+          <button className="btn-primary" onClick={() => go('home')}>Search again</button></section>
       </main>
     );
   }
@@ -99,8 +94,8 @@ export function Result({ params }: { params: URLSearchParams }) {
     return (
       <main className="screen" id="main" tabIndex={-1} aria-busy="true">
         {back}
-        <div className="card skeleton" style={{ height: 120 }} />
-        <div className="card skeleton" style={{ height: 280 }} />
+        <div className="skeleton" style={{ height: 120 }} />
+        <div className="skeleton" style={{ height: 320 }} />
       </main>
     );
   }
@@ -131,10 +126,12 @@ export function Result({ params }: { params: URLSearchParams }) {
       <section className="job-head">
         <h1>{job.title}</h1>
         {job.title.toLowerCase() !== job.occupation.toLowerCase() && <p className="muted">{job.occupation}</p>}
-        <div className="chips">
-          {place && <span className="chip"><Icon name="pin" size={16} />{placeText(place)}</span>}
-          {file.education && <span className="chip">🎓 Usually: {file.education}</span>}
-        </div>
+        {(place || file.education) && (
+          <div className="meta">
+            {place && <span className="meta-line"><Icon name="pin" size={16} />{placeText(place)}</span>}
+            {file.education && <span className="meta-line"><Icon name="cap" size={16} />Usually: {file.education}</span>}
+          </div>
+        )}
       </section>
 
       {place ? (
@@ -149,44 +146,48 @@ export function Result({ params }: { params: URLSearchParams }) {
           onEdit={() => go(`about?${writeHousehold(params, household)}`)}
         />
       ) : (
-        <section className="card" aria-labelledby="pick-title">
-          <h2 id="pick-title" className="h2">See pay next to living costs</h2>
-          <p className="muted">Pick a place to see local pay and a basic budget.</p>
-          <PlaceSearch value={null} onChange={(p) => p && go(`about?${resultParams({ soc, job: job.title, place: placeKey(p) })}`)} />
+        <section className="group" aria-labelledby="pick-title">
+          <h2 id="pick-title" className="group-title">See pay next to living costs</h2>
+          <div className="cell">
+            <PlaceSearch value={null} onChange={(p) => p && go(`about?${resultParams({ soc, job: job.title, place: placeKey(p) })}`)} />
+          </div>
+          <p className="foot">Pick a place to see local pay and a basic budget.</p>
         </section>
       )}
 
       {place && <TeacherPrompt id="picture" />}
 
-      <section className="card snapshot" aria-labelledby="snap-title">
-        <div className="card-head">
-          <h2 id="snap-title" className="h2">AI snapshot</h2>
+      <section className="group snapshot" aria-labelledby="snap-title">
+        <div className="group-head">
+          <h2 id="snap-title" className="group-title">AI snapshot</h2>
           <InfoButton ids={['aei', 'onet']} label="the AI snapshot" />
         </div>
-        {s.y > 0 && (
-          <p className="big-stat">
-            <span className="num">{s.x} of {s.y}</span>
-            <span className="unit">tasks already use AI</span>
-          </p>
-        )}
-        <p className="summary">{s.summary}</p>
-        <p className="limit">{AI_LIMIT}</p>
+        <div className="cell">
+          {s.y > 0 && (
+            <p className="big-stat">
+              <span className="num">{s.x} of {s.y}</span>
+              <span className="unit">tasks already use AI</span>
+            </p>
+          )}
+          <p>{s.summary}</p>
+        </div>
+        <p className="foot">{AI_LIMIT}</p>
         <TaskList tasks={s.used} label="AI is already used for these" />
         <TaskList tasks={s.little} label="Little AI use so far" />
       </section>
 
       <TeacherPrompt id="snapshot" />
 
-      {step ? <NextStep step={step} open={openJob} /> : <div className="card skeleton" style={{ height: 200 }} aria-busy="true" />}
+      {step ? <NextStep step={step} open={openJob} /> : <div className="skeleton" style={{ height: 200 }} aria-busy="true" />}
 
       <TeacherPrompt id="next" />
 
-      <div className="thumb-zone">
-        <ShareBar card={card} fileName={`nextstep-${soc}.png`} />
-        <button className="btn-ghost" aria-pressed={saved} onClick={() => setSaved(toggleSaved({ soc, job: job.title, place: placeParam || undefined, placeText: place ? placeText(place) : undefined, household: householdQuery }))}>
-          <Icon name="saved" size={20} /> {saved ? 'Saved on this phone' : 'Save this result'}
+      <ShareBar card={card} fileName={`nextstep-${soc}.png`}>
+        <button className="row save-row" aria-pressed={saved} onClick={() => setSaved(toggleSaved({ soc, job: job.title, place: placeParam || undefined, placeText: place ? placeText(place) : undefined, household: householdQuery }))}>
+          <span className="row-main">{saved ? 'Saved on this phone' : 'Save this result'}</span>
+          <span className="row-icon"><Icon name={saved ? 'check' : 'saved'} size={22} /></span>
         </button>
-      </div>
+      </ShareBar>
     </main>
   );
 }

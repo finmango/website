@@ -9,10 +9,12 @@ export function Search() {
   const [job, setJob] = useState<Job | null>(null);
   return (
     <main className="screen" id="main" tabIndex={-1}>
-      <header className="top"><h1>Search</h1></header>
-      <section className="card">
-        <JobSearch value={job} onChange={(j) => { setJob(j); if (j) go(resultHash({ soc: j.soc, job: j.title })); }} />
-        <p className="muted">Search by job title or a common name for it, like “CNA” or “line cook.”</p>
+      <header className="title-row"><h1 className="large-title">Search</h1></header>
+      <section className="group">
+        <div className="cell">
+          <JobSearch value={job} onChange={(j) => { setJob(j); if (j) go(resultHash({ soc: j.soc, job: j.title })); }} />
+        </div>
+        <p className="foot">Search by job title or a common name for it, like “CNA” or “line cook.”</p>
       </section>
     </main>
   );
