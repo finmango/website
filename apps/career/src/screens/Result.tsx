@@ -79,7 +79,7 @@ export function Result({ params }: { params: URLSearchParams }) {
   }, [soc, placeParam]); // eslint-disable-line react-hooks/exhaustive-deps
   const placeData = usePlaceData(place);
 
-  const back = <NavBar title="Your real picture" />;
+  const back = <NavBar title="Your result" />;
 
   if (failed) {
     return (

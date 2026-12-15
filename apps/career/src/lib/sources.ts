@@ -20,7 +20,7 @@ export const SOURCES: Record<SourceId, Source> = {
     publisher: 'U.S. Bureau of Labor Statistics',
     url: 'https://www.bls.gov/oes/',
     limits:
-      'Pay covers workers at every experience level, not starting pay. Some cells are hidden by BLS when too few people answered. Very high pay is capped at $115 an hour.',
+      'Pay covers workers at every experience level, so new workers often start below it. Some cells are hidden by BLS when too few people answered. Very high pay is capped at $115 an hour.',
     terms: 'Public domain. Cite BLS.',
   },
   epi: {
@@ -62,7 +62,7 @@ export const SOURCES: Record<SourceId, Source> = {
     publisher: 'Anthropic',
     url: 'https://www.anthropic.com/economic-index',
     limits:
-      'Measures how people use Claude, not all AI. A task counts only when at least 1 in 10 of its chats were for work. AI use on a task means the task is changing, not that the job is going away. "AI helps" or "AI does it" comes from people’s own chats.',
+      'Measures how people use Claude, one AI tool among many. A task counts only when at least 1 in 10 of its chats were for work. AI use on a task means the task is changing. It does not mean the job is going away. "AI helps" or "AI does it" comes from people’s own chats.',
     terms: 'Data under CC-BY (code under MIT), per the dataset README. Cite Anthropic.',
   },
 };

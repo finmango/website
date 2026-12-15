@@ -45,7 +45,7 @@ export function level(share: number): Level {
 
 /** The plain-words limit, shown with every snapshot. */
 export const AI_LIMIT =
-  'This counts how people use Claude, one AI tool, not all AI. It means tasks are changing, not that the job is going away.';
+  'This counts how people use Claude, one AI tool among many. AI use on a task means the task is changing. It does not mean the job is going away.';
 
 export function snapshot(job: JobFile): Snapshot {
   const used = job.tasks.filter((t) => t[2]);

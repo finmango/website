@@ -37,7 +37,7 @@ export function Home({ seen }: { seen: Set<string> }) {
         <button className="btn-primary" disabled={!ready} onClick={() => ready && go(`about?${resultParams({ soc: job.soc, job: job.title, place: placeKey(place) })}`)}>
           Show me the real picture
         </button>
-        <p className="fine">Free. No account. Nothing leaves your phone. <a href="#/notes">Data notes</a></p>
+        <p className="fine">Free, with no sign-up. What you type stays on your phone. <a href="#/notes">Data notes</a></p>
       </div>
     </main>
   );

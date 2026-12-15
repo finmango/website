@@ -20,7 +20,7 @@ export function NextStep({ step, open }: { step: Step; open: (soc: string, title
 
       {step.kind === 'paths' && (
         <>
-          <p className="next-lead">Related jobs that pay more here. Your skills carry over.</p>
+          <p className="next-lead">Related jobs that pay more here. They use many of the same skills.</p>
           <ul className="list paths">
             {step.options.map((o) => (
               <li key={o.soc}>
