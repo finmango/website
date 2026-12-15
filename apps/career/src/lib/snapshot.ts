@@ -13,7 +13,8 @@ export interface JobFile {
   education: string | null;
   zone: number | null;
   tasks: TaskEntry[];
-  related: [string, string][];
+  /** [soc, title, BLS pay code or null, typical education or null] */
+  related: [string, string, string | null, string | null][];
   /** BLS pay code: [code], [code, wider BLS title], or null when BLS has no pay. */
   pay?: [string] | [string, string] | null;
 }

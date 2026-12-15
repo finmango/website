@@ -102,6 +102,12 @@ test('job and place search lead through About you to the real picture and the AI
   await expect(sheet).toContainText('O*NET 31.0');
   await page.keyboard.press('Escape');
 
+  // Your next step: pay falls short, so related jobs that pay more here.
+  const next = page.getByRole('region', { name: 'Your next step' });
+  await expect(next.getByText('Related jobs that pay more here.', { exact: false })).toBeVisible();
+  await expect(next.getByRole('button', { name: /Chefs and Head Cooks/ })).toBeVisible();
+  await expect(next.getByRole('button', { name: /Moving up from where you are/ })).toBeVisible();
+
   await page.getByRole('button', { name: 'Save this result' }).click();
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Saved' }).click();
   await page.getByRole('link', { name: /Line Cook.*Akron, OH/ }).click();
@@ -153,4 +159,65 @@ test('swipe down closes a story; holding does not skip ahead', async ({ page }) 
   await page.mouse.move(x, y + 160, { steps: 4 });
   await page.mouse.up();
   await expect(story).toBeHidden();
+});
+
+test('a path opens that job with the same place and household', async ({ page }) => {
+  await page.goto('./#/result?job=35-2014&title=Line+Cook&place=Akron~OH~39153&who=2p1c');
+  const next = page.getByRole('region', { name: 'Your next step' });
+  await next.getByRole('button', { name: /Chefs and Head Cooks/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Chefs and Head Cooks' })).toBeVisible();
+  await expect(page).toHaveURL(/job=35-1011.*place=Akron.*who=2p1c/);
+});
+
+test('a well-paid job with high AI use gets one skill to build, and its story opens', async ({ page }) => {
+  await page.goto('./#/result?job=15-1252&title=Software+Engineer&place=Akron~OH~39153');
+  const next = page.getByRole('region', { name: 'Your next step' });
+  await expect(next.getByText(/AI use is high/)).toBeVisible();
+  await next.getByRole('button', { name: /When AI joins your job/ }).click();
+  await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
+});
+
+test('share link copies this exact result, and Save image makes a 1080 x 1920 story image', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); Object.defineProperty(navigator, 'canShare', { value: undefined }); });
+  await page.goto('./#/result?job=35-2014&title=Line+Cook&place=Akron~OH~39153&who=2p1c');
+  await expect(page.getByRole('region', { name: 'Your next step' })).toBeVisible();
+  await page.getByRole('button', { name: 'Share link' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Link copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save image' }).click()]);
+  expect(download.suggestedFilename()).toBe('nextstep-35-2014.png');
+  const buf = await (await import('node:fs')).promises.readFile((await download.path())!);
+  expect(buf.readUInt32BE(16)).toBe(1080); // PNG width
+  expect(buf.readUInt32BE(20)).toBe(1920); // PNG height
+});
+
+test('data notes list every source with its year, and say who made it', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Data notes' }).click();
+  await expect(page.getByRole('heading', { name: 'Where every number comes from' })).toBeVisible();
+  for (const t of ['May 2025 estimates', '2026 edition, in 2025 dollars', 'O*NET 31.0', 'Anthropic Economic Index', 'Made by FinMango']) {
+    await expect(page.getByText(t, { exact: false }).first()).toBeVisible();
+  }
+});
+
+test('classroom mode: one link, teacher prompts, stories wait for the teacher, then it turns off', async ({ page }) => {
+  await page.goto('./#/class');
+  await expect(page.getByRole('heading', { name: 'Classroom mode is on' })).toBeVisible();
+  await page.getByRole('button', { name: 'Line cook in Las Vegas' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: 'Teacher prompt' }).first()).toBeVisible();
+  await expect(page.getByText('🍎 Classroom mode')).toBeVisible();
+
+  await page.goto('./#/story/read-the-gap');
+  await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
+  await page.waitForTimeout(7000); // longer than one card's 6 seconds
+  await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
+  await page.keyboard.press('Escape');
+
+  await page.goto('./#/home');
+  await page.getByRole('button', { name: 'Turn off' }).click();
+  await expect(page.getByRole('complementary', { name: 'Teacher prompt' })).toHaveCount(0);
+  await expect(page.getByText('🍎 Classroom mode')).toHaveCount(0);
 });

@@ -159,3 +159,17 @@ describe('any job in any county returns a gap', () => {
     expect((levels.metro + levels.state) / total).toBeGreaterThan(0.85);
   }, 120_000);
 });
+
+describe('paths from real data', () => {
+  it('a line cook in Akron has related jobs that pay more there', async () => {
+    const { paths } = await import('../src/lib/nextStep');
+    const job = read<JobFile>('jobs/35-2014.json');
+    const files = { metro: read<AppWageFile>('wages/10420.json'), state: read<AppWageFile>('wages/st-39.json'), national: null };
+    const base = pickPay('35-2014', files)!;
+    const median = picture(base.wage, 106340, DEFAULT_HOUSEHOLD, { hourly: 115, yearly: 239200 })!.median.value;
+    const p = paths(job.related, files, DEFAULT_HOUSEHOLD, { hourly: 115, yearly: 239200 }, median, 42762);
+    expect(p.length).toBeGreaterThan(0);
+    for (const o of p) expect(o.gain).toBeGreaterThan(0);
+    expect(p.map((o) => o.title)).toContain('Chefs and Head Cooks');
+  });
+});

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { STORY_CARD_MS } from '../config';
 import { STORY_BACKGROUNDS, type Story } from '../content/mango-stories';
 import { useReducedMotion } from '../lib/motion';
+import { useClassroom } from '../lib/classroom';
 import { Icon } from './Icon';
 
 const HOLD_MS = 220;
@@ -12,6 +13,8 @@ const SWIPE_CLOSE_PX = 90;
 
 export function StoryPlayer({ story, onClose, onAction }: { story: Story; onClose: () => void; onAction: () => void }) {
   const reduce = useReducedMotion();
+  // In classroom mode the teacher sets the pace: no auto-advance.
+  const classroom = useClassroom();
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -20,7 +23,7 @@ export function StoryPlayer({ story, onClose, onAction }: { story: Story; onClos
   const press = useRef<{ x: number; y: number; t: number; timer: number } | null>(null);
   const last = story.cards.length - 1;
   const card = story.cards[i];
-  const auto = !reduce && !paused && !held && i < last;
+  const auto = !reduce && !classroom && !paused && !held && i < last;
 
   const next = useCallback(() => setI((n) => Math.min(n + 1, last)), [last]);
   const back = useCallback(() => setI((n) => Math.max(n - 1, 0)), []);

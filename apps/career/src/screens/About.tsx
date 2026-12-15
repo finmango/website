@@ -1,6 +1,7 @@
 // About you: optional and skippable. Household, hours a week, and an hourly
 // offer if you have one. Everything stays in the URL, nothing is stored.
 import { useState } from 'react';
+import { TeacherPrompt } from '../components/TeacherPrompt';
 import { Icon } from '../components/Icon';
 import { HOURS, parseOffer, readHousehold, writeHousehold, type Household } from '../lib/picture';
 import { go } from '../lib/route';
@@ -65,6 +66,8 @@ export function About({ params }: { params: URLSearchParams }) {
           <span id="offer-help" className={bad ? 'field-error' : 'fine-left'}>{bad ? 'Use a number like 18.50.' : 'Leave blank to use local pay.'}</span>
         </label>
       </section>
+
+      <TeacherPrompt id="about" />
 
       <div className="thumb-zone">
         <button className="btn-accent" disabled={bad} onClick={() => show({ ...h, offer: bad ? null : offer })}>See my real picture</button>

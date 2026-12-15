@@ -25,7 +25,7 @@ export function Saved() {
           ))}
         </ul>
       )}
-      <p className="fine">Saved on this phone only.</p>
+      <p className="fine">Saved on this phone only. <a href="#/notes">Data notes</a></p>
     </main>
   );
 }
