@@ -14,6 +14,8 @@ export interface JobFile {
   zone: number | null;
   tasks: TaskEntry[];
   related: [string, string][];
+  /** BLS pay code: [code], [code, wider BLS title], or null when BLS has no pay. */
+  pay?: [string] | [string, string] | null;
 }
 
 export type Level = 'low' | 'medium' | 'high';

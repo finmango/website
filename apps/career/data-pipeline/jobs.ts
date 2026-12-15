@@ -17,6 +17,8 @@ export interface JobFile {
   zone: number | null;
   tasks: TaskEntry[];
   related: [string, string][]; // [soc, title]
+  /** BLS pay code: [code] when it is the job's own, [code, BLS title] when pay comes from a wider BLS line, null when BLS has none. */
+  pay?: [string] | [string, string] | null;
 }
 
 /** [title people search for, soc, rank: 0 O*NET title, 1 common title, 2 other] */

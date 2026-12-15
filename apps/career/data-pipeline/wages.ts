@@ -19,7 +19,7 @@ export interface OccWage {
 export interface WageFile {
   area: string;
   title: string;
-  kind: 'metro' | 'state';
+  kind: 'metro' | 'state' | 'national';
   year: number;
   occ: Record<string, OccWage>;
 }
@@ -59,16 +59,16 @@ export function parseRow(r: Row): OccWage {
   return w;
 }
 
-export async function readOews(file: string, kind: 'metro' | 'state', occupations: Map<string, Occupation>) {
+export async function readOews(file: string, kind: WageFile['kind'], occupations: Map<string, Occupation>) {
   const year = yearFromName(file);
   const files = new Map<string, WageFile>();
-  // AREA_TYPE: 2 = state, 4 = metro (MSA), 6 = BLS nonmetropolitan area.
-  const wantType = kind === 'state' ? '2' : '4';
+  // AREA_TYPE: 1 = national, 2 = state, 4 = metro (MSA), 6 = BLS nonmetropolitan area.
+  const wantType = { national: '1', state: '2', metro: '4' }[kind];
   for await (const r of xlsxRows(file, REQUIRED)) {
     if (r.area_type !== wantType) continue;
     if (r.i_group && r.i_group !== 'cross-industry') continue;
     if (!['total', 'major', 'detailed'].includes(r.o_group)) continue;
-    const area = kind === 'state' ? `st-${r.area.padStart(2, '0')}` : r.area.padStart(5, '0');
+    const area = kind === 'national' ? 'us' : kind === 'state' ? `st-${r.area.padStart(2, '0')}` : r.area.padStart(5, '0');
     let f = files.get(area);
     if (!f) files.set(area, (f = { area, title: r.area_title, kind, year, occ: {} }));
     f.occ[r.occ_code] = parseRow(r);
@@ -80,8 +80,51 @@ export async function readOews(file: string, kind: 'metro' | 'state', occupation
   return { year, files };
 }
 
-export function findOewsFile(rawDir: string, prefix: 'MSA' | 'state'): string {
+export function findOewsFile(rawDir: string, prefix: 'MSA' | 'state' | 'national', optional = false): string {
   const hit = fs.readdirSync(rawDir).find((f) => new RegExp(`^${prefix}_M\\d{4}_dl\\.xlsx$`, 'i').test(f));
+  if (!hit && optional) return '';
   if (!hit) throw new LayoutError(`missing ${prefix}_M<year>_dl.xlsx in ${rawDir}: run npm run data:fetch, or see data-pipeline/README.md`);
   return path.join(rawDir, hit);
+}
+
+/**
+ * O*NET splits some jobs that BLS pay data keeps together. These point each
+ * split job at the BLS line that holds it. Checked against the May 2025 titles.
+ */
+export const PAY_GROUPS: Record<string, string> = {
+  '21-1011': '21-1018', // Substance abuse and behavioral disorder counselors
+  '21-1014': '21-1018', // Mental health counselors
+  '25-2055': '25-2052', // Special ed teachers, kindergarten
+  '25-2056': '25-2052', // Special ed teachers, elementary
+  '25-9042': '25-9045', // Teaching assistants, preschool to secondary
+  '25-9043': '25-9045', // Teaching assistants, special education
+  '25-9049': '25-9045', // Teaching assistants, all other
+  '29-1024': '29-1029', // Prosthodontists
+  '51-2022': '51-2028', // Electrical and electronic assemblers
+  '51-2023': '51-2028', // Electromechanical assemblers
+  '53-1042': '53-1047', // Supervisors of helpers and laborers
+  '53-1043': '53-1047', // Supervisors of material movers
+  '53-1044': '53-1047', // Supervisors of passenger attendants
+  '53-1049': '53-1047', // Supervisors of transportation workers, all other
+};
+
+/**
+ * The BLS code that holds pay for a job: its own code, a mapped group, or the
+ * BLS group code ending in 0 (13-1022 -> 13-1020). null when BLS has no pay
+ * for it (military jobs, legislators, fishers and hunters).
+ */
+export function payCodeFor(soc: string, known: Set<string>): string | null {
+  if (known.has(soc)) return soc;
+  const mapped = PAY_GROUPS[soc];
+  if (mapped && known.has(mapped)) return mapped;
+  const group = `${soc.slice(0, 6)}0`;
+  if (known.has(group)) return group;
+  return null;
+}
+
+/** The top-code note in a BLS workbook: "# = ... $115.00 per hour or $239,200 per year". */
+export function topCodeFrom(text: string): { hourly: number; yearly: number } {
+  const m = text.match(/#\s*=\s*indicates a wage equal to or greater than \$([\d.,]+) per hour or \$([\d.,]+) per year/i);
+  if (!m) throw new LayoutError('cannot find the "# = indicates a wage equal to or greater than" note in the BLS file');
+  return { hourly: Number(m[1].replace(/,/g, '')), yearly: Number(m[2].replace(/,/g, '')) };
 }

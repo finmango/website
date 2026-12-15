@@ -9,6 +9,7 @@ import type { WageFile } from '../data-pipeline/wages';
 import type { BudgetFile } from '../data-pipeline/budgets';
 import type { PlaceEntry } from '../data-pipeline/places';
 import { AI_LIMIT, snapshot, type JobFile } from '../src/lib/snapshot';
+import { DEFAULT_HOUSEHOLD, picture, pickPay, type WageFile as AppWageFile } from '../src/lib/picture';
 
 const DATA = path.join(__dirname, '..', 'public', 'data');
 const read = <T>(rel: string): T => {
@@ -38,7 +39,7 @@ describe('golden wages (BLS OEWS, May 2025)', () => {
 });
 
 describe('each place loads only the data it needs', () => {
-  const find = (name: string, st: string) => read<PlaceEntry[]>(`places/${name[0].toLowerCase()}.json`).find((e) => e[0] === name && e[1] === st)!;
+  const find = (name: string, st: string) => read<PlaceEntry[]>(`places/${name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 2)}.json`).find((e) => e[0] === name && e[1] === st)!;
 
   it.each([
     ['Las Vegas', 'NV', LAS_VEGAS],
@@ -98,4 +99,63 @@ describe('AI snapshot data (O*NET + Anthropic Economic Index)', () => {
       expect(index.some((e) => e[0].toLowerCase() === name.toLowerCase() && e[1] === soc), name).toBe(true);
     }
   });
+});
+
+// New budget tests from the EPI file (2026 edition, 2025 dollars), as the
+// blueprint asks: values copied by hand from fbc_data_2026.xlsx, sheet County.
+const EPI: [string, string, string, number][] = [
+  ['32003', 'Clark County, NV', '1p0c', 51409],
+  ['32003', 'Clark County, NV', '2p2c', 118519],
+  ['06075', 'San Francisco County, CA', '1p0c', 74229],
+  ['06075', 'San Francisco County, CA', '2p2c', 220468],
+  ['39153', 'Summit County, OH', '1p0c', 42762],
+  ['39153', 'Summit County, OH', '2p2c', 106340],
+];
+
+describe('golden budgets (EPI Family Budget Calculator)', () => {
+  it.each(EPI)('%s %s %s', (fips, _name, family, total) => {
+    const f = read<BudgetFile>(`budgets/${fips.slice(0, 2)}.json`);
+    expect(f.year).toBe(2026);
+    expect(f.dollars).toBe(2025);
+    expect(f.counties[fips].total[family as '1p0c']).toBe(total);
+  });
+
+  it('Las Vegas food prep at the mean, 1 adult in Clark County: $13,116.20 short', () => {
+    const wage = read<WageFile>(`wages/${LAS_VEGAS}.json`).occ['35-0000'];
+    const p = picture({ h: [wage.h![0], null, null, wage.h![0], null, null] }, 51409, DEFAULT_HOUSEHOLD, { hourly: 115, yearly: 239200 })!;
+    expect(p.median.value).toBe(38292.8);
+    expect(p.gapMedian).toBe(-13116.2);
+  });
+});
+
+describe('any job in any county returns a gap', () => {
+  it('every county has a budget, and every job with a BLS pay code gets pay there', () => {
+    const counties = new Map<string, string | null>();
+    for (const f of fs.readdirSync(path.join(DATA, 'places'))) for (const e of read<PlaceEntry[]>(`places/${f}`)) counties.set(e[2], e[4]);
+    expect(counties.size).toBeGreaterThan(3100);
+    const codes = fs.readdirSync(path.join(DATA, 'jobs')).map((f) => read<JobFile>(`jobs/${f}`).pay).filter((p): p is [string] => !!p).map((p) => p[0]);
+    expect(codes.length).toBeGreaterThan(840);
+    const files = new Map<string, AppWageFile | null>();
+    const wage = (area: string) => {
+      if (!files.has(area)) files.set(area, fs.existsSync(path.join(DATA, `wages/${area}.json`)) ? read<AppWageFile>(`wages/${area}.json`) : null);
+      return files.get(area)!;
+    };
+    const budgets = new Map<string, BudgetFile>();
+    const levels: Record<string, number> = {};
+    for (const [fips, metro] of counties) {
+      const st = fips.slice(0, 2);
+      if (!budgets.has(st)) budgets.set(st, read<BudgetFile>(`budgets/${st}.json`));
+      const budget = budgets.get(st)!.counties[fips]?.total['1p0c'] ?? 0;
+      expect(budget, `budget for ${fips}`).toBeGreaterThan(0);
+      for (const code of codes) {
+        const pay = pickPay(code, { metro: metro ? wage(metro) : null, state: wage(`st-${st}`), national: wage('us') });
+        expect(pay, `${code} in ${fips}`).not.toBeNull();
+        levels[pay!.level] = (levels[pay!.level] ?? 0) + 1;
+        expect(picture(pay!.wage, budget, DEFAULT_HOUSEHOLD, { hourly: 115, yearly: 239200 }), `${code} in ${fips}`).not.toBeNull();
+      }
+    }
+    // Most answers are local: metro or state pay, not the job-family fallback.
+    const total = Object.values(levels).reduce((a, b) => a + b, 0);
+    expect((levels.metro + levels.state) / total).toBeGreaterThan(0.85);
+  }, 120_000);
 });

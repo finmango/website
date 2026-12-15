@@ -1,5 +1,10 @@
 // Saved results: this browser only, never sent anywhere. No account.
-export interface SavedResult { job: string; soc: string; place?: string; placeText?: string; at: number }
+export interface SavedResult {
+  job: string; soc: string; place?: string; placeText?: string;
+  /** Household, hours and offer as URL params (who=2p1c&hours=32), when not the default. */
+  household?: string;
+  at: number;
+}
 const KEY = 'career.saved';
 
 export const readSaved = (): SavedResult[] => {
@@ -15,8 +20,11 @@ export function toggleSaved(r: Omit<SavedResult, 'at'>): boolean {
   write([{ ...r, at: Date.now() }, ...list].slice(0, 50));
   return true;
 }
-export const resultHash = (r: Pick<SavedResult, 'soc' | 'job' | 'place'>) => {
+/** Job, place and household as URL params, shared by About you and the result. */
+export function resultParams(r: Pick<SavedResult, 'soc' | 'job' | 'place' | 'household'>): URLSearchParams {
   const q = new URLSearchParams({ job: r.soc, title: r.job });
   if (r.place) q.set('place', r.place);
-  return `result?${q}`;
-};
+  for (const [k, v] of new URLSearchParams(r.household ?? '')) q.set(k, v);
+  return q;
+}
+export const resultHash = (r: Pick<SavedResult, 'soc' | 'job' | 'place' | 'household'>) => `result?${resultParams(r)}`;

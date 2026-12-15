@@ -22,6 +22,8 @@ const CENSUS = [
 const OEWS = [
   { url: `https://www.bls.gov/oes/special-requests/oesm${yy}ma.zip`, want: /^.*MSA_M\d{4}_dl\.xlsx$/i },
   { url: `https://www.bls.gov/oes/special-requests/oesm${yy}st.zip`, want: /^.*state_M\d{4}_dl\.xlsx$/i },
+  // Optional: national pay for jobs BLS does not publish in a state.
+  { url: `https://www.bls.gov/oes/special-requests/oesm${yy}nat.zip`, want: /^.*national_M\d{4}_dl\.xlsx$/i },
 ];
 
 const manual: string[] = [];

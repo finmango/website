@@ -50,7 +50,16 @@ export async function* xlsxRows(
       const vals = (row.values as unknown[]).slice(1).map(cellText);
       if (!header) {
         const h = vals.map(norm);
-        if (isHeader(h)) header = h;
+        if (isHeader(h)) {
+          // Repeated names get a number: EPI has "Total" twice (monthly, then yearly) -> total, total_2.
+          const count = new Map<string, number>();
+          header = h.map((k) => {
+            if (!k) return k;
+            const n = (count.get(k) ?? 0) + 1;
+            count.set(k, n);
+            return n === 1 ? k : `${k}_${n}`;
+          });
+        }
         else if (seen.length < 15) seen.push(h.filter(Boolean));
         else break;
         continue;

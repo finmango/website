@@ -1,11 +1,14 @@
-// Result: the job in a place. Step 3 shows the AI snapshot; the real picture
-// (pay next to living costs) joins once wage and budget data are built.
+// Result: the job in a place. The real picture (pay next to living costs),
+// then the AI snapshot. Inputs live in the URL so the link can be shared.
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { PlaceSearch } from '../components/PlaceSearch';
+import { RealPicture } from '../components/RealPicture';
 import { InfoButton } from '../components/SourceSheet';
-import { jobBySoc, loadJson, placeFromKey, placeText, type Job, type Place } from '../lib/data';
+import { jobBySoc, loadJson, placeFromKey, placeKey, placeText, type Job, type Place } from '../lib/data';
+import { readHousehold, writeHousehold, type Household } from '../lib/picture';
 import { go } from '../lib/route';
-import { isSaved, toggleSaved } from '../lib/saved';
+import { isSaved, resultParams, toggleSaved } from '../lib/saved';
 import { AI_LIMIT, snapshot, TAG_WORDS, type JobFile, type TaskEntry } from '../lib/snapshot';
 
 const SHOW = 5;
@@ -42,6 +45,14 @@ export function Result({ params }: { params: URLSearchParams }) {
   const [place, setPlace] = useState<Place | null>(null);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [household, setHousehold] = useState<Household>(() => readHousehold(params));
+  const householdQuery = writeHousehold(new URLSearchParams(), household).toString() || undefined;
+  const setHours = (hours: number) => {
+    const next = { ...household, hours };
+    setHousehold(next);
+    // Keep the link current without a new history entry for every slider step.
+    history.replaceState(history.state, '', `#/result?${writeHousehold(params, next)}`);
+  };
 
   useEffect(() => {
     let live = true;
@@ -97,10 +108,20 @@ export function Result({ params }: { params: URLSearchParams }) {
         </div>
       </section>
 
-      {place && (
-        <section className="card soon">
-          <h2 className="h2">Pay next to living costs</h2>
-          <p className="muted">Local pay and the cost of living in {place.label} are being added next.</p>
+      {place ? (
+        <RealPicture
+          code={file.pay === undefined ? soc : file.pay?.[0] ?? null}
+          groupTitle={file.pay?.[1]}
+          place={place}
+          household={household}
+          onHours={setHours}
+          onEdit={() => go(`about?${writeHousehold(params, household)}`)}
+        />
+      ) : (
+        <section className="card" aria-labelledby="pick-title">
+          <h2 id="pick-title" className="h2">See pay next to living costs</h2>
+          <p className="muted">Pick a place to see local pay and a basic budget.</p>
+          <PlaceSearch value={null} onChange={(p) => p && go(`about?${resultParams({ soc, job: job.title, place: placeKey(p) })}`)} />
         </section>
       )}
 
@@ -122,7 +143,7 @@ export function Result({ params }: { params: URLSearchParams }) {
       </section>
 
       <div className="thumb-zone">
-        <button className="btn-ghost" aria-pressed={saved} onClick={() => setSaved(toggleSaved({ soc, job: job.title, place: placeParam || undefined, placeText: place ? placeText(place) : undefined }))}>
+        <button className="btn-ghost" aria-pressed={saved} onClick={() => setSaved(toggleSaved({ soc, job: job.title, place: placeParam || undefined, placeText: place ? placeText(place) : undefined, household: householdQuery }))}>
           <Icon name="saved" size={20} /> {saved ? 'Saved on this phone' : 'Save this result'}
         </button>
       </div>
