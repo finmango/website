@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { PlaceSearch } from '../components/PlaceSearch';
 import { NextStep } from '../components/NextStep';
+import { TeacherPrompt } from '../components/TeacherPrompt';
 import { RealPicture } from '../components/RealPicture';
 import { ShareBar } from '../components/ShareBar';
 import { money } from '../lib/format';
@@ -155,6 +156,8 @@ export function Result({ params }: { params: URLSearchParams }) {
         </section>
       )}
 
+      {place && <TeacherPrompt id="picture" />}
+
       <section className="card snapshot" aria-labelledby="snap-title">
         <div className="card-head">
           <h2 id="snap-title" className="h2">AI snapshot</h2>
@@ -172,7 +175,11 @@ export function Result({ params }: { params: URLSearchParams }) {
         <TaskList tasks={s.little} label="Little AI use so far" />
       </section>
 
+      <TeacherPrompt id="snapshot" />
+
       {step ? <NextStep step={step} open={openJob} /> : <div className="card skeleton" style={{ height: 200 }} aria-busy="true" />}
+
+      <TeacherPrompt id="next" />
 
       <div className="thumb-zone">
         <ShareBar card={card} fileName={`nextstep-${soc}.png`} />

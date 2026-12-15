@@ -201,3 +201,23 @@ test('data notes list every source with its year, and say who made it', async ({
     await expect(page.getByText(t, { exact: false }).first()).toBeVisible();
   }
 });
+
+test('classroom mode: one link, teacher prompts, stories wait for the teacher, then it turns off', async ({ page }) => {
+  await page.goto('./#/class');
+  await expect(page.getByRole('heading', { name: 'Classroom mode is on' })).toBeVisible();
+  await page.getByRole('button', { name: 'Line cook in Las Vegas' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: 'Teacher prompt' }).first()).toBeVisible();
+  await expect(page.getByText('🍎 Classroom mode')).toBeVisible();
+
+  await page.goto('./#/story/read-the-gap');
+  await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
+  await page.waitForTimeout(7000); // longer than one card's 6 seconds
+  await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
+  await page.keyboard.press('Escape');
+
+  await page.goto('./#/home');
+  await page.getByRole('button', { name: 'Turn off' }).click();
+  await expect(page.getByRole('complementary', { name: 'Teacher prompt' })).toHaveCount(0);
+  await expect(page.getByText('🍎 Classroom mode')).toHaveCount(0);
+});

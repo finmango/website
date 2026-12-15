@@ -12,6 +12,8 @@ const SCREENS: [string, string, (p: Page) => Promise<void>][] = [
   ['stories', './#/stories', async (p) => { await expect(p.getByRole('heading', { level: 1, name: 'Stories' })).toBeVisible(); }],
   ['story', './#/story/ai-at-work', async (p) => { await expect(p.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached(); }],
   ['saved', './#/saved', async (p) => { await expect(p.getByRole('heading', { level: 1, name: 'Saved' })).toBeVisible(); }],
+  ['classroom start', './#/class', async (p) => { await expect(p.getByRole('heading', { name: 'Classroom mode is on' })).toBeVisible(); }],
+  ['classroom result', './#/class', async (p) => { await p.getByRole('button', { name: 'Line cook in Las Vegas' }).click(); await expect(p.getByRole('region', { name: 'Your next step' })).toBeVisible(); }],
   ['data notes', './#/notes', async (p) => { await expect(p.getByRole('heading', { name: 'Where every number comes from' })).toBeVisible(); }],
 ];
 

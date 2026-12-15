@@ -1,5 +1,6 @@
 // Home: one promise, story rings, one big search card, one button.
 import { useState } from 'react';
+import { TeacherPrompt } from '../components/TeacherPrompt';
 import { JobSearch } from '../components/JobSearch';
 import { Logo, PoweredBy } from '../components/Logo';
 import { PlaceSearch } from '../components/PlaceSearch';
@@ -27,6 +28,8 @@ export function Home({ seen }: { seen: Set<string> }) {
         <JobSearch value={job} onChange={setJob} />
         <PlaceSearch value={place} onChange={setPlace} />
       </section>
+
+      <TeacherPrompt id="home" />
 
       <div className="thumb-zone">
         <button className="btn-accent" disabled={!ready} onClick={() => ready && go(`about?${resultParams({ soc: job.soc, job: job.title, place: placeKey(place) })}`)}>
