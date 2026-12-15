@@ -21,8 +21,7 @@ npm run test:golden    # built data reproduces the BLUEPRINT golden numbers
 npm run build          # typecheck, then build into /career
 ```
 
-Review the three accent gradients with `?accent=lagoon`, `?accent=meadow` or
-`?accent=dusk` on the URL. The default is set in `src/config.ts`.
+The accent gradient is "Lagoon" (teal to blue), set in `src/styles/tokens.css`.
 
 ## Build status
 
