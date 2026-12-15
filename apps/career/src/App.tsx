@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from './components/Icon';
 import { StoryPlayer } from './components/StoryPlayer';
 import { TabBar } from './components/TabBar';
 import { storyById } from './content/mango-stories';
@@ -26,7 +27,7 @@ export function App() {
       <button className="skip" onClick={() => document.querySelector<HTMLElement>('main')?.focus()}>Skip to content</button>
       {classroom && !route.classroom && (
         <div className="class-banner">
-          <span>🍎 Classroom mode</span>
+          <span><Icon name="cap" size={18} />Classroom mode</span>
           <button className="link-btn" onClick={() => setClassroom(false)}>Turn off</button>
         </div>
       )}

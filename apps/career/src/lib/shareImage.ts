@@ -36,15 +36,17 @@ function mark(c: CanvasRenderingContext2D, x: number, y: number, s: number) {
   c.save();
   c.translate(x, y);
   c.scale(k, k);
-  c.fillStyle = '#ffffff';
+  c.fillStyle = '#1c1c1e';
   c.beginPath();
-  c.roundRect(0, 0, 48, 48, 13);
+  c.roundRect(0, 0, 48, 48, 11);
   c.fill();
-  c.strokeStyle = '#0f766e';
-  c.lineWidth = 4.5;
+  c.lineWidth = 4.2;
   c.lineCap = 'round';
   c.lineJoin = 'round';
-  for (const d of ['M10 37H18V29H26V21H33', 'M28 12H38V22', 'M37.5 12.5L30 20']) c.stroke(new Path2D(d));
+  c.strokeStyle = '#ffffff';
+  c.stroke(new Path2D('M10 37H18V29H26V21H31'));
+  c.strokeStyle = '#4d8dff';
+  c.stroke(new Path2D('M28 12H38V22M37.5 12.5L30 20'));
   c.restore();
 }
 
@@ -52,10 +54,8 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCard) {
   canvas.width = W;
   canvas.height = H;
   const c = canvas.getContext('2d')!;
-  const bg = c.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#0f766e');
-  bg.addColorStop(1, '#1d4ed8');
-  c.fillStyle = bg;
+  // The story look: black, white type, red for short and green for covers.
+  c.fillStyle = '#000000';
   c.fillRect(0, 0, W, H);
   c.fillStyle = '#ffffff';
   c.textBaseline = 'top';
@@ -64,26 +64,24 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCard) {
   let y = PAD;
 
   mark(c, PAD, y, 88);
-  font(56, 800);
+  font(56, 700);
   c.fillText('NextStep', PAD + 112, y + 14);
   y += 88 + 96;
 
-  font(84, 800);
+  font(84, 700);
   for (const l of wrap(measure, card.job, W - PAD * 2).slice(0, 3)) { c.fillText(l, PAD, y); y += 98; }
   if (card.place) { font(44, 500); c.globalAlpha = 0.85; c.fillText(card.place, PAD, y + 8); c.globalAlpha = 1; y += 72; }
   y += 64;
 
   if (card.verdict && card.gap !== null) {
-    font(40, 800);
-    const label = card.verdict.toUpperCase();
-    const lw = measure(label) + 56;
-    c.fillStyle = 'rgba(255,255,255,0.18)';
-    c.beginPath(); c.roundRect(PAD, y, lw, 68, 34); c.fill();
-    c.fillStyle = '#ffffff';
-    c.fillText(label, PAD + 28, y + 14);
-    y += 100;
-    font(200, 800);
+    const tone = card.verdict === 'About even' ? '#ffffff' : card.gap < 0 ? '#ff453a' : '#30d158';
+    font(48, 600);
+    c.fillStyle = tone;
+    c.fillText(card.verdict, PAD, y);
+    y += 76;
+    font(200, 700);
     c.fillText(money(card.gap), PAD - 8, y);
+    c.fillStyle = '#ffffff';
     y += 220;
     if (card.gapLine) { font(46, 600); for (const l of wrap(measure, card.gapLine, W - PAD * 2)) { c.fillText(l, PAD, y); y += 60; } }
     y += 40;
@@ -94,11 +92,11 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCard) {
 
   if (card.ai) {
     y += 40;
-    c.fillStyle = 'rgba(255,255,255,0.14)';
+    c.fillStyle = '#1c1c1e';
     c.beginPath(); c.roundRect(PAD - 24, y - 24, W - PAD * 2 + 48, 140, 36); c.fill();
     c.fillStyle = '#ffffff';
     font(36, 600); c.globalAlpha = 0.85; c.fillText('AI SNAPSHOT', PAD, y); c.globalAlpha = 1;
-    font(48, 800); c.fillText(card.ai, PAD, y + 50);
+    font(48, 700); c.fillText(card.ai, PAD, y + 50);
     y += 170;
   }
   if (card.next) {

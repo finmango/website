@@ -53,7 +53,7 @@ export function InfoButton({ ids, label }: { ids: SourceId[]; label: string }) {
       {open && (
         <BottomSheet title="Where this comes from" onClose={() => setOpen(false)}>
           {ids.map((id) => <SourceEntry key={id} id={id} meta={meta} />)}
-          <a className="link-btn sheet-more" href="#/notes" onClick={() => setOpen(false)}>All data notes</a>
+          <a className="link-btn" href="#/notes" onClick={() => setOpen(false)}>All data notes</a>
         </BottomSheet>
       )}
     </>

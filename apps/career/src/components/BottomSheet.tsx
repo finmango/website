@@ -1,6 +1,5 @@
 // Bottom sheet instead of pop-ups. Sources open here from a small info button.
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Icon } from './Icon';
 
 export function BottomSheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -17,9 +16,9 @@ export function BottomSheet({ title, onClose, children }: { title: string; onClo
         <div className="sheet-grip" aria-hidden="true" />
         <div className="sheet-head">
           <h2 id="sheet-title">{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
+          <button className="nav-text" onClick={onClose}>Done</button>
         </div>
-        {children}
+        <div className="cell">{children}</div>
       </div>
     </div>
   );

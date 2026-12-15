@@ -1,32 +1,24 @@
-// NextStep logo (rising steps into an arrow, in the Lagoon gradient) and the
-// "powered by FinMango" lockup with FinMango's own wordmark.
-import { useId } from 'react';
+// NextStep logo: white steps rising into an arrow on a near-black tile, the
+// arrow tip in the one accent colour (as CourtTally does with its ball). Next
+// to it, the "powered by FinMango" lockup with FinMango's own wordmark.
 import { APP_NAME } from '../config';
 
 export function LogoMark({ size = 32 }: { size?: number }) {
-  const id = useId();
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0f766e" />
-          <stop offset="1" stopColor="#1d4ed8" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="13" fill={`url(#${id})`} />
-      <g fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10 37H18V29H26V21H33" />
-        <path d="M28 12H38V22" />
-        <path d="M37.5 12.5L30 20" />
+      <rect width="48" height="48" rx="11" fill="var(--mark, #111113)" />
+      <g fill="none" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 37H18V29H26V21H31" stroke="#fff" />
+        <path d="M28 12H38V22M37.5 12.5L30 20" stroke="#4d8dff" />
       </g>
     </svg>
   );
 }
 
-export function Logo() {
+export function Logo({ size = 32 }: { size?: number }) {
   return (
     <span className="logo">
-      <LogoMark />
+      <LogoMark size={size} />
       <span className="logo-word">{APP_NAME}</span>
     </span>
   );

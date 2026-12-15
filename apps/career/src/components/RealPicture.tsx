@@ -47,35 +47,43 @@ export function RealPicture({ data, v, code, groupTitle, place, household, onHou
   onHours: (hours: number) => void; onEdit: () => void;
 }) {
   const head = (
-    <div className="card-head">
-      <h2 id="pic-title" className="h2">The real picture</h2>
+    <div className="group-head">
+      <h2 id="pic-title" className="group-title">The real picture</h2>
       <InfoButton ids={['oews', 'epi', 'omb-metros']} label="the real picture" />
     </div>
   );
   const who = (
-    <button className="chip chip-btn" onClick={onEdit}>
-      <span className="sr-only">Household: </span>{householdWords(household)} · {household.hours} hrs{household.offer !== null && ` · ${hourly(household.offer)}/hr offer`}<span className="chip-edit">Edit</span>
+    <button className="row" onClick={onEdit}>
+      <span className="row-main">
+        <span className="row-sub">Household</span>
+        <span>{householdWords(household)} · {household.hours} hrs a week{household.offer !== null && ` · ${hourly(household.offer)}/hr offer`}</span>
+      </span>
+      <span className="link-btn" style={{ minHeight: 0 }}>Edit</span>
     </button>
   );
-  if (!data || !v) return <section className="card skeleton" style={{ height: 360 }} aria-busy="true" aria-label="Loading the real picture" />;
+  if (!data || !v) return <section className="skeleton" style={{ height: 420 }} aria-busy="true" aria-label="Loading the real picture" />;
 
   const { county, budget, top, pic, pay } = v;
-  const budgetLine = budget ? <p className="muted">A basic budget for {householdWords(household)} in {county!.name} is <b className="text">{money(budget)}</b> a year.</p> : null;
 
   if (!pic) {
     return (
-      <section className="card picture" aria-labelledby="pic-title">
+      <section className="group" aria-labelledby="pic-title">
         {head}
-        {who}
-        <p>{!budget ? `EPI has no budget for ${place.countyName}, so there is no gap to show.` : !code ? 'BLS does not publish pay for this job, so there is no gap to show.' : `BLS does not publish pay for this job in ${place.label} or statewide, so there is no gap to show.`}</p>
-        {budgetLine}
-        {!code && <p className="fine-left">BLS state and metro pay data leaves out military jobs and a few others.</p>}
+        <div className="cell picture">
+          {who}
+          <div className="pad">
+            <p>{!budget ? `EPI has no budget for ${place.countyName}, so there is no gap to show.` : !code ? 'BLS does not publish pay for this job, so there is no gap to show.' : `BLS does not publish pay for this job in ${place.label} or statewide, so there is no gap to show.`}</p>
+            {budget ? <p className="muted">A basic budget for {householdWords(household)} in {county!.name} is <b className="text">{money(budget)}</b> a year.</p> : null}
+          </div>
+        </div>
+        {!code && <p className="foot">BLS state and metro pay data leaves out military jobs and a few others.</p>}
       </section>
     );
   }
 
   const g = pic.headlineGap;
   const even = roundTo100(g) === 0;
+  const tone = even ? '' : g < 0 ? 'is-short' : 'is-covers';
   const verdict = even ? 'About even' : g < 0 ? 'Short' : 'Covers it';
   const median = pay!.wage.h?.[3];
   const cover = pic.by === 'hour' && typeof median === 'number' && pic.gapMedian < 0 ? hoursToCover(median, pic.budget) : null;
@@ -84,39 +92,42 @@ export function RealPicture({ data, v, code, groupTitle, place, household, onHou
   const familyName = family ? data.meta.wages?.groups?.[family] ?? 'this job family' : '';
 
   return (
-    <section className="card picture" aria-labelledby="pic-title">
+    <section className="group" aria-labelledby="pic-title">
       {head}
-      {who}
-      <div className="gap-big" aria-live="polite">
-        <span className={`verdict ${even ? '' : g < 0 ? 'is-short' : 'is-covers'}`}>{verdict}</span>
-        <span className="num">{even ? '±$0' : `${money(g)}${pic.headlineAtLeast && g > 0 ? '+' : ''}`}</span>
-        <span className="unit">
-          {even ? 'about even' : g < 0 ? 'short a year' : 'to spare a year'}{' '}
-          {pic.headline === 'offer' ? `with your offer of ${hourly(household.offer!)} an hour` : level === 'family' ? `at the median pay for all ${familyName} jobs here` : 'at the median pay for this job here'}
-        </span>
+      <div className="cell picture">
+        {who}
+        <div className="pad">
+          <div className="gap-big" aria-live="polite">
+            <span className={`verdict ${tone}`}>{verdict}</span>
+            <span className={`num ${tone}`}>{even ? '±$0' : `${money(g)}${pic.headlineAtLeast && g > 0 ? '+' : ''}`}</span>
+            <span className="unit">
+              {even ? 'about even' : g < 0 ? 'short a year' : 'to spare a year'}{' '}
+              {pic.headline === 'offer' ? `with your offer of ${hourly(household.offer!)} an hour` : level === 'family' ? `at the median pay for all ${familyName} jobs here` : 'at the median pay for this job here'}
+            </span>
+          </div>
+          <PayBar {...pic} />
+        </div>
+
+        <dl className="gaps">
+          {pic.headline === 'offer' && <GapRow label="Your offer" pay={pic.offer} g={pic.gapOffer} />}
+          <GapRow label="At the median" pay={pic.median} g={pic.gapMedian} />
+          <GapRow label="At the lower end" pay={pic.lower} g={pic.gapLower} />
+          <div className="gap-row">
+            <dt>Basic budget<span className="muted">{householdWords(household)}, {county!.name}</span></dt>
+            <dd className="stack"><b>{money(pic.budget)}</b><span className="muted">a year</span></dd>
+          </div>
+        </dl>
+
+        {pic.by === 'hour' || household.offer !== null ? (
+          <div className="hours">
+            <label htmlFor="hours">Hours a week <output htmlFor="hours">{household.hours}</output></label>
+            <input id="hours" type="range" min={HOURS.min} max={HOURS.max} step={1} value={household.hours}
+              onChange={(e) => onHours(Number(e.target.value))} aria-valuetext={`${household.hours} hours a week`} />
+          </div>
+        ) : null}
       </div>
 
-      <PayBar {...pic} />
-
-      <dl className="gaps">
-        {pic.headline === 'offer' && <GapRow label="Your offer" pay={pic.offer} g={pic.gapOffer} />}
-        <GapRow label="At the median" pay={pic.median} g={pic.gapMedian} />
-        <GapRow label="At the lower end" pay={pic.lower} g={pic.gapLower} />
-        <div className="gap-row">
-          <dt>Basic budget<span className="muted">{householdWords(household)}, {county!.name}</span></dt>
-          <dd className="stack"><b>{money(pic.budget)}</b><span className="muted">a year</span></dd>
-        </div>
-      </dl>
-
-      {pic.by === 'hour' || household.offer !== null ? (
-        <div className="hours">
-          <label htmlFor="hours">Hours a week <output htmlFor="hours">{household.hours}</output></label>
-          <input id="hours" type="range" min={HOURS.min} max={HOURS.max} step={1} value={household.hours}
-            onChange={(e) => onHours(Number(e.target.value))} aria-valuetext={`${household.hours} hours a week`} />
-        </div>
-      ) : null}
-
-      <ul className="notes">
+      <ul className="foot-list">
         <li>Pay: {where}, May {from.year}. The lower end is the 25th percentile: a quarter of workers earn less.</li>
         {cover && <li>At the median, about {cover} hours a week would cover this budget.</li>}
         {pic.by === 'year' && <li>BLS reports this job’s pay by the year, so hours do not change it.</li>}
