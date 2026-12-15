@@ -10,8 +10,11 @@ export type FamilyType = (typeof FAMILY_TYPES)[number];
 
 export interface BudgetFile {
   state: string;
+  /** Edition year (from the file name). */
   year: number;
-  counties: Record<string, { name: string; total: Partial<Record<FamilyType, number>> }>;
+  /** The year whose dollars the budgets are in, read from the workbook's summary. */
+  dollars: number | null;
+  counties: Record<string, { name: string; total: Partial<Record<FamilyType, number>>; /** Set when borrowed from another county. */ approx?: string }>;
 }
 
 /** "1p2c", "1 parent 2 children", "2 adults, 1 child" -> "1p2c". */
@@ -31,7 +34,9 @@ export function epiColumns(h: string[]) {
     stateFips: find(/^st_fips$/, /^state_fips$/, /^statefips$/),
     county: find(/^county$/, /^county_name$/, /^areaname$/, /^area_name$/),
     family: find(/^family$/, /^family_type$/, /^family_size$/),
-    total: find(/^total$/, /^total_annual$/, /^annual_total$/, /^total_cost$/),
+    // EPI's sheet has a monthly "Total" and then a yearly one: take the yearly (total_2).
+    total: find(/^total_2$/) ?? find(/^total_annual$/, /^annual_total$/, /^total$/, /^total_cost$/),
+    monthlyTotal: h.includes('total_2') ? 'total' : undefined,
   };
 }
 
@@ -48,8 +53,24 @@ export function countyFips(r: Row, cols: ReturnType<typeof epiColumns>): string 
   return null;
 }
 
+/** "All budget category data are in 2025 dollars." on the Summary sheet. */
+async function dollarsYear(file: string): Promise<number | null> {
+  let year: number | null = null;
+  // Scan the summary's opening lines (normalized: "..._in_2025_dollars").
+  const spot = (h: string[]) => {
+    const m = h.join('_').match(/in_(20\d{2})_dollars/);
+    if (m) year = Number(m[1]);
+    return year !== null;
+  };
+  try {
+    for await (const _ of xlsxRows(file, spot, /summary/i)) break; // eslint-disable-line @typescript-eslint/no-unused-vars
+  } catch { /* no summary sheet, or no sentence in its first rows */ }
+  return year;
+}
+
 export async function readEpi(file: string): Promise<Map<string, BudgetFile>> {
   const year = yearFromEpiName(file);
+  const dollars = await dollarsYear(file);
   const isHeader = (h: string[]) => {
     const c = epiColumns(h);
     return Boolean(c.fips && c.family && c.total);
@@ -63,9 +84,16 @@ export async function readEpi(file: string): Promise<Map<string, BudgetFile>> {
     const fam = familyType(r[cols.family!] ?? '');
     const total = Number((r[cols.total!] ?? '').replace(/[$,]/g, ''));
     if (!fips || !fam || !Number.isFinite(total) || total <= 0) continue;
+    if (cols.monthlyTotal) {
+      // Guard against picking the wrong "Total": yearly must be 12 x monthly.
+      const monthly = Number(r[cols.monthlyTotal]);
+      if (Number.isFinite(monthly) && Math.abs(monthly * 12 - total) > 12) {
+        throw new LayoutError(`${file}: county ${fips} ${fam}: yearly total ${total} is not 12 x monthly ${monthly}`);
+      }
+    }
     const st = fips.slice(0, 2);
     let f = states.get(st);
-    if (!f) states.set(st, (f = { state: st, year, counties: {} }));
+    if (!f) states.set(st, (f = { state: st, year, dollars, counties: {} }));
     const c = (f.counties[fips] ??= { name: cols.county ? r[cols.county] : '', total: {} });
     c.total[fam] = Math.round(total);
     rows++;

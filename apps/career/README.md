@@ -13,7 +13,7 @@ covers life where you live, and one next step. The spec is [BLUEPRINT.md](BLUEPR
 ```bash
 npm install
 npm run dev            # local dev server at http://localhost:5173/career/
-npm test               # math + pipeline parser tests (Vitest)
+npm test               # math, calculator, snapshot and pipeline parser tests (Vitest)
 npm run test:flow      # main flow on a phone-sized screen (Playwright)
 npm run data:fetch     # download raw public files into data-pipeline/raw
 npm run data:build     # raw files -> public/data JSON
@@ -28,6 +28,6 @@ The accent gradient is "Lagoon" (teal to blue), set in `src/styles/tokens.css`.
 | Step | State |
 |---|---|
 | 0. Shell, tokens, tabs, sample story | Built. Flow test passes on an iPhone-sized screen. |
-| 1. Data pipeline: wages, budgets, places | Places built from Census/OMB. Wages and budgets are written and tested on sample files, but wait on two manual downloads (BLS, EPI): see [data-pipeline/README.md](data-pipeline/README.md). Golden wage tests run once those are in. |
-| 2. Calculator | Waiting on the BLS and EPI data. The result screen holds a "being added next" card where it goes. |
+| 1. Data pipeline: wages, budgets, places | Built from BLS OEWS May 2025, EPI 2026 edition, Census 2020 and OMB 2023. Golden wage and budget tests pass, and each place loads only its own files. See [data-pipeline/README.md](data-pipeline/README.md). |
+| 2. Calculator | Built. Home, About you (household, hours, an hourly offer; skippable), and The real picture: pay bar from the 10th to 90th percentile, the county budget, the gap at the median and the lower end, a live hours slider, and sources. Inputs live in the link. A test checks that every job with BLS pay gives a gap in every county. |
 | 3. AI snapshot | Built from O*NET 31.0 and the Anthropic Economic Index. Job search with common names, "X of Y tasks", the two task groups with "AI helps / AI does it" tags, a two-sentence summary, the plain-words limit, and sources in a bottom sheet. Saved results stay in the browser. |

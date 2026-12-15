@@ -97,10 +97,12 @@ describe('places', () => {
     expect(cleanPlaceName('Juneau city and borough')).toBe('Juneau');
     expect(cleanPlaceName('Paradise CDP')).toBe('Paradise');
   });
-  it('shards by first letter', () => {
-    expect(shardOf('Akron')).toBe('a');
-    expect(shardOf('Ñuñoa')).toBe('n');
-    expect(shardOf('29 Palms')).toBe('0');
+  it('shards by the first two letters or digits', () => {
+    expect(shardOf('Akron')).toBe('ak');
+    expect(shardOf('St. Louis')).toBe('st');
+    expect(shardOf('Española')).toBe('es');
+    expect(shardOf('29 Palms')).toBe('29');
+    expect(shardOf('X')).toBe('x_');
   });
 });
 
@@ -129,5 +131,22 @@ describe('AI use by task (Anthropic Economic Index)', () => {
     expect(ai.droppedNotWork).toBe(1);
     expect(ai.tag.get('2')).toBe('assist'); // API's 95% automation does not count toward the tag
     expect(ai.tag.get('3')).toBeNull();     // too close to call
+  });
+});
+
+describe('BLS pay codes for O*NET jobs', async () => {
+  const { payCodeFor, topCodeFrom } = await import('../data-pipeline/wages');
+  const known = new Set(['35-2014', '13-1020', '21-1018', '25-9045', '53-1047']);
+  it('uses the job’s own code, a mapped line, or the group ending in 0', () => {
+    expect(payCodeFor('35-2014', known)).toBe('35-2014');
+    expect(payCodeFor('13-1022', known)).toBe('13-1020');
+    expect(payCodeFor('21-1014', known)).toBe('21-1018');
+    expect(payCodeFor('25-9043', known)).toBe('25-9045');
+    expect(payCodeFor('53-1043', known)).toBe('53-1047');
+    expect(payCodeFor('55-1011', known)).toBeNull();
+  });
+  it('reads the top code note', () => {
+    expect(topCodeFrom('x #  = indicates a wage equal to or greater than $115.00 per hour or $239,200 per year y')).toEqual({ hourly: 115, yearly: 239200 });
+    expect(() => topCodeFrom('nothing here')).toThrow(/top|equal to or greater/);
   });
 });

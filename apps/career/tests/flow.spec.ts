@@ -58,7 +58,7 @@ test('the last card has one action that leads back to the search', async ({ page
   await expect(page.getByRole('heading', { name: /How is AI changing your work/ })).toBeVisible();
 });
 
-test('job and place search lead to the AI snapshot, which can be saved', async ({ page }) => {
+test('job and place search lead through About you to the real picture and the AI snapshot, which can be saved', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('combobox', { name: 'Your job, or one you want' }).fill('line cook');
   await page.getByRole('option', { name: 'Line Cook Cooks, Restaurant', exact: true }).click();
@@ -67,8 +67,29 @@ test('job and place search lead to the AI snapshot, which can be saved', async (
   await expect(page.getByRole('combobox', { name: 'Where you live or want to work' })).toHaveValue('Akron, OH (Summit County)');
   await page.getByRole('button', { name: 'Show me the real picture' }).click();
 
-  await expect(page).toHaveURL(/#\/result\?job=35-2014/);
+  // About you: optional. Two adults and one kid.
+  await expect(page.getByRole('heading', { name: 'Who are you covering?' })).toBeVisible();
+  await page.getByRole('group', { name: 'Adults' }).getByRole('radio', { name: '2', exact: true }).check();
+  await page.getByRole('group', { name: 'Kids' }).getByRole('radio', { name: '1', exact: true }).check();
+  await page.getByRole('button', { name: 'See my real picture' }).click();
+
+  await expect(page).toHaveURL(/#\/result\?job=35-2014.*who=2p1c/);
   await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
+
+  // The real picture: Akron metro median $17.32 x 2,080 = $36,025.60, shown as $36,000.
+  const pic = page.getByRole('region', { name: 'The real picture' });
+  await expect(pic.getByText('short a year', { exact: false }).first()).toBeVisible();
+  await expect(pic.getByText('$36,000 a year')).toBeVisible();
+  await expect(pic.getByText(/2 adults, 1 kid, Summit County/)).toBeVisible();
+  await expect(pic.getByText(/Akron, OH, May 2025/)).toBeVisible();
+  await pic.getByRole('slider', { name: /Hours a week/ }).fill('60');
+  await expect(pic.getByText('$54,000 a year')).toBeVisible();
+  await expect(page).toHaveURL(/hours=60/);
+  await pic.getByRole('button', { name: 'Sources for the real picture' }).click();
+  const paySheet = page.getByRole('dialog', { name: 'Where this comes from' });
+  await expect(paySheet).toContainText('May 2025 estimates');
+  await expect(paySheet).toContainText('2026 edition, in 2025 dollars');
+  await page.keyboard.press('Escape');
   await expect(page.getByText(/^\d+ of \d+$/)).toBeVisible();
   await expect(page.getByText(/not that the job is going away/)).toBeVisible();
   await expect(page.getByRole('region', { name: 'AI is already used for these' })).toBeVisible();
@@ -85,6 +106,25 @@ test('job and place search lead to the AI snapshot, which can be saved', async (
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Saved' }).click();
   await page.getByRole('link', { name: /Line Cook.*Akron, OH/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
+  await expect(page).toHaveURL(/who=2p1c&hours=60/);
+});
+
+test('About you can be skipped, and a job paid by the year ignores hours', async ({ page }) => {
+  await page.goto('./#/about?job=25-2021&title=Elementary+School+Teachers&place=Las+Vegas~NV~32003');
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  const pic = page.getByRole('region', { name: 'The real picture' });
+  await expect(pic.getByText(/1 adult, no kids, Clark County/)).toBeVisible();
+  await expect(pic.getByText(/by the year, so hours do not change it/)).toBeVisible();
+  await expect(pic.getByRole('slider')).toHaveCount(0);
+});
+
+test('a result without a place asks for one', async ({ page }) => {
+  await page.goto('./#/result?job=35-2014&title=Line+Cook');
+  await page.getByRole('combobox', { name: 'Where you live or want to work' }).fill('Esmeralda');
+  await page.getByRole('option', { name: /Esmeralda County, NV/ }).click();
+  await page.getByRole('button', { name: 'See my real picture' }).click();
+  const pic = page.getByRole('region', { name: 'The real picture' });
+  await expect(pic.getByText(/Nevada statewide, May 2025/)).toBeVisible();
 });
 
 test('a shared result link opens straight to the snapshot', async ({ page }) => {

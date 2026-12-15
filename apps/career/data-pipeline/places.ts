@@ -12,6 +12,8 @@ export interface PlacesResult {
   counties: Map<string, { name: string; state: string; metro: string | null }>;
   metros: Record<string, string>;
   dropped: string[];
+  /** Connecticut planning region -> old county -> number of towns it took from that county. */
+  ctRegionOldCounties: Map<string, Map<string, number>>;
 }
 
 const MAX_STATE_FIPS = 56; // 50 states + DC; territories are left out of version 1
@@ -45,11 +47,15 @@ export async function buildPlaces(rawDir: string): Promise<PlacesResult> {
   const ct = delimitedRows(path.join(rawDir, 'ct_cou_to_cousub_crosswalk.txt'));
   const ctTownRegion = new Map<string, string>(); // town name -> region fips
   const ctOldToNew = new Map<string, Set<string>>();
+  const ctRegionOldCounties = new Map<string, Map<string, number>>();
   for (const r of ct) {
     if (!/^\d{3}$/.test(r.new_countyfp)) continue; // footnote / blank lines
     const region = '09' + r.new_countyfp;
     add(region, r.new_county_namelsad, 'CT');
     ctTownRegion.set(cleanPlaceName(r.cousub_namelsad).toLowerCase(), region);
+    const olds = ctRegionOldCounties.get(region) ?? new Map<string, number>();
+    olds.set('09' + r.old_countyfp, (olds.get('09' + r.old_countyfp) ?? 0) + 1);
+    ctRegionOldCounties.set(region, olds);
     const old = ctOldToNew.get(r.old_countyfp) ?? new Set();
     old.add(region);
     ctOldToNew.set(r.old_countyfp, old);
@@ -86,11 +92,13 @@ export async function buildPlaces(rawDir: string): Promise<PlacesResult> {
   for (const [fips, c] of counties) push(c.name, fips);
 
   entries.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
-  return { entries, counties, metros, dropped };
+  return { entries, counties, metros, dropped, ctRegionOldCounties };
 }
 
-/** Shard key: the first letter of the name, so search loads one small file. */
-export const shardOf = (label: string) => {
-  const c = label.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toLowerCase();
-  return /[a-z]/.test(c) ? c : '0';
-};
+/**
+ * Shard key: the first two letters or digits of the name, so search loads
+ * one small file ("Akron" -> "ak", "St. Louis" -> "st", "29 Palms" -> "29").
+ * Must match shardOf in src/lib/data.ts.
+ */
+export const shardOf = (label: string) =>
+  label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 2).padEnd(2, '_');

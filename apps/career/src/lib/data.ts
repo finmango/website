@@ -25,10 +25,8 @@ const toPlace = (e: PlaceEntry): Place => ({ label: e[0], state: e[1], county: e
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export function shardOf(q: string) {
-  const c = fold(q).replace(/[^a-z0-9]/g, '').charAt(0);
-  return /[a-z]/.test(c) ? c : '0';
-}
+/** Must match shardOf in data-pipeline/places.ts. */
+export const shardOf = (q: string) => fold(q).replace(/[^a-z0-9]/g, '').slice(0, 2).padEnd(2, '_');
 
 /** Search cities, towns and counties. "akron", "akron oh", "summit county". */
 export async function searchPlaces(query: string, limit = 8): Promise<Place[]> {
@@ -36,7 +34,8 @@ export async function searchPlaces(query: string, limit = 8): Promise<Place[]> {
   if (q.length < 2) return [];
   const m = q.match(/^(.*?)\s+([a-z]{2})$/);
   const [name, st] = m ? [m[1], m[2]] : [q, ''];
-  const list = await loadJson<PlaceEntry[]>(`places/${shardOf(name)}.json`);
+  if (name.replace(/[^a-z0-9]/g, '').length < 2) return [];
+  const list = await loadJson<PlaceEntry[]>(`places/${shardOf(name)}.json`).catch(() => [] as PlaceEntry[]);
   const hits: PlaceEntry[] = [];
   for (const e of list) {
     const n = fold(e[0]);

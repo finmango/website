@@ -6,7 +6,7 @@ import { StoryRings } from '../components/StoryRings';
 import { APP_NAME } from '../config';
 import { placeKey, type Job, type Place } from '../lib/data';
 import { go } from '../lib/route';
-import { resultHash } from '../lib/saved';
+import { resultParams } from '../lib/saved';
 
 export function Home({ seen }: { seen: Set<string> }) {
   const [job, setJob] = useState<Job | null>(null);
@@ -28,7 +28,7 @@ export function Home({ seen }: { seen: Set<string> }) {
       </section>
 
       <div className="thumb-zone">
-        <button className="btn-accent" disabled={!ready} onClick={() => ready && go(resultHash({ soc: job.soc, job: job.title, place: placeKey(place) }))}>
+        <button className="btn-accent" disabled={!ready} onClick={() => ready && go(`about?${resultParams({ soc: job.soc, job: job.title, place: placeKey(place) })}`)}>
           Show me the real picture
         </button>
         <p className="fine">Free. No account. Nothing leaves your phone.</p>
