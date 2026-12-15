@@ -9,6 +9,7 @@ import { familyType, readEpi, yearFromEpiName } from '../data-pipeline/budgets';
 import { cleanPlaceName, shardOf } from '../data-pipeline/places';
 import { pay, readOews, yearFromName, type Occupation } from '../data-pipeline/wages';
 import { yearlyPay } from '../src/lib/math';
+import { readAei } from '../data-pipeline/jobs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'career-pipeline-'));
 
@@ -100,5 +101,33 @@ describe('places', () => {
     expect(shardOf('Akron')).toBe('a');
     expect(shardOf('Ñuñoa')).toBe('n');
     expect(shardOf('29 Palms')).toBe('0');
+  });
+});
+
+describe('AI use by task (Anthropic Economic Index)', () => {
+  const head = 'date_start,date_end,geo_id,geo_level,category_name,hierarchy_level,metric_id,value,node_name,node_external_id';
+  const row = (metric: string, value: number, id: string, geo = 'GLOBAL,global') =>
+    `2026-05-01,2026-06-01,${geo},onet,0,${metric},${value},"Task, with a comma",${id}`;
+
+  it('counts work use only, and tags assist vs automate from Claude.ai chats', async () => {
+    const chat = path.join(dir, 'aei_claude_ai_test.csv');
+    const api = path.join(dir, 'aei_1p_api_test.csv');
+    fs.writeFileSync(chat, [head,
+      row('pct', 0.0, '1'), row('use_case_work_pct', 1.2, '1'),                    // recipes at home: not work
+      row('pct', 0.3, '2'), row('use_case_work_pct', 60, '2'),
+      row('collaboration_bucket_augmentation_pct', 70, '2'), row('collaboration_bucket_automation_pct', 30, '2'),
+      row('pct', 0.1, '3'), row('use_case_work_pct', 40, '3'),
+      row('collaboration_bucket_augmentation_pct', 52, '3'), row('collaboration_bucket_automation_pct', 48, '3'),
+      row('pct', 0.2, '4', 'USA,country'),                                          // not global: ignored
+    ].join('\n'));
+    fs.writeFileSync(api, [head,
+      row('pct', 0.5, '2'), row('use_case_work_pct', 95, '2'),
+      row('collaboration_bucket_augmentation_pct', 5, '2'), row('collaboration_bucket_automation_pct', 95, '2'),
+    ].join('\n'));
+    const ai = await readAei([chat, api]);
+    expect([...ai.observed].sort()).toEqual(['2', '3']);
+    expect(ai.droppedNotWork).toBe(1);
+    expect(ai.tag.get('2')).toBe('assist'); // API's 95% automation does not count toward the tag
+    expect(ai.tag.get('3')).toBeNull();     // too close to call
   });
 });

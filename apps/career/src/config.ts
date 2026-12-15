@@ -15,3 +15,10 @@ export const DEFAULT_ACCENT: Accent = 'lagoon';
 
 /** Stories advance on their own after this many ms (never with reduced motion). */
 export const STORY_CARD_MS = 6000;
+
+/**
+ * AI snapshot levels: the share of a job's tasks with observed AI use.
+ * Near the thirds of the 774 jobs with O*NET tasks (AEI June 2026 release, work use only):
+ * a third are under 4%, a third are 19% or more. Re-check on refresh.
+ */
+export const AI_LEVELS = { lowBelow: 0.05, highFrom: 0.2 } as const;

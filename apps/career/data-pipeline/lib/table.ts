@@ -70,19 +70,25 @@ export async function* xlsxRows(
   throw new LayoutError(`${file}: no sheet matching ${sheet} (sheets: ${names.join(', ')})`);
 }
 
-/** Read a pipe- or comma-delimited text file with a header line. */
+/**
+ * Read a delimited text file with a header line. Census files quote fields
+ * and can break a header across lines; O*NET tab files never quote, and
+ * their text can hold a lone '"', so quote handling is off for tabs.
+ */
 export function delimitedRows(file: string, sep = '|'): Row[] {
-  const text = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
-  // Census headers can contain quoted line breaks: join them before splitting.
+  const text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+  const quoted = sep !== '\t';
   const lines: string[] = [];
   let buf = '';
   for (const line of text.split(/\r?\n/)) {
+    if (!quoted) { if (line.trim()) lines.push(line); continue; }
     buf = buf ? `${buf} ${line}` : line;
     if ((buf.match(/"/g) ?? []).length % 2 === 0) { if (buf.trim()) lines.push(buf); buf = ''; }
   }
-  const header = lines[0].split(sep).map((h) => norm(h.replace(/"/g, '')));
+  const unq = (v: string) => (quoted ? v.replace(/^"|"$/g, '') : v);
+  const header = lines[0].split(sep).map((h) => norm(unq(h)));
   return lines.slice(1).map((l) => {
-    const vals = l.split(sep).map((v) => v.replace(/^"|"$/g, '').trim());
+    const vals = l.split(sep).map((v) => unq(v).trim());
     const o: Row = {};
     header.forEach((k, i) => (o[k] = vals[i] ?? ''));
     return o;

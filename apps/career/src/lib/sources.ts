@@ -61,7 +61,8 @@ export const SOURCES: Record<SourceId, Source> = {
     name: 'Anthropic Economic Index',
     publisher: 'Anthropic',
     url: 'https://www.anthropic.com/economic-index',
-    limits: 'Measures how people use Claude, not all AI. AI use on a task means the task is changing, not that the job is going away.',
-    terms: 'MIT license (Hugging Face dataset Anthropic/EconomicIndex). Keep the copyright notice; cite Anthropic.',
+    limits:
+      'Measures how people use Claude, not all AI. A task counts only when at least 1 in 10 of its chats were for work. AI use on a task means the task is changing, not that the job is going away. "AI helps" or "AI does it" comes from people’s own chats.',
+    terms: 'Data under CC-BY (code under MIT), per the dataset README. Cite Anthropic.',
   },
 };

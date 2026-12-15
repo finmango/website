@@ -5,6 +5,7 @@ import { storyById } from './content/mango-stories';
 import { go, useRoute } from './lib/route';
 import { markSeen, readSeen } from './lib/seen';
 import { Home } from './screens/Home';
+import { Result } from './screens/Result';
 import { Saved } from './screens/Saved';
 import { Search } from './screens/Search';
 import { Stories } from './screens/Stories';
@@ -18,7 +19,8 @@ export function App() {
   return (
     <div className="phone">
       <button className="skip" onClick={() => document.querySelector<HTMLElement>('main')?.focus()}>Skip to content</button>
-      {route.tab === 'home' && <Home seen={seen} />}
+      {route.result && <Result key={route.result.toString()} params={route.result} />}
+      {!route.result && route.tab === 'home' && <Home seen={seen} />}
       {route.tab === 'search' && <Search />}
       {route.tab === 'stories' && <Stories seen={seen} />}
       {route.tab === 'saved' && <Saved />}

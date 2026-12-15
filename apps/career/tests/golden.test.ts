@@ -8,6 +8,7 @@ import { yearlyPay } from '../src/lib/math';
 import type { WageFile } from '../data-pipeline/wages';
 import type { BudgetFile } from '../data-pipeline/budgets';
 import type { PlaceEntry } from '../data-pipeline/places';
+import { AI_LIMIT, snapshot, type JobFile } from '../src/lib/snapshot';
 
 const DATA = path.join(__dirname, '..', 'public', 'data');
 const read = <T>(rel: string): T => {
@@ -62,6 +63,39 @@ describe('each place loads only the data it needs', () => {
       for (const f of fs.readdirSync(path.join(DATA, dir))) {
         expect(fs.statSync(path.join(DATA, dir, f)).size, `${dir}/${f}`).toBeLessThan(150_000);
       }
+    }
+  });
+});
+
+describe('AI snapshot data (O*NET + Anthropic Economic Index)', () => {
+  const jobs = fs.existsSync(path.join(DATA, 'jobs')) ? fs.readdirSync(path.join(DATA, 'jobs')) : [];
+
+  it('every job with task data gives two task groups, a count and a two-sentence summary', () => {
+    expect(jobs.length).toBeGreaterThan(800);
+    let withTasks = 0;
+    for (const f of jobs) {
+      const job = read<JobFile>(`jobs/${f}`);
+      const s = snapshot(job);
+      expect(s.used.length + s.little.length, f).toBe(job.tasks.length);
+      if (!job.tasks.length) { expect(s.summary).toMatch(/do not have a task list/); continue; }
+      expect(s.summary.split(/(?<=\.)\s/), f).toHaveLength(2);
+      withTasks++;
+    }
+    expect(withTasks).toBeGreaterThan(700);
+    expect(AI_LIMIT).toMatch(/not that the job is going away/);
+  });
+
+  it('software developers show more AI use than restaurant cooks', () => {
+    const dev = snapshot(read<JobFile>('jobs/15-1252.json'));
+    const cook = snapshot(read<JobFile>('jobs/35-2014.json'));
+    expect(dev.share).toBeGreaterThan(cook.share);
+    expect(dev.level).toBe('high');
+  });
+
+  it('the job index finds common nicknames', () => {
+    const index = read<[string, string, number][]>('job-index.json');
+    for (const [name, soc] of [['Line Cook', '35-2014'], ['Certified Nursing Assistant (CNA)', '31-1131'], ['Baristas', '35-3023'], ['Software Engineer', '15-1252']]) {
+      expect(index.some((e) => e[0].toLowerCase() === name.toLowerCase() && e[1] === soc), name).toBe(true);
     }
   });
 });

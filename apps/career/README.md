@@ -29,4 +29,6 @@ Review the three accent gradients with `?accent=lagoon`, `?accent=meadow` or
 | Step | State |
 |---|---|
 | 0. Shell, tokens, tabs, sample story | Built. Flow test passes on an iPhone-sized screen. |
-| 1. Data pipeline: wages, budgets, places | Places built from Census/OMB. Wages and budgets are written and tested on sample files, but wait on two manual downloads (BLS, EPI): see [data-pipeline/README.md](data-pipeline/README.md). Golden tests run once those are in. |
+| 1. Data pipeline: wages, budgets, places | Places built from Census/OMB. Wages and budgets are written and tested on sample files, but wait on two manual downloads (BLS, EPI): see [data-pipeline/README.md](data-pipeline/README.md). Golden wage tests run once those are in. |
+| 2. Calculator | Waiting on the BLS and EPI data. The result screen holds a "being added next" card where it goes. |
+| 3. AI snapshot | Built from O*NET 31.0 and the Anthropic Economic Index. Job search with common names, "X of Y tasks", the two task groups with "AI helps / AI does it" tags, a two-sentence summary, the plain-words limit, and sources in a bottom sheet. Saved results stay in the browser. |

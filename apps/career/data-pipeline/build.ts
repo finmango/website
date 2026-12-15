@@ -6,6 +6,7 @@ import path from 'node:path';
 import { buildPlaces, shardOf, type PlaceEntry } from './places';
 import { findOewsFile, readOews, type Occupation } from './wages';
 import { findEpiFile, readEpi } from './budgets';
+import { buildJobs, readAei } from './jobs';
 import { LayoutError } from './lib/table';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -69,6 +70,28 @@ try {
 } catch (e) {
   if (!(e instanceof LayoutError)) throw e;
   missing.push(`budgets: ${e.message}`);
+}
+
+// Jobs (O*NET 31.0 + Anthropic Economic Index).
+try {
+  const aeiDir = path.join(RAW, 'aei');
+  const aeiFiles = fs.existsSync(aeiDir) ? fs.readdirSync(aeiDir).filter((f) => /^aei_(claude_ai|1p_api)_.*\.csv$/.test(f)).map((f) => path.join(aeiDir, f)) : [];
+  if (!aeiFiles.length) throw new LayoutError(`missing Anthropic Economic Index task files in ${aeiDir}: run npm run data:fetch`);
+  const ai = await readAei(aeiFiles);
+  const readme = fs.readFileSync(path.join(RAW, 'onet', 'Read Me.txt'), 'utf8');
+  const onetVersion = readme.match(/O\*NET (\d+\.\d+) Database/)?.[1];
+  const onetRelease = readme.match(/^(\w+ \d{4}) Release/m)?.[1];
+  if (!onetVersion || !onetRelease) throw new LayoutError('cannot read the O*NET version and release month from raw/onet/Read Me.txt');
+  const { files, index } = buildJobs(path.join(RAW, 'onet'), ai);
+  fresh('jobs');
+  for (const f of files) write(`jobs/${f.soc}.json`, f);
+  write('job-index.json', index);
+  const withAi = files.filter((f) => f.tasks.some((t) => t[2])).length;
+  meta.jobs = { onet: onetVersion, onetRelease, aei: ai.period, jobs: files.length, titles: index.length, jobsWithAiUse: withAi, tasksObserved: ai.observed.size, tasksDroppedNotWork: ai.droppedNotWork };
+  console.log(`jobs: O*NET ${onetVersion}, ${files.length} jobs, ${index.length} titles; AI use ${ai.period.start} to ${ai.period.end} on ${ai.observed.size} tasks (${ai.droppedNotWork} left out: mostly personal use)`);
+} catch (e) {
+  if (!(e instanceof LayoutError)) throw e;
+  missing.push(`jobs: ${e.message}`);
 }
 
 write('meta.json', meta);

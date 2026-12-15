@@ -53,6 +53,35 @@ for (const { url, want } of OEWS) {
   console.log(`saved ${path.basename(entry.entryName)}`);
 }
 
+// O*NET database (tab-delimited text), version set here; check onetcenter.org for the latest.
+const ONET = 'https://www.onetcenter.org/dl_files/database/db_31_0_text.zip';
+const ONET_FILES = ['Occupation Data.txt', 'Task Statements.txt', 'Related Occupations.txt', 'Job Zones.txt', 'Education.txt', 'Sample of Reported Titles.txt', 'Read Me.txt'];
+const onetDir = path.join(RAW, 'onet');
+if (!ONET_FILES.every((f) => fs.existsSync(path.join(onetDir, f)))) {
+  const buf = await get(ONET);
+  if (!buf) manual.push(`Download ${ONET}, then unzip these files into data-pipeline/raw/onet/: ${ONET_FILES.join(', ')}`);
+  else {
+    fs.mkdirSync(onetDir, { recursive: true });
+    for (const e of new AdmZip(buf).getEntries()) {
+      const name = path.basename(e.entryName);
+      if (ONET_FILES.includes(name)) fs.writeFileSync(path.join(onetDir, name), e.getData());
+    }
+    console.log('saved O*NET files');
+  }
+}
+
+// Anthropic Economic Index: the newest release's monthly task data (CC-BY).
+const AEI = 'https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_06_26/data';
+const aeiDir = path.join(RAW, 'aei');
+fs.mkdirSync(aeiDir, { recursive: true });
+for (const name of ['aei_claude_ai_2026-06-26.csv', 'aei_1p_api_2026-06-26.csv']) {
+  if (fs.existsSync(path.join(aeiDir, name))) continue;
+  const buf = await get(`${AEI}/${name}`);
+  if (!buf) { manual.push(`Download ${AEI}/${name} into data-pipeline/raw/aei/`); continue; }
+  fs.writeFileSync(path.join(aeiDir, name), buf);
+  console.log(`saved ${name}`);
+}
+
 if (!fs.readdirSync(RAW).some((f) => /^fbc.*\.xlsx$/i.test(f))) {
   manual.push('Go to https://www.epi.org/resources/budget/, download the full dataset (.xlsx), and save it into data-pipeline/raw/ with the year in its name, e.g. fbc_data_2025.xlsx');
 }

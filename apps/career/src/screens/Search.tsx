@@ -1,15 +1,18 @@
+// Search: look up any job's AI snapshot without picking a place.
 import { useState } from 'react';
-import { PlaceSearch } from '../components/PlaceSearch';
-import type { Place } from '../lib/data';
+import { JobSearch } from '../components/JobSearch';
+import type { Job } from '../lib/data';
+import { go } from '../lib/route';
+import { resultHash } from '../lib/saved';
 
 export function Search() {
-  const [place, setPlace] = useState<Place | null>(null);
+  const [job, setJob] = useState<Job | null>(null);
   return (
     <main className="screen" id="main" tabIndex={-1}>
       <header className="top"><h1>Search</h1></header>
       <section className="card">
-        <PlaceSearch value={place} onChange={setPlace} />
-        <p className="muted">Job search with common nicknames arrives with the calculator.</p>
+        <JobSearch value={job} onChange={(j) => { setJob(j); if (j) go(resultHash({ soc: j.soc, job: j.title })); }} />
+        <p className="muted">Search by job title or a common name for it, like “CNA” or “line cook.”</p>
       </section>
     </main>
   );

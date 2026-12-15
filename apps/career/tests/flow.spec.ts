@@ -58,14 +58,39 @@ test('the last card has one action that leads back to the search', async ({ page
   await expect(page.getByRole('heading', { name: /How is AI changing your work/ })).toBeVisible();
 });
 
-test('place search finds a city from real Census data', async ({ page }) => {
+test('job and place search lead to the AI snapshot, which can be saved', async ({ page }) => {
   await page.goto('./');
-  await page.getByLabel('Your job, or one you want').fill('Cook');
-  await page.getByRole('combobox').fill('Akron oh');
+  await page.getByRole('combobox', { name: 'Your job, or one you want' }).fill('line cook');
+  await page.getByRole('option', { name: 'Line Cook Cooks, Restaurant', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Where you live or want to work' }).fill('Akron oh');
   await page.getByRole('option', { name: /Akron, OH/ }).click();
-  await expect(page.getByRole('combobox')).toHaveValue('Akron, OH (Summit County)');
+  await expect(page.getByRole('combobox', { name: 'Where you live or want to work' })).toHaveValue('Akron, OH (Summit County)');
   await page.getByRole('button', { name: 'Show me the real picture' }).click();
-  await expect(page.getByRole('dialog')).toContainText('metro-area pay (area 10420)');
+
+  await expect(page).toHaveURL(/#\/result\?job=35-2014/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
+  await expect(page.getByText(/^\d+ of \d+$/)).toBeVisible();
+  await expect(page.getByText(/not that the job is going away/)).toBeVisible();
+  await expect(page.getByRole('region', { name: 'AI is already used for these' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Little AI use so far' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Sources for the AI snapshot' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Where this comes from' });
+  await expect(sheet).toContainText('Anthropic Economic Index');
+  await expect(sheet).toContainText('April 2026 to May 2026');
+  await expect(sheet).toContainText('O*NET 31.0');
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Save this result' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Saved' }).click();
+  await page.getByRole('link', { name: /Line Cook.*Akron, OH/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Line Cook' })).toBeVisible();
+});
+
+test('a shared result link opens straight to the snapshot', async ({ page }) => {
+  await page.goto('./#/result?job=15-1252&title=Software+Engineer');
+  await expect(page.getByRole('heading', { level: 1, name: 'Software Engineer' })).toBeVisible();
+  await expect(page.getByText('Software Developers')).toBeVisible();
 });
 
 test('swipe down closes a story; holding does not skip ahead', async ({ page }) => {
