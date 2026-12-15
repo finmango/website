@@ -22,6 +22,9 @@ npm run build          # typecheck, then build into /career
 ```
 
 The accent gradient is "Lagoon" (teal to blue), set in `src/styles/tokens.css`.
+The logo mark (rising steps into an arrow) is `src/components/Logo.tsx` and
+`public/icon.svg`. The home header shows "powered by" with FinMango's own
+wordmark (`public/brand/`, copied from the main site).
 
 ## Build status
 
@@ -31,3 +34,4 @@ The accent gradient is "Lagoon" (teal to blue), set in `src/styles/tokens.css`.
 | 1. Data pipeline: wages, budgets, places | Built from BLS OEWS May 2025, EPI 2026 edition, Census 2020 and OMB 2023. Golden wage and budget tests pass, and each place loads only its own files. See [data-pipeline/README.md](data-pipeline/README.md). |
 | 2. Calculator | Built. Home, About you (household, hours, an hourly offer; skippable), and The real picture: pay bar from the 10th to 90th percentile, the county budget, the gap at the median and the lower end, a live hours slider, and sources. Inputs live in the link. A test checks that every job with BLS pay gives a gap in every county. |
 | 3. AI snapshot | Built from O*NET 31.0 and the Anthropic Economic Index. Job search with common names, "X of Y tasks", the two task groups with "AI helps / AI does it" tags, a two-sentence summary, the plain-words limit, and sources in a bottom sheet. Saved results stay in the browser. |
+| 4. Next step and Mango Stories | Built. Every result ends with one next step: related jobs that pay more here (when pay falls short), one skill to build (pay covers it and AI use is high), or questions to ask an employer. Each links the story that fits. Eight Mango Stories, all drafts for FinMango to review. |

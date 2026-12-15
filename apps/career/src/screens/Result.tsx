@@ -3,10 +3,13 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { PlaceSearch } from '../components/PlaceSearch';
+import { NextStep } from '../components/NextStep';
 import { RealPicture } from '../components/RealPicture';
 import { InfoButton } from '../components/SourceSheet';
 import { jobBySoc, loadJson, placeFromKey, placeKey, placeText, type Job, type Place } from '../lib/data';
+import { nextStep, paths } from '../lib/nextStep';
 import { readHousehold, writeHousehold, type Household } from '../lib/picture';
+import { usePlaceData, view } from '../lib/placeData';
 import { go } from '../lib/route';
 import { isSaved, resultParams, toggleSaved } from '../lib/saved';
 import { AI_LIMIT, snapshot, TAG_WORDS, type JobFile, type TaskEntry } from '../lib/snapshot';
@@ -67,6 +70,7 @@ export function Result({ params }: { params: URLSearchParams }) {
       .catch(() => live && setFailed(true));
     return () => { live = false; };
   }, [soc, placeParam]); // eslint-disable-line react-hooks/exhaustive-deps
+  const placeData = usePlaceData(place);
 
   const back = (
     <header className="top">
@@ -96,6 +100,13 @@ export function Result({ params }: { params: URLSearchParams }) {
   }
 
   const s = snapshot(file);
+  const code = file.pay === undefined ? soc : file.pay?.[0] ?? null;
+  const v = place && placeData ? view(placeData, code, place, household) : null;
+  const options = v?.pic && placeData ? paths(file.related, placeData.files, household, v.top, v.pic.median.value, v.budget) : [];
+  // Wait for the place's data before picking, so the card does not change under the reader.
+  const step = place && !placeData ? null : nextStep(v?.pic?.headlineGap ?? null, s.level, file, options);
+  const openJob = (otherSoc: string, title: string) =>
+    go(`result?${writeHousehold(resultParams({ soc: otherSoc, job: title, place: placeParam || undefined }), household)}`);
   return (
     <main className="screen result" id="main" tabIndex={-1}>
       {back}
@@ -110,7 +121,9 @@ export function Result({ params }: { params: URLSearchParams }) {
 
       {place ? (
         <RealPicture
-          code={file.pay === undefined ? soc : file.pay?.[0] ?? null}
+          data={placeData}
+          v={v}
+          code={code}
           groupTitle={file.pay?.[1]}
           place={place}
           household={household}
@@ -141,6 +154,8 @@ export function Result({ params }: { params: URLSearchParams }) {
         <TaskList tasks={s.used} label="AI is already used for these" />
         <TaskList tasks={s.little} label="Little AI use so far" />
       </section>
+
+      {step ? <NextStep step={step} open={openJob} /> : <div className="card skeleton" style={{ height: 200 }} aria-busy="true" />}
 
       <div className="thumb-zone">
         <button className="btn-ghost" aria-pressed={saved} onClick={() => setSaved(toggleSaved({ soc, job: job.title, place: placeParam || undefined, placeText: place ? placeText(place) : undefined, household: householdQuery }))}>

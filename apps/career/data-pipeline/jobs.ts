@@ -16,10 +16,13 @@ export interface JobFile {
   education: string | null;
   zone: number | null;
   tasks: TaskEntry[];
-  related: [string, string][]; // [soc, title]
+  /** O*NET related jobs: [soc, title, BLS pay code or null, typical education or null]. */
+  related: RelatedJob[];
   /** BLS pay code: [code] when it is the job's own, [code, BLS title] when pay comes from a wider BLS line, null when BLS has none. */
   pay?: [string] | [string, string] | null;
 }
+
+export type RelatedJob = [string, string, string | null, string | null];
 
 /** [title people search for, soc, rank: 0 O*NET title, 1 common title, 2 other] */
 export type JobIndexEntry = [string, string, 0 | 1 | 2];
@@ -201,14 +204,15 @@ export function buildJobs(onetDir: string, ai: AiUse) {
     }
     // Core tasks first, then AI-observed first within each group: stable and readable.
     list.sort((a, b) => Number(b[1]) - Number(a[1]));
-    const rel: [string, string][] = [];
+    const rel: RelatedJob[] = [];
     const relSeen = new Set([soc]);
     for (const code of codes) {
       for (const r of (relBy.get(code) ?? []).sort((a, b) => Number(a.index) - Number(b.index))) {
         const rs = socOf(r.related_o_net_soc_code);
         if (relSeen.has(rs) || !chosen.has(rs)) continue;
         relSeen.add(rs);
-        rel.push([rs, occByCode.get(chosen.get(rs)![0])!.title]);
+        const re = eduBy.get(chosen.get(rs)![0]);
+        rel.push([rs, occByCode.get(chosen.get(rs)![0])!.title, null, re ? EDUCATION[re.cat] ?? null : null]);
       }
     }
     const e = eduBy.get(codes[0]);
@@ -219,7 +223,7 @@ export function buildJobs(onetDir: string, ai: AiUse) {
       education: e ? EDUCATION[e.cat] ?? null : null,
       zone: zoneBy.get(codes[0]) ?? null,
       tasks: list,
-      related: rel.slice(0, 10),
+      related: rel.slice(0, 20),
     });
   }
 

@@ -110,6 +110,9 @@ try {
     f.pay = code ? (code === f.soc ? [code] : [code, occupations.get(code)!.title]) : null;
     if (!code) noPay.push(f.soc);
   }
+  // Related jobs carry their own pay code, so paths need no extra requests.
+  const payBy = new Map(files.map((f) => [f.soc, f.pay?.[0] ?? null]));
+  for (const f of files) for (const r of f.related) r[2] = payBy.get(r[0]) ?? null;
   const unexpected = noPay.filter((s) => !s.startsWith('55-'));
   if (unexpected.length) console.log(`jobs without BLS pay (expected: legislators, fishers and hunters, military): ${unexpected.join(', ')}`);
   fresh('jobs');

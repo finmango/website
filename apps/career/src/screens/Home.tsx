@@ -1,9 +1,9 @@
 // Home: one promise, story rings, one big search card, one button.
 import { useState } from 'react';
 import { JobSearch } from '../components/JobSearch';
+import { Logo, PoweredBy } from '../components/Logo';
 import { PlaceSearch } from '../components/PlaceSearch';
 import { StoryRings } from '../components/StoryRings';
-import { APP_NAME } from '../config';
 import { placeKey, type Job, type Place } from '../lib/data';
 import { go } from '../lib/route';
 import { resultParams } from '../lib/saved';
@@ -16,7 +16,8 @@ export function Home({ seen }: { seen: Set<string> }) {
   return (
     <main className="screen home" id="main" tabIndex={-1}>
       <header className="top">
-        <h1 className="brand">{APP_NAME}</h1>
+        <h1 className="brand"><Logo /></h1>
+        <PoweredBy />
       </header>
 
       <StoryRings seen={seen} />

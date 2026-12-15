@@ -1,45 +1,12 @@
 // The real picture: a pay bar from the 10th to the 90th percentile with the
 // median marked, the yearly budget for this household in this county, and one
 // big number, the gap, with words and color. The hours slider updates it live.
-import { useEffect, useState } from 'react';
-import { loadJson, type Place } from '../lib/data';
+import type { Place } from '../lib/data';
 import { gapWords, hourly, money } from '../lib/format';
 import { roundTo100 } from '../lib/math';
-import {
-  familyType, HOURS, householdWords, hoursToCover, picture, pickPay, scale,
-  type Amount, type BudgetFile, type Household, type PaySource, type WageFile,
-} from '../lib/picture';
-import { InfoButton, type Meta } from './SourceSheet';
-
-interface Loaded { pay: PaySource | null; budget: BudgetFile | null; meta: Meta }
-
-const soft = <T,>(p: Promise<T>) => p.catch(() => null);
-
-function useLoaded(code: string | null, place: Place): Loaded | null {
-  const [data, setData] = useState<Loaded | null>(null);
-  useEffect(() => {
-    let live = true;
-    setData(null);
-    const st = place.county.slice(0, 2);
-    (async () => {
-      const [metro, state, budget, meta] = await Promise.all([
-        place.metro ? soft(loadJson<WageFile>(`wages/${place.metro}.json`)) : null,
-        soft(loadJson<WageFile>(`wages/st-${st}.json`)),
-        soft(loadJson<BudgetFile>(`budgets/${st}.json`)),
-        soft(loadJson<Meta>('meta.json')),
-      ]);
-      let pay = code ? pickPay(code, { metro, state }) : null;
-      // National pay only when the place has none and the national file was built.
-      if (code && (!pay || pay.level === 'family') && meta?.wages?.national) {
-        const national = await soft(loadJson<WageFile>('wages/us.json'));
-        pay = pickPay(code, { metro, state, national });
-      }
-      if (live) setData({ pay, budget, meta: meta ?? {} });
-    })();
-    return () => { live = false; };
-  }, [code, place.county, place.metro]);
-  return data;
-}
+import { HOURS, householdWords, hoursToCover, scale, type Amount, type Household } from '../lib/picture';
+import type { PlaceData, View } from '../lib/placeData';
+import { InfoButton } from './SourceSheet';
 
 const amt = (a: Amount | null) => (a ? `${money(a.value)}${a.atLeast ? '+' : ''}` : '—');
 
@@ -75,11 +42,10 @@ function PayBar({ p10, median, p90, lower, budget, offer }: { p10: Amount | null
   );
 }
 
-export function RealPicture({ code, groupTitle, place, household, onHours, onEdit }: {
-  code: string | null; groupTitle?: string; place: Place; household: Household;
+export function RealPicture({ data, v, code, groupTitle, place, household, onHours, onEdit }: {
+  data: PlaceData | null; v: View | null; code: string | null; groupTitle?: string; place: Place; household: Household;
   onHours: (hours: number) => void; onEdit: () => void;
 }) {
-  const data = useLoaded(code, place);
   const head = (
     <div className="card-head">
       <h2 id="pic-title" className="h2">The real picture</h2>
@@ -91,12 +57,9 @@ export function RealPicture({ code, groupTitle, place, household, onHours, onEdi
       {householdWords(household)} · {household.hours} hrs{household.offer !== null && ` · ${hourly(household.offer)}/hr offer`}<span className="chip-edit">Edit</span>
     </button>
   );
-  if (!data) return <section className="card skeleton" style={{ height: 360 }} aria-busy="true" aria-label="Loading the real picture" />;
+  if (!data || !v) return <section className="card skeleton" style={{ height: 360 }} aria-busy="true" aria-label="Loading the real picture" />;
 
-  const county = data.budget?.counties[place.county];
-  const budget = county?.total[familyType(household)];
-  const top = data.meta.wages?.topCode ?? { hourly: 115, yearly: 239200 };
-  const pic = data.pay && budget ? picture(data.pay.wage, budget, household, top) : null;
+  const { county, budget, top, pic, pay } = v;
   const budgetLine = budget ? <p className="muted">A basic budget for {householdWords(household)} in {county!.name} is <b className="text">{money(budget)}</b> a year.</p> : null;
 
   if (!pic) {
@@ -114,9 +77,9 @@ export function RealPicture({ code, groupTitle, place, household, onHours, onEdi
   const g = pic.headlineGap;
   const even = roundTo100(g) === 0;
   const verdict = even ? 'About even' : g < 0 ? 'Short' : 'Covers it';
-  const median = data.pay!.wage.h?.[3];
+  const median = pay!.wage.h?.[3];
   const cover = pic.by === 'hour' && typeof median === 'number' && pic.gapMedian < 0 ? hoursToCover(median, pic.budget) : null;
-  const { from, level, family } = data.pay!;
+  const { from, level, family } = pay!;
   const where = from.kind === 'metro' ? from.title : from.kind === 'state' ? `${from.title} statewide` : 'United States';
   const familyName = family ? data.meta.wages?.groups?.[family] ?? 'this job family' : '';
 

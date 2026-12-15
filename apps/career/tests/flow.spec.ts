@@ -102,6 +102,12 @@ test('job and place search lead through About you to the real picture and the AI
   await expect(sheet).toContainText('O*NET 31.0');
   await page.keyboard.press('Escape');
 
+  // Your next step: pay falls short, so related jobs that pay more here.
+  const next = page.getByRole('region', { name: 'Your next step' });
+  await expect(next.getByText('Related jobs that pay more here.', { exact: false })).toBeVisible();
+  await expect(next.getByRole('button', { name: /Chefs and Head Cooks/ })).toBeVisible();
+  await expect(next.getByRole('button', { name: /Moving up from where you are/ })).toBeVisible();
+
   await page.getByRole('button', { name: 'Save this result' }).click();
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Saved' }).click();
   await page.getByRole('link', { name: /Line Cook.*Akron, OH/ }).click();
@@ -153,4 +159,20 @@ test('swipe down closes a story; holding does not skip ahead', async ({ page }) 
   await page.mouse.move(x, y + 160, { steps: 4 });
   await page.mouse.up();
   await expect(story).toBeHidden();
+});
+
+test('a path opens that job with the same place and household', async ({ page }) => {
+  await page.goto('./#/result?job=35-2014&title=Line+Cook&place=Akron~OH~39153&who=2p1c');
+  const next = page.getByRole('region', { name: 'Your next step' });
+  await next.getByRole('button', { name: /Chefs and Head Cooks/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Chefs and Head Cooks' })).toBeVisible();
+  await expect(page).toHaveURL(/job=35-1011.*place=Akron.*who=2p1c/);
+});
+
+test('a well-paid job with high AI use gets one skill to build, and its story opens', async ({ page }) => {
+  await page.goto('./#/result?job=15-1252&title=Software+Engineer&place=Akron~OH~39153');
+  const next = page.getByRole('region', { name: 'Your next step' });
+  await expect(next.getByText(/AI use is high/)).toBeVisible();
+  await next.getByRole('button', { name: /When AI joins your job/ }).click();
+  await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
 });
