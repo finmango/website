@@ -1,4 +1,4 @@
-// Accessibility audit: axe-core (WCAG 2.2 A and AA) on every screen, light and dark.
+// Accessibility audit: axe-core (WCAG 2.2 A and AA) on every screen, light and dark, phone and desktop.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -17,9 +17,12 @@ const SCREENS: [string, string, (p: Page) => Promise<void>][] = [
   ['data notes', './#/notes', async (p) => { await expect(p.getByRole('heading', { name: 'Where every number comes from' })).toBeVisible(); }],
 ];
 
+const DESKTOP = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false, deviceScaleFactor: 1 };
+
+for (const [size, device] of [['phone', {}], ['desktop', DESKTOP]] as const)
 for (const scheme of ['light', 'dark'] as const) {
-  test.describe(`${scheme} mode`, () => {
-    test.use({ colorScheme: scheme, reducedMotion: 'reduce' });
+  test.describe(`${size}, ${scheme} mode`, () => {
+    test.use({ ...device, colorScheme: scheme, reducedMotion: 'reduce' });
     for (const [name, url, ready] of SCREENS) {
       test(`${name} has no WCAG A/AA violations`, async ({ page }) => {
         await page.goto(url);

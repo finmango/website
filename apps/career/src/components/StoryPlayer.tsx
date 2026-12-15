@@ -116,7 +116,7 @@ export function StoryPlayer({ story, onClose, onAction }: { story: Story; onClos
 
       <div className="story-card" key={i} aria-live="polite">
         <p className="sr-only">Card {i + 1} of {story.cards.length}</p>
-        <div className="story-icon"><Icon name={card.icon} size={64} stroke={1.4} /></div>
+        {card.big && <p className="story-big" aria-hidden="true">{card.big}</p>}
         <h2>{card.title}</h2>
         <p>{card.body}</p>
         {i === last && (

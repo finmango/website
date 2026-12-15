@@ -7,7 +7,7 @@ export function Stories({ seen }: { seen: Set<string> }) {
   return (
     <main className="screen" id="main" tabIndex={-1}>
       <header className="title-row"><h1 className="large-title">Stories</h1></header>
-      <p className="lead">Two-minute lessons. Tap one to start.</p>
+      <p className="lead">Short lessons on pay, budgets and AI at work.</p>
       <TeacherPrompt id="stories" />
       <ul className="list">
         {[...STORIES].sort((a, b) => Number(seen.has(a.id)) - Number(seen.has(b.id))).map((s) => {

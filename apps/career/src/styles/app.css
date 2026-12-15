@@ -20,7 +20,14 @@ main:focus { outline: none; }
 .muted { color: var(--label-2); }
 .text { color: var(--label); }
 
-/* Phone column. On a laptop it sits centered and never stretches. */
+/* App shell. On a phone (and up to a small tablet) the content is one centered
+   column with the tab bar at the bottom; from 900px wide the tab bar becomes a
+   sidebar with the logo, as in a Mac or iPad app. */
+.app { position: relative; background: var(--bg-outer); }
+.side { display: contents; }
+.side-brand, .side-foot { display: none; }
+.cols, .col { display: contents; }
+
 .phone {
   position: relative;
   max-width: 430px;
@@ -171,7 +178,7 @@ button.row:active, a.row:active { background: var(--fill); }
 .story-name { flex: 1; display: flex; align-items: center; gap: var(--s2); font-weight: 600; font-size: var(--t-sub); }
 .story-name .ring-inner { width: 32px; height: 32px; flex: none; background: #2c2c2e; color: #fff; }
 .story-card { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--s4); padding: 0 var(--s2); animation: card-in 260ms var(--ease); }
-.story-icon { color: #fff; margin-bottom: var(--s2); }
+.story-card .story-big { color: #fff; font-family: var(--font-num); font-size: 4.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .story-card h2 { font-size: var(--t-large); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
 .story-card p { font-size: var(--t-title3); line-height: 1.4; color: rgba(235, 235, 245, 0.82); }
 .btn-story { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: var(--s4); border: 0; border-radius: var(--r-btn); background: #fff; color: #000; font-size: var(--t-body); font-weight: 600; cursor: pointer; }
@@ -319,5 +326,66 @@ button.row:active, a.row:active { background: var(--fill); }
 .teacher-prompt p { font-size: var(--t-title3); font-weight: 600; line-height: 1.3; }
 /* On a laptop or projector, the phone column grows; on a phone, type grows a little. */
 .class-mode { zoom: 1.12; }
-@media (min-width: 800px) { .class-mode { zoom: 1.5; } }
-@media (min-width: 1400px) { .class-mode { zoom: 1.9; } }
+@media (min-width: 800px) { .class-mode { zoom: 1.35; } }
+@media (min-width: 1400px) { .class-mode { zoom: 1.6; } }
+
+/* Laptop and desktop: a sidebar, wider pages, the result in two columns, a
+   centered dialog for sources, and stories framed over a dark backdrop. */
+@media (min-width: 600px) {
+  .story { inset: var(--s6) 0; max-height: calc(100dvh - 48px); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.85); }
+}
+@media (min-width: 900px) {
+  .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100dvh; background: var(--group); }
+  .side { display: flex; flex-direction: column; gap: var(--s5); position: sticky; top: 0; height: 100dvh; padding: var(--s5) var(--s3); background: var(--cell); border-right: 0.5px solid var(--sep); z-index: 16; }
+  .side-brand { display: flex; padding: 6px 10px; text-decoration: none; border-radius: 8px; }
+  .side-brand .logo-word { font-size: 21px; }
+  .side .tabbar { position: static; transform: none; width: auto; max-width: none; height: auto; padding: 0; display: flex; flex-direction: column; gap: 2px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; }
+  .side .tab { flex-direction: row; justify-content: flex-start; gap: var(--s3); min-height: 40px; padding: 0 10px; border-radius: 8px; font-size: var(--t-sub); font-weight: 500; letter-spacing: -0.01em; color: var(--label); }
+  .side .tab svg { width: 22px; height: 22px; color: var(--label-2); }
+  .side .tab:hover { background: var(--fill); }
+  .side .tab[aria-current='page'] { background: var(--fill); font-weight: 600; }
+  .side .tab[aria-current='page'] svg { color: var(--label); }
+  .side-foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); margin-top: auto; padding: 0 10px; }
+  .side-foot > a:first-child { font-size: var(--t-foot); color: var(--label-2); text-decoration: none; }
+  .side-foot > a:first-child:hover { color: var(--label); }
+  .side-foot .powered { align-items: flex-start; }
+
+  .phone { max-width: none; margin: 0; min-height: 100dvh; padding-bottom: 0; background: var(--group); box-shadow: none; }
+  .screen { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 var(--s10) 56px; min-height: 100dvh; gap: var(--s8); }
+  .screen.home { max-width: 880px; }
+  .nav { margin: 0 calc(-1 * var(--s10)); padding: 0 var(--s6); min-height: 52px; }
+  .title-row { padding-top: 56px; }
+  .thumb-zone { margin-top: 0; }
+  .thumb-zone > .btn-primary { width: auto; min-width: 300px; align-self: flex-start; }
+  .thumb-zone > .fine { text-align: left; }
+  .share > .btn-primary { width: 100%; }
+  button.row:hover, a.row:hover { background: var(--fill); }
+
+  /* Home: the logo is in the sidebar, so the question leads. */
+  .home { padding-top: max(56px, 12dvh); }
+  .home .title-row { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+  .home .title-row .powered { display: none; }
+  .home .promise { font-size: var(--t-large); letter-spacing: -0.02em; max-width: 720px; }
+  .home .group { gap: var(--s4); }
+  .home .cell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); padding: var(--s5); }
+  .rings { margin: 0; padding: var(--s1) 0; gap: var(--s5); }
+
+  /* Result: the picture on the left, the AI snapshot and next step on the right. */
+  .job-head { padding-top: var(--s6); }
+  .job-head h1 { font-size: var(--t-large); }
+
+  /* Sources open as a centered dialog, not a bottom sheet. */
+  .sheet-scrim { align-items: center; }
+  .sheet { max-width: 560px; max-height: 80dvh; border-radius: var(--r-sheet); padding-bottom: var(--s6); animation: fade var(--dur) var(--ease); }
+  .sheet-grip { display: none; }
+
+  /* Classroom: one column, so the zoom stays readable on a projector. */
+  .class-mode .screen.home { max-width: 860px; }
+}
+
+/* Wide screens: the result splits into two columns. Classroom mode keeps one, since it is zoomed. */
+@media (min-width: 1200px) {
+  .phone:not(.class-mode) .screen.result { max-width: 1120px; }
+  .phone:not(.class-mode) .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: start; }
+  .phone:not(.class-mode) .col { display: flex; flex-direction: column; gap: var(--s8); min-width: 0; }
+}

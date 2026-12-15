@@ -91,7 +91,7 @@ test('job and place search lead through About you to the real picture and the AI
   await expect(paySheet).toContainText('2026 edition, in 2025 dollars');
   await page.keyboard.press('Escape');
   await expect(page.getByText(/^\d+ of \d+$/)).toBeVisible();
-  await expect(page.getByText(/not that the job is going away/)).toBeVisible();
+  await expect(page.getByText(/does not mean the job is going away/)).toBeVisible();
   await expect(page.getByRole('region', { name: 'AI is already used for these' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Little AI use so far' })).toBeVisible();
 

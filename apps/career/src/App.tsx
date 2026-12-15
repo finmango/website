@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Icon } from './components/Icon';
+import { Logo, PoweredBy } from './components/Logo';
+import { APP_NAME } from './config';
 import { StoryPlayer } from './components/StoryPlayer';
 import { TabBar } from './components/TabBar';
 import { storyById } from './content/mango-stories';
@@ -23,8 +25,18 @@ export function App() {
   const closeStory = () => { if (story) setSeen(markSeen(story.id)); history.length > 1 ? history.back() : go('home'); };
 
   return (
-    <div className={`phone${classroom ? ' class-mode' : ''}`}>
+    <div className="app">
       <button className="skip" onClick={() => document.querySelector<HTMLElement>('main')?.focus()}>Skip to content</button>
+      {/* On a phone this is the bottom tab bar; on a laptop, a sidebar with the logo. */}
+      <aside className="side">
+        <a className="side-brand" href="#/home" aria-label={`${APP_NAME} home`}><Logo size={30} /></a>
+        <TabBar current={route.tab} />
+        <div className="side-foot">
+          <a href="#/notes">Data notes</a>
+          <PoweredBy />
+        </div>
+      </aside>
+      <div className={`phone${classroom ? ' class-mode' : ''}`}>
       {classroom && !route.classroom && (
         <div className="class-banner">
           <span><Icon name="cap" size={18} />Classroom mode</span>
@@ -39,7 +51,6 @@ export function App() {
       {route.tab === 'search' && <Search />}
       {route.tab === 'stories' && <Stories seen={seen} />}
       {route.tab === 'saved' && <Saved />}
-      <TabBar current={route.tab} />
       {story && (
         <StoryPlayer
           key={story.id}
@@ -48,6 +59,7 @@ export function App() {
           onAction={() => { setSeen(markSeen(story.id)); go(story.action.to); }}
         />
       )}
+      </div>
     </div>
   );
 }
