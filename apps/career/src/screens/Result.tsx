@@ -134,6 +134,8 @@ export function Result({ params }: { params: URLSearchParams }) {
         )}
       </section>
 
+      <div className="cols">
+      <div className="col">
       {place ? (
         <RealPicture
           data={placeData}
@@ -157,6 +159,8 @@ export function Result({ params }: { params: URLSearchParams }) {
 
       {place && <TeacherPrompt id="picture" />}
 
+      </div>
+      <div className="col">
       <section className="group snapshot" aria-labelledby="snap-title">
         <div className="group-head">
           <h2 id="snap-title" className="group-title">AI snapshot</h2>
@@ -188,6 +192,8 @@ export function Result({ params }: { params: URLSearchParams }) {
           <span className="row-icon"><Icon name={saved ? 'check' : 'saved'} size={22} /></span>
         </button>
       </ShareBar>
+      </div>
+      </div>
     </main>
   );
 }
