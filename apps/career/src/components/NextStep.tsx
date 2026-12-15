@@ -5,6 +5,7 @@ import { money } from '../lib/format';
 import type { NextStep as Step } from '../lib/nextStep';
 import { go } from '../lib/route';
 import { InfoButton } from './SourceSheet';
+import { coverOf } from './StoryRings';
 
 export function NextStep({ step, open }: { step: Step; open: (soc: string, title: string) => void }) {
   const story = storyById(step.story);
@@ -26,7 +27,7 @@ export function NextStep({ step, open }: { step: Step; open: (soc: string, title
                   <span className="path-pay"><b>+{money(o.gain)}</b> a year · median {money(o.median.value)}{o.median.atLeast ? '+' : ''}</span>
                   <span className="path-meta">
                     {o.education && <span className="chip">🎓 {o.education}</span>}
-                    {o.closes && <span className="tag tag-assist">Covers your budget</span>}
+                    {o.closes && <span className="tag tag-covers">Covers your budget</span>}
                   </span>
                 </button>
               </li>
@@ -52,7 +53,7 @@ export function NextStep({ step, open }: { step: Step; open: (soc: string, title
 
       {story && (
         <button className="story-link" onClick={() => go(`story/${story.id}`)}>
-          <span className="ring-art" aria-hidden="true"><span className="ring-inner">{story.emoji}</span></span>
+          <span className="ring-art" aria-hidden="true"><span className="ring-inner" style={{ background: coverOf(story.id) }}>{story.emoji}</span></span>
           <span><span className="muted">Watch the story</span><b>{story.title}</b></span>
         </button>
       )}

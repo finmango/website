@@ -176,3 +176,28 @@ test('a well-paid job with high AI use gets one skill to build, and its story op
   await next.getByRole('button', { name: /When AI joins your job/ }).click();
   await expect(page.getByRole('dialog').getByText('Card 1 of 6')).toBeAttached();
 });
+
+test('share link copies this exact result, and Save image makes a 1080 x 1920 story image', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { value: undefined }); Object.defineProperty(navigator, 'canShare', { value: undefined }); });
+  await page.goto('./#/result?job=35-2014&title=Line+Cook&place=Akron~OH~39153&who=2p1c');
+  await expect(page.getByRole('region', { name: 'Your next step' })).toBeVisible();
+  await page.getByRole('button', { name: 'Share link' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Link copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save image' }).click()]);
+  expect(download.suggestedFilename()).toBe('nextstep-35-2014.png');
+  const buf = await (await import('node:fs')).promises.readFile((await download.path())!);
+  expect(buf.readUInt32BE(16)).toBe(1080); // PNG width
+  expect(buf.readUInt32BE(20)).toBe(1920); // PNG height
+});
+
+test('data notes list every source with its year, and say who made it', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Data notes' }).click();
+  await expect(page.getByRole('heading', { name: 'Where every number comes from' })).toBeVisible();
+  for (const t of ['May 2025 estimates', '2026 edition, in 2025 dollars', 'O*NET 31.0', 'Anthropic Economic Index', 'Made by FinMango']) {
+    await expect(page.getByText(t, { exact: false }).first()).toBeVisible();
+  }
+});

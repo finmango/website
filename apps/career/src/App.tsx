@@ -6,6 +6,7 @@ import { go, useRoute } from './lib/route';
 import { markSeen, readSeen } from './lib/seen';
 import { About } from './screens/About';
 import { Home } from './screens/Home';
+import { Notes } from './screens/Notes';
 import { Result } from './screens/Result';
 import { Saved } from './screens/Saved';
 import { Search } from './screens/Search';
@@ -22,7 +23,8 @@ export function App() {
       <button className="skip" onClick={() => document.querySelector<HTMLElement>('main')?.focus()}>Skip to content</button>
       {route.result && <Result key={route.result.toString()} params={route.result} />}
       {route.about && <About key={route.about.toString()} params={route.about} />}
-      {!route.result && !route.about && route.tab === 'home' && <Home seen={seen} />}
+      {route.notes && <Notes />}
+      {!route.result && !route.about && !route.notes && route.tab === 'home' && <Home seen={seen} />}
       {route.tab === 'search' && <Search />}
       {route.tab === 'stories' && <Stories seen={seen} />}
       {route.tab === 'saved' && <Saved />}

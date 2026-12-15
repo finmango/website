@@ -32,7 +32,7 @@ export function Home({ seen }: { seen: Set<string> }) {
         <button className="btn-accent" disabled={!ready} onClick={() => ready && go(`about?${resultParams({ soc: job.soc, job: job.title, place: placeKey(place) })}`)}>
           Show me the real picture
         </button>
-        <p className="fine">Free. No account. Nothing leaves your phone.</p>
+        <p className="fine">Free. No account. Nothing leaves your phone. <a href="#/notes">Data notes</a></p>
       </div>
     </main>
   );

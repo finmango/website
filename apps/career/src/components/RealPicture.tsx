@@ -53,8 +53,8 @@ export function RealPicture({ data, v, code, groupTitle, place, household, onHou
     </div>
   );
   const who = (
-    <button className="chip chip-btn" onClick={onEdit} aria-label={`Household: ${householdWords(household)}, ${household.hours} hours a week. Edit`}>
-      {householdWords(household)} · {household.hours} hrs{household.offer !== null && ` · ${hourly(household.offer)}/hr offer`}<span className="chip-edit">Edit</span>
+    <button className="chip chip-btn" onClick={onEdit}>
+      <span className="sr-only">Household: </span>{householdWords(household)} · {household.hours} hrs{household.offer !== null && ` · ${hourly(household.offer)}/hr offer`}<span className="chip-edit">Edit</span>
     </button>
   );
   if (!data || !v) return <section className="card skeleton" style={{ height: 360 }} aria-busy="true" aria-label="Loading the real picture" />;

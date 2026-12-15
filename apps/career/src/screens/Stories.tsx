@@ -1,3 +1,4 @@
+import { coverOf } from '../components/StoryRings';
 import { STORIES } from '../content/mango-stories';
 
 export function Stories({ seen }: { seen: Set<string> }) {
@@ -6,10 +7,13 @@ export function Stories({ seen }: { seen: Set<string> }) {
       <header className="top"><h1>Stories</h1></header>
       <p className="muted lead">Two-minute lessons. Tap to start.</p>
       <ul className="story-grid">
-        {STORIES.map((s) => (
+        {[...STORIES].sort((a, b) => Number(seen.has(a.id)) - Number(seen.has(b.id))).map((s) => (
           <li key={s.id}>
-            <a href={`#/story/${s.id}`} className="story-tile">
-              <span className="story-tile-emoji" aria-hidden="true">{s.emoji}</span>
+            <a href={`#/story/${s.id}`} className="story-tile" style={{ background: coverOf(s.id) }}>
+              <span className="story-tile-top">
+                <span className="story-tile-emoji" aria-hidden="true">{s.emoji}</span>
+                {!seen.has(s.id) && <span className="new-pill">New</span>}
+              </span>
               <span className="story-tile-title">{s.title}</span>
               <span className="story-tile-meta">{s.cards.length} cards{seen.has(s.id) ? ' · Watched' : ''}{s.sample ? ' · Sample' : ''}</span>
             </a>

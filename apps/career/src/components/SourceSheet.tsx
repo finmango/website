@@ -6,6 +6,7 @@ import { BottomSheet } from './BottomSheet';
 import { Icon } from './Icon';
 
 export interface Meta {
+  built?: string;
   wages?: { year: number; national?: boolean; topCode: { hourly: number; yearly: number }; groups?: Record<string, string> };
   budgets?: { year: number; dollars: number };
   jobs?: { onet: string; onetRelease: string; aei: { start: string; end: string } };
@@ -28,6 +29,19 @@ export function dataYear(id: SourceId, meta: Meta | null): string {
   return '';
 }
 
+export function SourceEntry({ id, meta, level = 3 }: { id: SourceId; meta: Meta | null; level?: 2 | 3 }) {
+  const s = SOURCES[id];
+  const H = level === 2 ? 'h2' : 'h3';
+  return (
+    <section className="source">
+      <H>{s.name}</H>
+      <p className="muted">{s.publisher}{dataYear(id, meta) && ` · ${dataYear(id, meta)}`}</p>
+      <p><strong>What it does not show:</strong> {s.limits}</p>
+      <p className="fine-left">{s.terms} <a href={s.url} target="_blank" rel="noopener noreferrer">Open source<span className="sr-only"> (opens in a new tab)</span></a></p>
+    </section>
+  );
+}
+
 export function InfoButton({ ids, label }: { ids: SourceId[]; label: string }) {
   const [open, setOpen] = useState(false);
   const meta = useMeta();
@@ -38,17 +52,8 @@ export function InfoButton({ ids, label }: { ids: SourceId[]; label: string }) {
       </button>
       {open && (
         <BottomSheet title="Where this comes from" onClose={() => setOpen(false)}>
-          {ids.map((id) => {
-            const s = SOURCES[id];
-            return (
-              <section key={id} className="source">
-                <h3>{s.name}</h3>
-                <p className="muted">{s.publisher}{dataYear(id, meta) && ` · ${dataYear(id, meta)}`}</p>
-                <p><strong>What it does not show:</strong> {s.limits}</p>
-                <p className="fine-left">{s.terms} <a href={s.url} target="_blank" rel="noopener noreferrer">Open source</a></p>
-              </section>
-            );
-          })}
+          {ids.map((id) => <SourceEntry key={id} id={id} meta={meta} />)}
+          <a className="link-btn sheet-more" href="#/notes" onClick={() => setOpen(false)}>All data notes</a>
         </BottomSheet>
       )}
     </>
