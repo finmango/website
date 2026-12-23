@@ -67,9 +67,11 @@
     if (c) {
       var now = new Date();
       var days = Math.round((Date.UTC(2027, 2, 8) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-      if (days > 1) c.textContent = days + ' days away. ';
-      else if (days === 1) c.textContent = 'Tomorrow. ';
-      else if (days === 0) c.textContent = 'Today. ';
+      if (days >= 0) {
+        c.firstElementChild.textContent = days > 0 ? days : 'Today';
+        c.lastElementChild.textContent = days > 1 ? 'days to go' : days === 1 ? 'day to go' : '';
+        c.hidden = false;
+      }
     }
 
     /* ---------- "Get notified" form (same backend as the current page) ---------- */

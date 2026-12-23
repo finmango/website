@@ -13,8 +13,44 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .fm .shout .org { max-width: 780px; margin-top: 8px; font-size: clamp(19px, 1.6vw, 23px); }
+/* The opening: black, so the event has its own feel */
+.fm .bb-open .say { background: #000; }
+.fm .bb-open .say .btn:not(.white) { background: var(--mango); color: #000; }
+.fm .bb-open .say .btn:hover { background: #fff; color: #000; }
+.fm .bb-open .say .btn.white:hover { background: var(--mango); }
+
+.fm > .tool-head, .fm > h1.open { background: #000; color: #fff; padding-bottom: clamp(30px, 3.4vw, 54px); }
+
+/* Date and countdown */
+.fm .date { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 30px 60px; }
 .fm .date .lede { font-size: clamp(20px, 1.7vw, 24px); }
-.fm .six.quad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fm .togo { display: flex; align-items: baseline; gap: 16px; font-weight: 700; font-size: clamp(22px, 2vw, 30px); }
+.fm .togo[hidden] { display: none; }
+.fm .togo b { font-weight: 900; font-size: clamp(96px, 15vw, 230px); line-height: .74; letter-spacing: -.065em; }
+
+/* Compete, judge, sponsor */
+.fm .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(52px, 5.6vw, 88px); }
+.fm .ways a { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; }
+.fm .ways img { display: block; width: 100%; height: clamp(220px, 23vw, 350px); object-fit: cover; }
+.fm .ways a > div { flex: 1; padding: clamp(22px, 2.2vw, 34px) clamp(20px, 2.4vw, 36px) clamp(28px, 2.8vw, 44px); }
+.fm .ways a:first-child > div { padding-left: var(--edge); }
+.fm .ways h2 { font-size: clamp(44px, 5.2vw, 80px); line-height: .95; }
+.fm .ways p { margin-top: 12px; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.35; }
+.fm .ways a:hover h2, .fm .ways a:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+/* What the day looks like: edge to edge */
+.fm .day { padding: clamp(56px, 6.4vw, 100px) 0 clamp(48px, 5.4vw, 84px); }
+.fm .day ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; list-style: none; margin: clamp(26px, 3.2vw, 48px) 0 0; padding: 0; }
+.fm .day img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.fm .day li > div { padding: 18px 16px 0 clamp(16px, 1.6vw, 24px); }
+.fm .day li:first-child > div { padding-left: var(--edge); }
+.fm .day h3 { font-size: clamp(27px, 2.8vw, 42px); line-height: 1; }
+.fm .day li p { margin-top: 8px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.32; }
+.fm .day .acts { margin-top: 36px; }
+
+/* Barriers to pick from */
+.fm .picks { list-style: none; margin: 24px 0 0; padding: 0; }
+.fm .picks li { padding: 13px 0 15px; border-top: 2px solid currentColor; font-weight: 800; font-size: clamp(23px, 2.1vw, 32px); line-height: 1.1; letter-spacing: -.028em; }
 .fm .cols.thirds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 
 /* Winners */
@@ -61,7 +97,11 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 .fm .notify-msg { grid-column: 1 / -1; font-weight: 700; }
 .fm .notify-done { margin-top: 22px; padding: 20px 22px; border-radius: 10px; background: #000; color: #fff; }
 
-@media (max-width: 960px) { .fm .six.quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .fm .day ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 6px; } .fm .day img { aspect-ratio: 1; } .fm .day li:nth-child(odd) > div { padding-left: var(--edge); } }
+@media (max-width: 760px) {
+  .fm .ways { grid-template-columns: minmax(0, 1fr); }
+  .fm .ways a > div { padding: 20px var(--edge) 26px; }
+}
 @media (max-width: 700px) {
   .fm .slot { grid-template-columns: minmax(0, 1fr); }
   .fm .notify { grid-template-columns: minmax(0, 1fr); }
