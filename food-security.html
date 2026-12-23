@@ -39,15 +39,6 @@
 
     <!-- Fonts -->
   <!-- Performance: Preconnect to external domains -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Load fonts asynchronously (non-blocking) -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,900;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" as="style"
-    onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,900;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap">
-  </noscript>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DW5HBYS9JW"></script>
@@ -63,55 +54,6 @@
 
     <style>
 
-    /* ==========================================================
-       FINMANGO — EDITORIAL SYSTEM
-       One paper, one ink, one orange. Mono for data, Sans for voice.
-       ========================================================== */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      /* Palette — the whole page runs on these five */
-      --paper: #FAFAF7;
-      --ink: #0A0A0A;
-      --orange: #F25A27;
-      --orange-ink: #C2410C;
-      --orange-deep: #E5511B;
-      --signal-good: #34D399;   /* used only on ink */
-      --signal-bad: #F87171;    /* used only on ink */
-
-      /* Derived ink opacities */
-      --ink-dim: rgba(10, 10, 10, .70);
-      --ink-faint: rgba(10, 10, 10, .58);
-      --ink-line: rgba(10, 10, 10, .1);
-      --ink-line-soft: rgba(10, 10, 10, .06);
-
-      /* Derived paper opacities (for ink sections) */
-      --paper-dim: rgba(250, 250, 247, .64);
-      --paper-faint: rgba(250, 250, 247, .55);
-      --paper-line: rgba(250, 250, 247, .12);
-
-      /* Type */
-      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-
-      /* Layout */
-      --max-width: 1280px;
-      --hero-max: 1440px;
-      --gutter: 2.5rem;
-    }
-
-    html { scroll-behavior: smooth; }
-    section[id] { scroll-margin-top: 84px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
     body {
       font-family: var(--font-body);
       background: var(--paper);
@@ -122,575 +64,28 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
-    ::selection { background: var(--orange-ink); color: #fff; }
-
-    :focus-visible {
-      outline: 2px solid var(--orange-ink);
-      outline-offset: 3px;
-    }
-
-    /* ----------------------------------------------------------
-       SHARED PRIMITIVES
-       ---------------------------------------------------------- */
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      display: inline-flex;
-      align-items: center;
-      gap: .75rem;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: var(--orange);
-      flex-shrink: 0;
-    }
-    .on-ink .eyebrow { color: var(--paper-faint); }
-
-    /* Buttons — ONE system, everywhere */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: .85rem;
-      padding: 1.05rem 1.7rem;
-      background: var(--orange-ink);
-      color: #FFFFFF;
-      font-weight: 600;
-      font-size: .95rem;
-      text-decoration: none;
-      letter-spacing: -.01em;
-      border: none;
-      transition: background .3s cubic-bezier(.16, 1, .3, 1), color .3s cubic-bezier(.16, 1, .3, 1);
-      white-space: nowrap;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--ink); color: var(--paper); }
-    .on-ink .btn-primary:hover { background: var(--paper); color: var(--ink); }
-    .btn-primary svg {
-      width: 14px; height: 14px;
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1);
-    }
-    .btn-primary:hover svg { transform: translateX(4px); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      padding: 1rem 1.5rem;
-      background: transparent;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: .95rem;
-      text-decoration: none;
-      letter-spacing: -.01em;
-      border: 1px solid var(--ink-line);
-      transition: border-color .3s ease;
-      white-space: nowrap;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .btn-secondary:hover { border-color: var(--ink); }
-    .on-ink .btn-secondary { color: var(--paper); border-color: var(--paper-line); }
-    .on-ink .btn-secondary:hover { border-color: var(--paper); }
-
-    /* ----------------------------------------------------------
-       NAVIGATION
-       ---------------------------------------------------------- */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(250, 250, 247, .92);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      z-index: 1050;
-      padding: 1.4rem 0;
-      transition: padding .3s ease, border-color .3s ease;
-      border-bottom: 1px solid transparent;
-    }
-    nav.scrolled {
-      padding: .9rem 0;
-      border-bottom-color: var(--ink-line-soft);
-    }
-
-    .nav-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .logo { display: flex; align-items: center; text-decoration: none; }
-    .logo img { height: 56px; transition: height .3s ease; display: block; }
-    nav.scrolled .logo img { height: 44px; }
-    @media (max-width: 968px) { .logo img { height: 40px; } nav.scrolled .logo img { height: 34px; } }
-
-    .nav-right { display: flex; gap: 2rem; align-items: center; }
-
-    .nav-right > a,
-    .nav-right .dropdown-trigger {
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: .92rem;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      position: relative;
-      transition: color .2s ease;
-    }
-    .nav-right > a:not(.btn-donate):not(.btn-get-involved)::after,
-    .nav-right .dropdown-trigger::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 1.5px;
-      background: var(--orange);
-      transition: width .25s ease;
-    }
-    .nav-right > a:not(.btn-donate):not(.btn-get-involved):hover::after,
-    .dropdown:hover .dropdown-trigger::after,
-    .dropdown:focus-within .dropdown-trigger::after { width: 100%; }
     /* Nav dropdowns open centred under their trigger, so each fits at every
        desktop width; the active section's trigger and the current page's
        entry carry the marker */
     .dropdown-trigger[aria-current="page"]::after { width: 100%; }
-    .nav-right > a[aria-current="page"]:not(.btn-donate):not(.btn-get-involved)::after { width: 100%; }
     .nav-right .dropdown-content { left: 50%; right: auto; transform: translate(-50%, 8px); }
     .nav-right .dropdown:hover .dropdown-content, .nav-right .dropdown:focus-within .dropdown-content { transform: translate(-50%, 0); }
-    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--orange); }
-    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--orange); }
-    /* active page marker */
-    .nav-right > a[aria-current="page"]:not(.btn-donate):not(.btn-get-involved)::after { width: 100%; }
-
-    .btn-get-involved {
-      display: inline-flex;
-      align-items: center;
-      padding: .55rem 1rem !important;
-      border: 1px solid var(--ink-line);
-      color: var(--ink) !important;
-      text-decoration: none !important;
-      font-size: .82rem !important;
-      font-weight: 600 !important;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      transition: border-color .25s ease !important;
-    }
-    .btn-get-involved::after { display: none !important; }
-    .btn-get-involved:hover { border-color: var(--ink); }
-    /* this page is the active "Get Involved" destination */
-    .btn-get-involved[aria-current="page"] { border-color: var(--ink); }
-
-    .btn-donate {
-      display: inline-flex;
-      align-items: center;
-      padding: .55rem 1.15rem !important;
-      background: var(--orange-ink);
-      color: #fff !important;
-      text-decoration: none !important;
-      font-size: .82rem !important;
-      font-weight: 600 !important;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      transition: background .25s ease !important;
-    }
-    .btn-donate::after { display: none !important; }
-    .btn-donate:hover { background: var(--ink); }
-
-    /* Dropdown — keyboard accessible via focus-within */
-    .dropdown { position: relative; }
-    .dropdown-trigger {
-      background: none;
-      border: none;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      padding: 0;
-    }
-    .dropdown-trigger .chev {
-      font-size: .6rem;
-      transition: transform .25s ease;
-      color: var(--ink-faint);
-    }
-    .dropdown:hover .chev, .dropdown:focus-within .chev { transform: rotate(180deg); color: var(--orange); }
-
-    .dropdown-content {
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(8px);
-      position: absolute;
-      top: calc(100% + 14px);
-      right: -1rem;
-      background: var(--paper);
-      min-width: 600px;
-      border: 1px solid var(--ink-line);
-      box-shadow: 0 24px 60px -24px rgba(10, 10, 10, .18);
-      z-index: 1001;
-      transition: opacity .2s ease, transform .2s ease, visibility .2s;
-    }
-    /* hover bridge */
-    .dropdown::after {
-      content: '';
-      position: absolute;
-      top: 100%;
-      left: -1rem;
-      right: -1rem;
-      height: 16px;
-    }
-    .dropdown:hover .dropdown-content,
-    .dropdown:focus-within .dropdown-content {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .dropdown-mega-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .dropdown-mega-col { padding: .85rem 0; }
-    .dropdown-mega-col:first-child { border-right: 1px solid var(--ink-line-soft); }
-    .dropdown-mega-col-label {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      padding: .5rem 1.4rem .45rem;
-    }
-    .dropdown-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
-      padding: .62rem 1.4rem;
-      text-decoration: none;
-      transition: background .15s ease;
-    }
-    .dropdown-item:hover, .dropdown-item:focus-visible { background: rgba(242, 90, 39, .06); }
-    .dropdown-item-text { display: flex; flex-direction: column; gap: .12rem; }
-    .dropdown-item-name {
-      font-size: .88rem;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -.01em;
-      transition: color .15s ease;
-    }
-    .dropdown-item:hover .dropdown-item-name { color: var(--orange); }
-    .dropdown-item-desc { font-size: .7rem; font-weight: 400; color: var(--ink-dim); letter-spacing: .005em; }
-    .dropdown-external { font-size: .8rem; color: var(--ink-faint); transition: all .15s ease; flex-shrink: 0; }
-    .dropdown-item:hover .dropdown-external { color: var(--orange); transform: translate(2px, -2px); }
-
-    .mobile-controls { display: none; gap: 1rem; align-items: center; }
-
-    /* ----------------------------------------------------------
-       FOOTER — continues the ink, separated by hairline
-       ---------------------------------------------------------- */
-    footer {
-      background: var(--ink);
-      color: var(--paper);
-      border-top: 1px solid var(--paper-line);
-    }
-    .footer-newsletter { padding: 2.25rem var(--gutter); border-bottom: 1px solid var(--paper-line); }
-    .footer-newsletter-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .footer-newsletter h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .2rem; }
-    .footer-newsletter p { font-size: .88rem; color: var(--paper-dim); font-weight: 400; }
-    .footer-newsletter-btn {
-      display: inline-block;
-      padding: .8rem 1.6rem;
-      font-size: .88rem;
-      font-weight: 600;
-      background: var(--orange-ink);
-      color: #fff;
-      text-decoration: none;
-      transition: background .25s ease, color .25s ease;
-      white-space: nowrap;
-    }
-    .footer-newsletter-btn:hover { background: var(--paper); color: var(--ink); }
-
-    .footer-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 4rem var(--gutter) 3rem;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-    }
-    .footer-brand-col { display: flex; flex-direction: column; gap: 1.1rem; }
-    .footer-brand img { height: 30px; filter: brightness(0) invert(1); opacity: .95; }
-    .footer-tagline { color: var(--paper-dim); line-height: 1.6; font-size: .92rem; font-weight: 400; max-width: 34ch; }
-    .footer-ein { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; color: var(--paper-faint); }
-    .footer-social { display: flex; gap: .65rem; margin-top: .25rem; }
-    .footer-social a {
-      display: flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px;
-      border: 1px solid var(--paper-line);
-      color: var(--paper);
-      text-decoration: none;
-      transition: border-color .2s ease, color .2s ease;
-    }
-    .footer-social a:hover { border-color: var(--orange); color: var(--orange); }
-    .footer-social a svg { width: 15px; height: 15px; fill: currentColor; }
-    .footer-section h4 {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.35rem;
-      color: var(--paper-faint);
-    }
-    .footer-section a {
-      display: block;
-      color: var(--paper-dim);
-      text-decoration: none;
-      margin-bottom: .65rem;
-      transition: color .2s ease;
-      font-size: .92rem;
-      font-weight: 400;
-    }
-    .footer-section a:hover { color: var(--orange); }
-    .footer-bottom {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 1.75rem var(--gutter);
-      border-top: 1px solid var(--paper-line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .06em;
-      color: var(--paper-faint);
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .footer-bottom a { color: var(--paper-dim); text-decoration: none; transition: color .2s ease; margin-left: 1.25rem; }
-    .footer-bottom a:hover { color: var(--orange); }
-
-    /* ----------------------------------------------------------
-       MOBILE MENU
-       ---------------------------------------------------------- */
-    .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: .25rem 0; }
-    .mobile-get-involved { display: none; }
-    .mobile-menu-btn span { display: block; width: 26px; height: 2px; background: var(--ink); margin: 6px 0; transition: all .3s ease; }
-    .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
-    .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      inset: 0;
-      height: 100dvh;
-      background: var(--paper);
-      z-index: 1040;
-      padding: 6rem 1.75rem 2rem;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex-direction: column;
-    }
-    .mobile-menu.active { display: flex; }
-    .mobile-menu-nav > a {
-      display: block;
-      padding: 1rem 0;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -.03em;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-line-soft);
-      opacity: 0;
-      transform: translateY(12px);
-      animation: mobileSlideIn .35s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-    .mobile-menu-nav > a[aria-current="page"] { color: var(--orange); }
-    .mobile-menu.active .mobile-menu-nav > a:nth-child(1) { animation-delay: .04s; }
-    .mobile-menu.active .mobile-menu-nav > a:nth-child(2) { animation-delay: .08s; }
-    .mobile-menu.active .mobile-menu-nav > a:nth-child(3) { animation-delay: .12s; }
-    .mobile-menu.active .mobile-dropdown { opacity: 0; transform: translateY(12px); animation: mobileSlideIn .35s cubic-bezier(.16, 1, .3, 1) .16s forwards; }
-    @keyframes mobileSlideIn { to { opacity: 1; transform: translateY(0); } }
-
-    .mobile-dropdown-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--ink-line-soft);
-      padding: 1rem 0;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -.03em;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-    }
-    .mobile-dropdown-toggle .arrow {
-      font-size: .85rem;
-      width: 30px; height: 30px;
-      display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--ink-line);
-      border-radius: 50%;
-      transition: transform .3s ease, background .3s ease, color .3s ease, border-color .3s ease;
-    }
-    .mobile-dropdown-toggle.active .arrow { transform: rotate(180deg); background: var(--orange-ink); color: #fff; border-color: var(--orange); }
-
-    .mobile-dropdown-content { max-height: 0; overflow: hidden; transition: max-height .4s ease-out; }
-    .mobile-dropdown-content.open { max-height: 1200px; padding: .85rem 0; }
-    .mobile-cards-label {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      padding: .7rem 0 .4rem;
-    }
-    .mobile-card {
-      display: flex;
-      flex-direction: column;
-      gap: .1rem;
-      padding: .7rem 0;
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-line-soft);
-    }
-    .mobile-card:last-child { border-bottom: none; }
-    .mobile-card-name { font-size: .98rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: .35rem; letter-spacing: -.01em; }
-    .mobile-card-desc { font-size: .74rem; font-weight: 300; color: var(--ink-dim); line-height: 1.35; }
-    .mobile-card-external { font-size: .78rem; color: var(--ink-faint); }
-    .mobile-card:active .mobile-card-name { color: var(--orange); }
-
-    .mobile-menu-footer {
-      padding-top: 1.25rem;
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: .9rem;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: mobileSlideIn .35s ease .25s forwards;
-    }
-    .mobile-menu-footer .btn-mobile-cta {
-      display: block;
-      text-align: center;
-      padding: 1rem 1.5rem;
-      font-size: .95rem;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--orange-ink);
-      color: #fff;
-      transition: background .2s ease;
-    }
-    .mobile-menu-footer .btn-mobile-cta:active { background: var(--orange-deep); }
-    .mobile-menu-footer-links { display: flex; justify-content: center; gap: 1.75rem; padding-top: .25rem; }
-    .mobile-menu-footer-links a {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      text-decoration: none;
-    }
-
-    /* ----------------------------------------------------------
-       RESPONSIVE
-       ---------------------------------------------------------- */
-    @media (max-width: 1080px) {
-      .nav-right { gap: 1.5rem; }
-      .dropdown-content { min-width: 540px; }
-    }
-
-    @media (max-width: 968px) {
-      :root { --gutter: 1.5rem; }
-      body { font-size: 16px; }
-
-      .nav-right { display: none; }
-      .mobile-controls { display: flex; }
-      .mobile-menu-btn { display: block; }
-      .mobile-get-involved {
-        display: inline-block;
-        padding: .45rem .85rem !important;
-        font-size: .74rem !important;
-      }
-      .btn-primary, .btn-secondary { padding: .9rem 1.2rem; font-size: .88rem; }
-
-      .footer-container { grid-template-columns: 1fr 1fr; gap: 2.25rem; padding: 3rem var(--gutter) 2.5rem; }
-      .footer-brand-col { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-      .footer-bottom a { margin: 0 .6rem; }
-    }
-
-
-    /* Tablet tier (iPads in portrait, small landscape) — scale the hero up
-       from phone sizing so it uses the wider canvas */
-    @media (min-width: 600px) and (max-width: 968px) {
-      .btn-primary, .btn-secondary { padding: 1rem 1.5rem; font-size: .92rem; }
-    }
-  
-    /* ----------------------------------------------------------
-       RESKIN SAFETY — clamp legacy content to the viewport
-       ---------------------------------------------------------- */
-    img, svg, canvas, video, iframe, table { max-width: 100%; }
-    img { height: auto; }
-    @media (max-width: 600px) {
-      [class*="card"], [class*="grid"], [class*="container"],
-      [class*="wrap"], [class*="row"], [class*="section"] { min-width: 0; }
-      pre, code { white-space: pre-wrap; word-break: break-word; }
-    }
-
-
-    /* ---- reskinned legacy component css ---- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--accent-text); }
+    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--accent-text); }
 
         :root {
             /* Core Colors - Match Barometer styling */
             --bg: #fafafa;
-            --text: #0A0A0A;
+            --text: #000000;
             --text-muted: var(--ink-dim);
             --surface: #f0f0f0;
-            --orange: #F25A27;
             --orange-dark: var(--orange-deep);
             --border: rgba(0, 0, 0, 0.1);
             --white: #ffffff;
-
             /* Status Colors */
             --green: #10B981;
             --yellow: #F59E0B;
             --red: #EF4444;
-
             /* Spacing */
             --section-padding: 80px;
             --container-max: 1200px;
@@ -699,7 +94,6 @@
             --radius-pill: 100px;
         }
 
-
         body {
             font-family: var(--font-body);
             background: var(--bg);
@@ -707,7 +101,6 @@
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
-
 
         /* Glassmorphic Header */
         .dashboard-header {
@@ -722,7 +115,6 @@
             z-index: 10;
         }
 
-
         .header-content {
             max-width: var(--container-max);
             margin: 0 auto;
@@ -731,26 +123,22 @@
             align-items: center;
         }
 
-
         .header-left {
             display: flex;
             align-items: center;
             gap: 1rem;
         }
 
-
         .header-title h1 {
             font-size: clamp(1rem, 2vw, 1.25rem);
-            font-weight: 700;
+            font-weight: 900;
             color: var(--text);
         }
 
-
         .header-subtitle {
-            font-size: 0.75rem;
+            font-size: 1rem;
             color: var(--text-muted);
         }
-
 
         .header-right {
             display: flex;
@@ -758,19 +146,17 @@
             gap: 1.5rem;
         }
 
-
         .live-indicator {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.8rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--green);
             background: rgba(16, 185, 129, 0.1);
             padding: 0.4rem 0.8rem;
             border-radius: 0;
         }
-
 
         .live-dot {
             width: 8px;
@@ -779,7 +165,6 @@
             border-radius: 0;
             animation: pulse 2s infinite;
         }
-
 
         @keyframes pulse {
 
@@ -795,12 +180,10 @@
             }
         }
 
-
         .last-updated {
-            font-size: 0.75rem;
+            font-size: 1rem;
             color: var(--text-muted);
         }
-
 
         /* Main Layout */
         .dashboard-main {
@@ -809,21 +192,18 @@
             padding: 3rem 2rem;
         }
 
-
         /* Intro Section */
         .intro-section {
             text-align: center;
             margin-bottom: 2rem;
         }
 
-
         .intro-section h2 {
             font-size: 1.75rem;
-            font-weight: 800;
+            font-weight: 900;
             margin-bottom: 0.5rem;
             color: var(--text);
         }
-
 
         .intro-section p {
             font-size: 1rem;
@@ -832,14 +212,12 @@
             margin: 0 auto;
         }
 
-
         /* Indicator Toggle */
         .indicator-toggle {
             display: flex;
             justify-content: center;
             margin-bottom: 2rem;
         }
-
 
         .toggle-container {
             display: inline-flex;
@@ -852,14 +230,13 @@
             justify-content: center;
         }
 
-
         .toggle-btn {
             padding: 0.75rem 1.5rem;
             border: none;
             background: transparent;
             border-radius: 0;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
@@ -867,19 +244,15 @@
             white-space: nowrap;
         }
 
-
         .toggle-btn:hover {
             color: var(--text);
-            background: rgba(242, 90, 39, 0.08);
+            background: rgba(255, 144, 0, 0.08);
         }
-
 
         .toggle-btn.active {
             background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
             color: var(--white);
-            
         }
-
 
         /* Summary Cards */
         .summary-cards {
@@ -889,14 +262,12 @@
             margin-bottom: 2rem;
         }
 
-
         @media (max-width: 1024px) {
             .summary-cards {
                 grid-template-columns: repeat(3, 1fr);
             }
 
         }
-
 
         @media (max-width: 768px) {
             .summary-cards {
@@ -905,14 +276,12 @@
 
         }
 
-
         @media (max-width: 480px) {
             .summary-cards {
                 grid-template-columns: 1fr;
             }
 
         }
-
 
         .summary-card {
             background: var(--white);
@@ -923,58 +292,45 @@
             cursor: pointer;
         }
 
-
         .summary-card:hover {
             transform: translateY(-2px);
-            
         }
-
 
         .summary-card.active {
             border-color: var(--orange);
-            
         }
 
-
         .summary-label {
-            font-size: 0.7rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-muted);
             margin-bottom: 0.5rem;
         }
 
-
         .summary-value {
             font-size: 1.75rem;
             font-weight: 800;
-            color: var(--orange);
+            color: var(--accent-text);
         }
 
-
         .summary-change {
-            font-size: 0.8rem;
+            font-size: 1rem;
             font-weight: 600;
             margin-top: 0.25rem;
         }
-
 
         .summary-change.up {
             color: var(--red);
         }
 
-
         .summary-change.down {
             color: var(--green);
         }
-
 
         /* Map Section */
         .map-section {
             margin-bottom: 3rem;
         }
-
 
         .map-container {
             background: var(--white);
@@ -984,19 +340,16 @@
             position: relative;
         }
 
-
         .map-wrapper {
             position: relative;
             width: 100%;
         }
-
 
         #us-map {
             width: 100%;
             height: auto;
             display: block;
         }
-
 
         #us-map path {
             transition: all 0.25s ease;
@@ -1005,13 +358,11 @@
             stroke-width: 1.5;
         }
 
-
         #us-map path:hover {
             opacity: 0.85;
             stroke-width: 2;
             filter: brightness(1.1);
         }
-
 
         /* State Tooltip */
         .state-tooltip {
@@ -1020,33 +371,28 @@
             color: var(--white);
             padding: 0.75rem 1rem;
             border-radius: 0;
-            font-size: 0.875rem;
+            font-size: 1.02rem;
             pointer-events: none;
             z-index: 20;
             opacity: 0;
             transition: opacity 0.2s ease;
             white-space: nowrap;
-            
         }
-
 
         .state-tooltip.visible {
             opacity: 1;
         }
-
 
         .tooltip-state {
             font-weight: 700;
             margin-bottom: 0.25rem;
         }
 
-
         .tooltip-value {
             opacity: 0.9;
-            color: var(--orange);
+            color: var(--accent-text);
             font-weight: 600;
         }
-
 
         /* Map Legend */
         .map-legend {
@@ -1054,10 +400,9 @@
             justify-content: center;
             gap: 2rem;
             margin-top: 1.5rem;
-            font-size: 0.75rem;
+            font-size: 1rem;
             color: var(--text-muted);
         }
-
 
         .legend-item {
             display: flex;
@@ -1065,33 +410,27 @@
             gap: 0.5rem;
         }
 
-
         .legend-color {
             width: 20px;
             height: 10px;
             border-radius: 0;
         }
 
-
         .legend-low {
             background: #10B981;
         }
-
 
         .legend-moderate {
             background: #F59E0B;
         }
 
-
         .legend-elevated {
             background: #F97316;
         }
 
-
         .legend-high {
             background: #EF4444;
         }
-
 
         /* State Detail Panel */
         .state-panel {
@@ -1106,14 +445,11 @@
             z-index: 200;
             transition: right 0.3s ease;
             overflow-y: auto;
-            
         }
-
 
         .state-panel.open {
             right: 0;
         }
-
 
         .panel-close {
             position: absolute;
@@ -1132,12 +468,10 @@
             transition: all 0.2s ease;
         }
 
-
         .panel-close:hover {
             background: var(--orange);
             color: var(--white);
         }
-
 
         .panel-title {
             font-size: 1.5rem;
@@ -1147,13 +481,11 @@
             color: var(--text);
         }
 
-
         .panel-indicators {
             display: flex;
             flex-direction: column;
             gap: 1rem;
         }
-
 
         .panel-indicator {
             padding: 1rem;
@@ -1162,16 +494,12 @@
             border-left: 1px solid var(--orange);
         }
 
-
         .panel-indicator-label {
-            font-size: 0.7rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-muted);
             margin-bottom: 0.25rem;
         }
-
 
         .panel-indicator-row {
             display: flex;
@@ -1179,29 +507,24 @@
             align-items: center;
         }
 
-
         .panel-indicator-value {
             font-size: 1.5rem;
             font-weight: 800;
         }
 
-
         .panel-indicator-meta {
             text-align: right;
-            font-size: 0.75rem;
+            font-size: 1rem;
         }
-
 
         .panel-rank {
             font-weight: 700;
-            color: var(--orange);
+            color: var(--accent-text);
         }
-
 
         .panel-change {
             color: var(--text-muted);
         }
-
 
         .panel-overlay {
             position: fixed;
@@ -1217,12 +540,10 @@
             transition: opacity 0.3s ease;
         }
 
-
         .panel-overlay.visible {
             opacity: 1;
             pointer-events: auto;
         }
-
 
         /* Section Headers */
         .section-header {
@@ -1232,25 +553,21 @@
             margin-bottom: 1.5rem;
         }
 
-
         .section-title {
             font-size: 1.25rem;
             font-weight: 700;
             color: var(--text);
         }
 
-
         /* Chart Section */
         .chart-section {
             margin-bottom: 3rem;
         }
 
-
         .chart-controls {
             display: flex;
             gap: 0.75rem;
         }
-
 
         .chart-controls select {
             padding: 0.6rem 1.25rem;
@@ -1258,11 +575,10 @@
             border-radius: 0;
             background: var(--white);
             font-family: inherit;
-            font-size: 0.875rem;
+            font-size: 1.02rem;
             cursor: pointer;
             color: var(--text);
         }
-
 
         .chart-container {
             background: var(--white);
@@ -1272,12 +588,10 @@
             height: 350px;
         }
 
-
         /* Rankings Table */
         .rankings-section {
             margin-bottom: 3rem;
         }
-
 
         .rankings-table-container {
             border: 1px solid var(--border);
@@ -1286,12 +600,10 @@
             background: var(--white);
         }
 
-
         .rankings-table {
             width: 100%;
             border-collapse: collapse;
         }
-
 
         .rankings-table th,
         .rankings-table td {
@@ -1300,27 +612,21 @@
             border-bottom: 1px solid var(--border);
         }
 
-
         .rankings-table th {
             background: var(--surface);
             color: var(--text);
-            font-size: 0.7rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             cursor: pointer;
         }
 
-
         .rankings-table th:hover {
-            color: var(--orange);
+            color: var(--accent-text);
         }
-
 
         .rankings-table tbody tr:hover {
-            background: rgba(242, 90, 39, 0.04);
+            background: rgba(255, 144, 0, 0.04);
         }
-
 
         .rank-badge {
             display: inline-flex;
@@ -1331,10 +637,9 @@
             background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
             color: var(--white);
             font-weight: 700;
-            font-size: 0.75rem;
+            font-size: 1rem;
             border-radius: 0;
         }
-
 
         .table-pagination {
             display: flex;
@@ -1345,18 +650,15 @@
             border-top: 1px solid var(--border);
         }
 
-
         .pagination-info {
-            font-size: 0.875rem;
+            font-size: 1.02rem;
             color: var(--text-muted);
         }
-
 
         .pagination-buttons {
             display: flex;
             gap: 0.5rem;
         }
-
 
         .pagination-btn {
             padding: 0.5rem 1.25rem;
@@ -1365,10 +667,9 @@
             background: var(--white);
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.875rem;
+            font-size: 1.02rem;
             color: var(--text);
         }
-
 
         .pagination-btn:hover:not(:disabled) {
             background: var(--orange);
@@ -1376,25 +677,21 @@
             color: var(--white);
         }
 
-
         .pagination-btn:disabled {
             opacity: 0.4;
             cursor: not-allowed;
         }
-
 
         /* Tools Section */
         .tools-section {
             margin-bottom: 3rem;
         }
 
-
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 1rem;
         }
-
 
         .tool-btn {
             display: flex;
@@ -1411,37 +708,30 @@
             color: var(--text);
         }
 
-
         .tool-btn:hover {
             transform: translateY(-4px);
-            
             border-color: var(--orange);
         }
-
 
         .tool-icon {
             font-size: 1.5rem;
         }
 
-
         .tool-label {
-            font-size: 0.8rem;
+            font-size: 1rem;
             font-weight: 600;
         }
-
 
         /* Related Tools */
         .related-tools {
             margin-bottom: 3rem;
         }
 
-
         .related-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
-
 
         .related-card {
             background: var(--white);
@@ -1453,13 +743,10 @@
             transition: all 0.25s ease;
         }
 
-
         .related-card:hover {
             transform: translateY(-4px);
-            
             border-color: var(--orange);
         }
-
 
         .related-card h4 {
             font-size: 1rem;
@@ -1467,12 +754,10 @@
             margin-bottom: 0.5rem;
         }
 
-
         .related-card p {
-            font-size: 0.875rem;
+            font-size: 1.02rem;
             color: var(--text-muted);
         }
-
 
         /* Methodology Section */
         .methodology-section {
@@ -1482,48 +767,41 @@
             margin-bottom: 3rem;
         }
 
-
         .methodology-section h3 {
             font-size: 1.1rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 1rem;
         }
 
-
         .methodology-section p {
-            font-size: 0.9rem;
+            font-size: 1.02rem;
             color: var(--text-muted);
             line-height: 1.7;
             margin-bottom: 1rem;
         }
 
-
         .methodology-section a {
-            color: var(--orange);
+            color: var(--accent-text);
             text-decoration: none;
         }
-
 
         .methodology-section a:hover {
             text-decoration: underline;
         }
-
 
         /* Footer */
         .dashboard-footer {
             text-align: center;
             padding: 2rem;
             border-top: 1px solid var(--border);
-            font-size: 0.875rem;
+            font-size: 1.02rem;
             color: var(--text-muted);
         }
-
 
         .dashboard-footer a {
             color: var(--primary);
             text-decoration: none;
         }
-
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -1549,24 +827,14 @@
 
             .toggle-btn {
                 padding: 0.6rem 1rem;
-                font-size: 0.7rem;
+                font-size: 0.95rem;
             }
         }
-
 
     @keyframes fadeInMega {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-
-    @keyframes mobileSlideIn {
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
 
     @keyframes mobileSlideUp {
       to {
@@ -1575,31 +843,14 @@
       }
     }
 
-
-
     /* ============================================
        RESPONSIVE — SHARED COMPONENTS ONLY
        ============================================ */
     @media (max-width: 1200px) {
-      .nav-right { gap: 1.5rem; }
       .nav-right a { font-size: 0.95rem; }
-      .btn-donate, .btn-get-involved { padding: 0.65rem 1.5rem; font-size: 0.9rem; }
+      .btn-donate, .btn-get-involved { padding: 0.65rem 1.5rem; font-size: 1.02rem; }
     }
 
-
-    @media (max-width: 1080px) {
-    }
-
-
-    @media (max-width: 968px) {
-    }
-
-
-    @media (max-width: 480px) {
-    }
-
-  
-  
     /* chrome:nav-simple — one column, names only; Get involved is the one button */
     .dropdown-content.dropdown-simple { min-width: 240px; padding: .5rem 0; }
     .dropdown-simple .dropdown-item { padding: .55rem 1.25rem; }
@@ -1608,114 +859,85 @@
   </style>
 
     <!-- Shared Navbar Styles -->
-
-
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=f49fba97">
 </head>
 
 <body>
 
 
       <!-- chrome:nav -->
-  <nav id="nav">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <img src="finmango.png" alt="FinMango">
-      </a>
-
-      <div class="nav-right">
-        <div class="dropdown dropdown-about">
-          <a href="about.html" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">About <span class="chev">▾</span></a>
-          <div class="dropdown-content dropdown-simple">
-            <a href="about.html" class="dropdown-item"><span class="dropdown-item-name">About FinMango</span></a>
-            <a href="history.html" class="dropdown-item"><span class="dropdown-item-name">Our history</span></a>
-            <a href="approach.html" class="dropdown-item"><span class="dropdown-item-name">Our approach</span></a>
-            <a href="posts.html" class="dropdown-item"><span class="dropdown-item-name">Ambassador Notes</span></a>
-            <a href="https://blogs.finmango.org/" class="dropdown-item" target="_blank" rel="noopener noreferrer"><span class="dropdown-item-name">Blog</span><span class="dropdown-external">↗</span></a>
-          </div>
-        </div>
-        <div class="dropdown dropdown-research">
-          <a href="research.html" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">Research <span class="chev">▾</span></a>
-          <div class="dropdown-content dropdown-simple">
-            <a href="research.html" class="dropdown-item"><span class="dropdown-item-name">Overview</span></a>
-            <a href="barometer.html" class="dropdown-item"><span class="dropdown-item-name">Financial Health Barometer</span></a>
-            <a href="covid-19-open-data-project.html" class="dropdown-item"><span class="dropdown-item-name">COVID-19 Open Data</span></a>
-            <a href="research-reports.html" class="dropdown-item"><span class="dropdown-item-name">Case studies &amp; briefs</span></a>
-            <a href="research-publications.html" class="dropdown-item"><span class="dropdown-item-name">Publications</span></a>
-            <a href="https://github.com/finmango/research" class="dropdown-item" target="_blank" rel="noopener noreferrer"><span class="dropdown-item-name">GitHub</span><span class="dropdown-external">↗</span></a>
-          </div>
-        </div>
-        <div class="dropdown dropdown-programs">
-          <button class="dropdown-trigger" data-section="programs" aria-haspopup="true" aria-expanded="false">Programs <span class="chev">▾</span></button>
-          <div class="dropdown-content dropdown-simple">
-            <a href="education.html" class="dropdown-item"><span class="dropdown-item-name">Millionaire Mindset</span></a>
-            <a href="barrier-breakers.html" class="dropdown-item"><span class="dropdown-item-name">Barrier Breakers</span></a>
-            <a href="ambassadors.html" class="dropdown-item"><span class="dropdown-item-name">Ambassadors</span></a>
-            <a href="resources.html" class="dropdown-item"><span class="dropdown-item-name">Resources</span></a>
-          </div>
-        </div>
-        <a href="donate.html">Donate</a>
-
-        <a href="get-involved.html" class="btn-get-involved">Get involved</a>
+  <nav id="nav" aria-label="Main">
+    <div class="bar">
+      <a href="index.html" class="home"><img src="images/brand/finmango.svg" alt="FinMango" width="186" height="73"></a>
+      <div class="desk">
+        <div class="item"><a href="research.html" class="lead" data-section="research">Research</a><div class="drop">
+          <a href="barometer.html">Financial Health Barometer</a>
+          <a href="covid-19-open-data-project.html">COVID-19 Open Data</a>
+          <a href="research-publications.html">Publications</a>
+          <a href="research-reports.html">Case studies and briefs</a>
+          <a href="affordability-lab.html">Affordability Lab</a>
+        </div></div>
+        <div class="item"><a href="index.html#programs" class="lead" data-section="programs">Programs</a><div class="drop">
+          <a href="education.html">Millionaire Mindset</a>
+          <a href="barrier-breakers.html">Barrier Breakers</a>
+          <a href="ambassadors.html">Ambassadors</a>
+        </div></div>
+        <div class="item"><a href="resources.html" class="lead" data-section="help">Get help</a><div class="drop">
+          <a href="food-assistance-calculator.html">Paying for food</a>
+          <a href="food-desert-analyzer.html">Finding food near you</a>
+          <a href="disaster-desk.html">After a disaster</a>
+          <a href="housing-calculator.html">The real cost of a home</a>
+          <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="resources.html" class="more">All lessons and tools</a>
+        </div></div>
+        <div class="item end"><a href="about.html" class="lead" data-section="about">About</a><div class="drop">
+          <a href="about.html">About FinMango</a>
+          <a href="history.html">Our history</a>
+          <a href="approach.html">Our approach</a>
+          <a href="posts.html">Ambassador Notes</a>
+          <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
+          <a href="get-involved.html">Get involved</a>
+        </div></div>
       </div>
-
-      <div class="mobile-controls">
-        <a href="get-involved.html" class="btn-get-involved mobile-get-involved">Get involved</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a href="donate.html" class="give">Donate</a>
+      <button type="button" class="burger" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="lines" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 6h24M3 15h24M3 24h24"/></svg>
+        <svg class="x" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l18 18M24 6L6 24"/></svg>
+      </button>
+    </div>
+    <div class="phone" id="mobileMenu">
+      <details name="menu" data-section="research"><summary>Research<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="research.html">All our research</a>
+        <a href="barometer.html">Financial Health Barometer</a>
+        <a href="covid-19-open-data-project.html">COVID-19 Open Data</a>
+        <a href="research-publications.html">Publications</a>
+        <a href="research-reports.html">Case studies and briefs</a>
+        <a href="affordability-lab.html">Affordability Lab</a>
+      </div></details>
+      <details name="menu" data-section="programs"><summary>Programs<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="education.html">Millionaire Mindset</a>
+        <a href="barrier-breakers.html">Barrier Breakers</a>
+        <a href="ambassadors.html">Ambassadors</a>
+      </div></details>
+      <details name="menu" data-section="help"><summary>Get help<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="food-assistance-calculator.html">Paying for food</a>
+        <a href="food-desert-analyzer.html">Finding food near you</a>
+        <a href="disaster-desk.html">After a disaster</a>
+        <a href="housing-calculator.html">The real cost of a home</a>
+        <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="resources.html">All lessons and tools</a>
+      </div></details>
+      <details name="menu" data-section="about"><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="about.html">About FinMango</a>
+        <a href="history.html">Our history</a>
+        <a href="approach.html">Our approach</a>
+        <a href="posts.html">Ambassador Notes</a>
+        <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
+      </div></details>
+      <div class="ends"><a href="donate.html" style="background:#FF9000;color:#000">Donate</a><a href="get-involved.html" style="background:#000;color:#fff">Get involved</a></div>
     </div>
   </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-menu-nav">
-      <div class="mobile-dropdown">
-        <button class="mobile-dropdown-toggle" aria-expanded="false">About <span class="arrow">▾</span></button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-cards-group">
-            <a href="about.html" class="mobile-card"><span class="mobile-card-name">About FinMango</span></a>
-            <a href="history.html" class="mobile-card"><span class="mobile-card-name">Our history</span></a>
-            <a href="approach.html" class="mobile-card"><span class="mobile-card-name">Our approach</span></a>
-            <a href="posts.html" class="mobile-card"><span class="mobile-card-name">Ambassador Notes</span></a>
-            <a href="https://blogs.finmango.org/" class="mobile-card" target="_blank" rel="noopener noreferrer"><span class="mobile-card-name">Blog <span class="mobile-card-external">↗</span></span></a>
-          </div>
-        </div>
-      </div>
-      <div class="mobile-dropdown">
-        <button class="mobile-dropdown-toggle" aria-expanded="false">Research <span class="arrow">▾</span></button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-cards-group">
-            <a href="research.html" class="mobile-card"><span class="mobile-card-name">Overview</span></a>
-            <a href="barometer.html" class="mobile-card"><span class="mobile-card-name">Financial Health Barometer</span></a>
-            <a href="covid-19-open-data-project.html" class="mobile-card"><span class="mobile-card-name">COVID-19 Open Data</span></a>
-            <a href="research-reports.html" class="mobile-card"><span class="mobile-card-name">Case studies &amp; briefs</span></a>
-            <a href="research-publications.html" class="mobile-card"><span class="mobile-card-name">Publications</span></a>
-            <a href="https://github.com/finmango/research" class="mobile-card" target="_blank" rel="noopener noreferrer"><span class="mobile-card-name">GitHub <span class="mobile-card-external">↗</span></span></a>
-          </div>
-        </div>
-      </div>
-      <div class="mobile-dropdown">
-        <button class="mobile-dropdown-toggle" aria-expanded="false">Programs <span class="arrow">▾</span></button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-cards-group">
-            <a href="education.html" class="mobile-card"><span class="mobile-card-name">Millionaire Mindset</span></a>
-            <a href="barrier-breakers.html" class="mobile-card"><span class="mobile-card-name">Barrier Breakers</span></a>
-            <a href="ambassadors.html" class="mobile-card"><span class="mobile-card-name">Ambassadors</span></a>
-            <a href="resources.html" class="mobile-card"><span class="mobile-card-name">Resources</span></a>
-          </div>
-        </div>
-      </div>
-      <a href="donate.html">Donate</a>
-    </div>
-    <div class="mobile-menu-footer">
-      <a href="get-involved.html" class="btn-mobile-cta">Get involved</a>
-      <div class="mobile-menu-footer-links">
-        <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
-        <a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="/cdn-cgi/l/email-protection#0a626f6666654a6c6364676b646d652465786d">Contact</a>
-      </div>
-    </div>
-  </div>
   <!-- /chrome:nav -->
 
     <!-- Header -->
@@ -1986,7 +1208,7 @@
             </div>
 
             <div
-                style="margin-top: 1.5rem; padding: 1rem; background: rgba(242, 90, 39, 0.08); border-radius: 8px; border-left: 3px solid var(--orange);">
+                style="margin-top: 1.5rem; padding: 1rem; background: rgba(255, 144, 0, 0.08); border-radius: 8px; border-left: 3px solid var(--orange);">
                 <strong style="font-size: 0.9rem;">📊 About the Map Colors</strong>
                 <p style="font-size: 0.85rem; margin-top: 0.5rem;">This dashboard uses the same Food Insecurity index
                     values as our <a href="barometer.html">Financial Health Barometer</a>, with slightly adjusted
@@ -1999,33 +1221,20 @@
 
     <!-- Footer -->
     <!-- chrome:footer -->
-  <footer>
-    <div class="footer-newsletter">
-      <div class="footer-newsletter-container">
-        <div>
-          <h3>Stay updated</h3>
-          <p>Research and education updates. No spam.</p>
-        </div>
-        <a href="https://blogs.finmango.org/" class="footer-newsletter-btn" target="_blank" rel="noopener noreferrer">Subscribe</a>
+  <footer id="foot">
+    <div class="cols">
+      <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a></div>
+      <div class="map">
+        <div><p>Research</p><a href="barometer.html">Barometer</a><a href="covid-19-open-data-project.html">COVID-19 Open Data</a><a href="research-publications.html">Publications</a><a href="research-reports.html">Case studies</a><a href="affordability-lab.html">Affordability Lab</a><a href="https://github.com/finmango/research" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div><p>Programs</p><a href="education.html">Millionaire Mindset</a><a href="barrier-breakers.html">Barrier Breakers</a><a href="ambassadors.html">Ambassadors</a></div>
+        <div><p>Get help</p><a href="food-assistance-calculator.html">Paying for food</a><a href="food-desert-analyzer.html">Food near you</a><a href="disaster-desk.html">After a disaster</a><a href="housing-calculator.html">Cost of a home</a><a href="rent-vs-buy.html">Rent or buy</a><a href="resources.html">All lessons and tools</a></div>
+        <div><p>FinMango</p><a href="about.html">About</a><a href="history.html">Our history</a><a href="approach.html">Our approach</a><a href="posts.html">Ambassador Notes</a><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a><a href="get-involved.html">Volunteer</a><a href="mailto:hello@finmango.org?subject=Partnership%20Inquiry">Partner with us</a><a href="donate.html">Donate</a></div>
       </div>
     </div>
-    <div class="footer-container">
-      <div class="footer-brand-col">
-        <div class="footer-brand"><img src="finmango.png" alt="FinMango" loading="lazy"></div>
-        <p class="footer-tagline">A 501(c)(3) non-profit solving complex problems that endanger the financial health of young adults.</p>
-        <p class="footer-ein">EIN 81-2543425</p>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://x.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.instagram.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="mailto:hello@finmango.org" aria-label="Email"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg></a>
-        </div>
-      </div>
-      <div class="footer-section"><h4>Our Work</h4><a href="research.html">Research</a><a href="education.html">Education</a><a href="barometer.html">Financial Health Barometer</a><a href="covid-19-open-data-project.html">COVID-19 Open Data</a><a href="resources.html">Resources</a><a href="https://github.com/finmango/research" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="footer-section"><h4>Programs</h4><a href="barrier-breakers.html">Barrier Breakers</a><a href="ambassadors.html">Ambassadors</a><a href="posts.html">Ambassador Notes</a><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a></div>
-      <div class="footer-section"><h4>Get Involved</h4><a href="donate.html">Donate</a><a href="volunteer-apply.html">Volunteer</a><a href="write.html">Write a Note</a><a href="mailto:hello@finmango.org?subject=Partnership%20Inquiry">Partner With Us</a></div>
+    <div class="base">
+      <p>FinMango is a 501(c)(3) nonprofit. <span>EIN 81-2543425.</span></p>
+      <div><a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/finmango" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://x.com/finmango" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:hello@finmango.org">Email</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
-    <div class="footer-bottom"><div>&copy; 2026 FinMango. All rights reserved.</div><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
   </footer>
   <!-- /chrome:footer -->
 
@@ -2038,59 +1247,42 @@
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <!-- chrome:script -->
   <script>
-    // Navigation scroll effect (null-safe: embed views may strip the chrome)
-    const nav = document.getElementById('nav');
-    if (nav) {
-      window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 50);
-      }, { passive: true });
-    }
+    // Header: line under it once the page scrolls (null-safe: embeds may strip the header)
+    (function () {
+      const nav = document.getElementById('nav');
+      if (!nav) return;
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
+      // Desktop: Escape closes an open dropdown
+      nav.querySelectorAll('.item').forEach(item => {
+        item.addEventListener('keydown', e => { if (e.key === 'Escape') { item.classList.add('shut'); item.querySelector('.lead').focus(); } });
+        item.addEventListener('mouseenter', () => item.classList.remove('shut'));
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) item.classList.remove('shut'); });
+      });
 
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const open = mobileMenu.classList.toggle('active');
-        mobileMenuBtn.classList.toggle('active', open);
-        mobileMenuBtn.setAttribute('aria-expanded', open);
+      // Phone menu
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      const show = open => {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         document.body.style.overflow = open ? 'hidden' : '';
-      });
+      };
+      btn.addEventListener('click', () => show(!nav.classList.contains('open')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) show(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { show(false); btn.focus(); } });
+      window.matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) show(false); });
+    })();
 
-      document.querySelectorAll('.mobile-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('active');
-          mobileMenuBtn.classList.remove('active');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-      });
-    }
-
-    // Mobile accordion
-    document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
-      toggle.addEventListener('click', function () {
-        const open = this.classList.toggle('active');
-        this.setAttribute('aria-expanded', open);
-        this.nextElementSibling.classList.toggle('open', open);
-      });
-    });
-
-    // Desktop dropdown: keep aria-expanded in sync (open/close handled by CSS :hover/:focus-within)
-    document.querySelectorAll('.dropdown').forEach(dd => {
-      const trigger = dd.querySelector('.dropdown-trigger');
-      const sync = (v) => trigger.setAttribute('aria-expanded', v);
-      dd.addEventListener('mouseenter', () => sync('true'));
-      dd.addEventListener('mouseleave', () => sync('false'));
-      dd.addEventListener('focusin', () => sync('true'));
-      dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) sync('false'); });
-    });
-
-    // Smooth anchor scroll (offset under fixed nav handled by scroll-margin)
+    // Smooth scroll for links within the page
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
-        const target = document.querySelector(this.getAttribute('href'));
+        const id = this.getAttribute('href');
+        const target = id.length > 1 && document.querySelector(id);
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });

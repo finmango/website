@@ -17,13 +17,17 @@ Markers in a page look like:
     <!-- chrome:footer -->                    ... <!-- /chrome:footer -->
     <!-- chrome:script -->                    ... <!-- /chrome:script -->
 
-The optional active="..." href gets aria-current="page" applied to matching
-top-level links in both the desktop nav and the mobile menu.
+The optional active="..." href marks that page, and its section heading, as
+current in both the desktop menu and the phone menu.
+
+It also keeps the ?v= on css/site.css and css/pages.css in step with the files
+themselves, so browsers fetch the new styles after an edit.
 
 Only root-level *.html files are stamped (subdirectory apps like judges/ and
 ai-ready/ manage their own chrome). Pages without chrome (social/print
 graphics templates) are ignored.
 """
+import hashlib
 import os
 import re
 import sys
@@ -46,10 +50,6 @@ TPL = {
     'script': read('templates/chrome-script.html').rstrip(),
 }
 
-# Top-level nav links eligible for an active state.
-ACTIVE_LINKS = ('about.html', 'research.html', 'education.html',
-                'ambassadors.html', 'get-involved.html', 'donate.html')
-
 MARK = {
     'nav': (re.compile(
         r'<!-- chrome:nav( active="(?P<active>[^"]*)")? -->.*?<!-- /chrome:nav -->',
@@ -63,39 +63,37 @@ MARK = {
 }
 
 
-# Pages grouped under each nav dropdown. On these the section's trigger
-# carries the active marker, and the page's own entry in the dropdown
-# (desktop item and mobile card) is marked current.
-SECTION_TRIGGERS = {
-    'about': '<a href="about.html" class="dropdown-trigger"',
-    'research': '<a href="research.html" class="dropdown-trigger"',
-    'programs': '<button class="dropdown-trigger" data-section="programs"',
-}
+# Pages grouped under each nav heading. On these the section's heading carries
+# the active marker, and the page's own links in the menus are marked current.
 SECTION_PAGES = {
-    'about': ('about.html', 'history.html', 'approach.html', 'posts.html'),
-    'research': ('research.html', 'research-reports.html',
-                 'research-publications.html',
+    'about': ('about.html', 'history.html', 'approach.html', 'posts.html',
+              'get-involved.html'),
+    'research': ('research.html', 'barometer.html', 'research-reports.html',
+                 'research-publications.html', 'affordability-lab.html',
                  'covid-19-open-data-project.html'),
-    # ambassadors.html has its own top-level link, which carries its marker
-    'programs': ('education.html', 'barrier-breakers.html', 'resources.html'),
+    'programs': ('education.html', 'barrier-breakers.html', 'ambassadors.html'),
+    'help': ('resources.html', 'food-assistance-calculator.html',
+             'food-desert-analyzer.html', 'disaster-desk.html',
+             'housing-calculator.html', 'rent-vs-buy.html'),
 }
 
 
 def apply_active(nav_html, active):
-    """Add aria-current="page" to the nav entries matching `active`."""
+    """Add aria-current to the nav entries matching `active`."""
     if not active:
         return nav_html
     for section, pages in SECTION_PAGES.items():
         if active in pages:
-            trigger = SECTION_TRIGGERS[section]
-            nav_html = nav_html.replace(trigger, trigger + ' aria-current="page"', 1)
-            for cls in ('dropdown-item', 'mobile-card'):
-                nav_html = nav_html.replace(f'<a href="{active}" class="{cls}">',
-                                            f'<a href="{active}" class="{cls}" aria-current="page">')
-    if active not in ACTIVE_LINKS:
-        return nav_html
-    return nav_html.replace(f'<a href="{active}">',
-                            f'<a href="{active}" aria-current="page">')
+            nav_html = nav_html.replace(
+                f'class="lead" data-section="{section}"',
+                f'class="lead" data-section="{section}" aria-current="true"')
+            nav_html = nav_html.replace(
+                f'<details name="menu" data-section="{section}">',
+                f'<details name="menu" data-section="{section}" open>')
+    for tail in ('>', ' class="more">'):
+        nav_html = nav_html.replace(f'<a href="{active}"{tail}',
+                                    f'<a href="{active}" aria-current="page"{tail}')
+    return nav_html
 
 
 def balanced_div_end(content, start):
@@ -168,6 +166,14 @@ def init_markers(content):
     return content, notes
 
 
+def style_version(name):
+    """Short fingerprint of a stylesheet, used as its cache-buster."""
+    with open(name, 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+STYLES = {n: style_version(n) for n in ('css/site.css', 'css/pages.css')}
+
 changed, skipped, would_change = [], [], []
 for fname in sorted(os.listdir(ROOT)):
     if not fname.endswith('.html'):
@@ -177,7 +183,7 @@ for fname in sorted(os.listdir(ROOT)):
 
     # Only pages on the editorial design system carry the shared chrome;
     # legacy pages get markers as part of their migration instead.
-    if MODE_INIT and '--paper: #FAFAF7' in content:
+    if MODE_INIT and 'css/site.css' in content:
         content, notes = init_markers(content)
         if notes:
             print(f'  init {fname}: {", ".join(notes)}')
@@ -198,6 +204,10 @@ for fname in sorted(os.listdir(ROOT)):
             a = f' active="{active}"' if active else ''
         replacement = fmt.format(a=a, body=body)
         content = content[:m.start()] + replacement + content[m.end():]
+
+    for name, version in STYLES.items():
+        content = re.sub(re.escape(name) + r'(\?v=[^"]*)?"',
+                         f'{name}?v={version}"', content)
 
     if content != original:
         would_change.append(fname)

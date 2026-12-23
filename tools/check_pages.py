@@ -5,7 +5,7 @@ Static sanity checks for the site. Run after any bulk page change:
     python3 tools/check_pages.py
 
 - Every local href/src on every page must resolve to a file in the repo.
-- Every editorial-system page must carry the shared chrome markers, the GA
+- Every page on the shared design must carry the shared chrome markers, the GA
   tag, a viewport meta, a canonical link, and a non-empty <title>.
 
 Exits non-zero on regressions so it can guard CI.
@@ -55,7 +55,7 @@ for page in pages:
                     os.path.join(alt, 'index.html'))):
                 problems.append(f'{page}: broken local ref -> {ref}')
 
-    if '--paper: #FAFAF7' in content and base == '.':
+    if 'css/site.css' in content and base == '.':
         for need, label in [('<!-- chrome:nav', 'chrome:nav marker'),
                             ('<!-- chrome:footer -->', 'chrome:footer marker'),
                             ('<!-- chrome:script -->', 'chrome:script marker'),
