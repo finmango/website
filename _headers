@@ -2,9 +2,9 @@
 # This file works with Netlify, Cloudflare Pages, and some other hosts
 # For GitHub Pages, you'll need to use Cloudflare as a proxy to apply these headers
 
-# HTML files - Cache for 1 hour, must revalidate
+# HTML files - always check for the newest page (see Root index below)
 /*.html
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   X-XSS-Protection: 1; mode=block
@@ -23,9 +23,10 @@
   Content-Security-Policy: frame-ancestors *
   X-Robots-Tag: noindex
 
-# Root index
+# Root index: always check for the newest page. The stylesheets are always fresh, so an
+# hour-old homepage would be drawn with styling that was made for a newer one.
 /
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Images - Cache for 1 year (immutable)
 /*.jpg
