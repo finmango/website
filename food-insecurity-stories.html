@@ -947,7 +947,7 @@
     .nav-right .btn-get-involved:hover { background: var(--ink); border-color: var(--ink); }
   </style>
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=67711944">
+  <link rel="stylesheet" href="css/site.css?v=0f1206eb">
 </head>
 
 <body>
@@ -1028,13 +1028,10 @@
   </nav>
   <!-- /chrome:nav -->
 
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-eyebrow">8 Interactive Lessons</div>
-            <h1>Understanding<br><em>Food Insecurity</em></h1>
-            <p class="hero-subtitle">Real stories and tools to navigate food assistance programs and build lasting food security.</p>
-        </div>
-    </section>
+    <section class="hero lessons-top">
+    <h1>Getting enough to eat.</h1>
+    <p>8 short lessons, about two minutes each. <a href="mango-stories.html">See all topics</a></p>
+  </section>
 
     <section class="modules-section">
         <div class="modules-container">
@@ -1045,21 +1042,10 @@
     </section>
 
     <!-- Food Assistance Calculator Link -->
-    <section
-        style="background: linear-gradient(135deg, #FF9000 0%, #FF8C61 100%); padding: 3rem 2rem; text-align: center;">
-        <div style="max-width: 800px; margin: 0 auto;">
-            <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 0.75rem;">
-                🧮 Check Your Eligibility for Food Assistance
-            </h3>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; font-size: 1.1rem;">
-                Use our free calculator to see what programs you may qualify for.
-            </p>
-            <a href="https://finmango.org/food-assistance-calculator"
-                style="display: inline-block; background: white; color:var(--accent-text); padding: 0.85rem 2rem; font-weight: 700; text-decoration: none; border-radius: 4px; transition: transform 0.2s ease; border: 2px solid white;">
-                Open Food Assistance Calculator →
-            </a>
-        </div>
-    </section>
+    <section class="lessons-end">
+    <h2>Could you get help paying for food?</h2>
+    <a href="food-assistance-calculator.html" class="btn-primary">Check now</a>
+  </section>
 
     <div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Story">
         <div class="story-content">
@@ -1446,6 +1432,8 @@
                 card.className = 'module-card';
                 card.setAttribute('data-lesson', lessonNum);
                 card.onclick = () => openStory(story);
+    card.tabIndex = 0; card.setAttribute('role', 'button');
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStory(story); } };
                 card.innerHTML = `
                     <div class="card-top-row">
                         <div class="module-icon">${story.icon}</div>
