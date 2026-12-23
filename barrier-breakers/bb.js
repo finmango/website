@@ -26,6 +26,7 @@
     head.innerHTML =
       '<nav class="bb-nav" aria-label="Barrier Breakers"><div class="bb-wrap">' +
         '<a class="bb-logo" href="index.html"><img src="img/logo-line-white-mango.png?v=1" alt="Barrier Breakers" width="500" height="96"></a>' +
+        '<a class="bb-by" href="../index.html" aria-label="by FinMango: go to the main site"><span>by</span><img src="../images/brand/finmango-light.svg" alt="" width="500" height="196"></a>' +
         '<ul class="bb-links" id="bbLinks">' +
           LINKS.map(function (l) {
             return '<li><a href="' + l[1] + '"' + (l[0] === here ? ' aria-current="page"' : '') + '>' + l[2] + '</a></li>';
