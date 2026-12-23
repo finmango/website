@@ -21,7 +21,7 @@ export const WALL_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyo
 // runs in local-only mode (everything still works, just not shared).
 export const BOARD_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxi0w34MJLnCnHlsBgRiWrMm7o-JxHYbJXEL5X9iLhUC8to0RWshZPkNxNhiyhHU7J3/exec';
 export const SITE_BASE = 'https://www.finmango.org';
-export const DEFAULT_OG_IMAGE = SITE_BASE + '/og-image.png';
+export const DEFAULT_OG_IMAGE = SITE_BASE + '/og-image.png?v=20261223';
 
 // How long the edge holds a backend response. Published posts change rarely, so
 // a few minutes keeps things fast while still reflecting edits/new posts quickly.
