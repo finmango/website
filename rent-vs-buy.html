@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rent vs. Buy Calculator | FinMango</title>
-<meta name="description" content="Put in a home price and a comparable rent. We count closing costs, maintenance, selling fees and what the down payment could have earned, then say which leaves you ahead.">
+<title>Rent or Buy? | FinMango</title>
+<meta name="description" content="Put in a home price and a comparable rent. We count closing costs, repairs, selling fees and what the down payment could have earned, then say which leaves you ahead.">
 <link rel="canonical" href="https://finmango.org/rent-vs-buy">
 <link rel="icon" type="image/png" href="favicon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://finmango.org/rent-vs-buy">
-<meta property="og:title" content="Rent vs. Buy Calculator | FinMango">
-<meta property="og:description" content="Put in a home price and a comparable rent. We count closing costs, maintenance, selling fees and what the down payment could have earned, then say which leaves you ahead.">
+<meta property="og:title" content="Rent or Buy? | FinMango">
+<meta property="og:description" content="Put in a home price and a comparable rent. We count closing costs, repairs, selling fees and what the down payment could have earned, then say which leaves you ahead.">
 <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20260924">
-
-  <!-- Performance: Preconnect to external domains -->
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DW5HBYS9JW"></script>
 <script>
@@ -24,225 +22,13 @@
   gtag('config', 'G-DW5HBYS9JW');
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-
-    body {
-      font-family: var(--font-body);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.5;
-      font-size: 17px;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    /* Nav dropdowns open centred under their trigger, so each fits at every
-       desktop width; the active section's trigger and the current page's
-       entry carry the marker */
-    .dropdown-trigger[aria-current="page"]::after { width: 100%; }
-    .nav-right .dropdown-content { left: 50%; right: auto; transform: translate(-50%, 8px); }
-    .nav-right .dropdown:hover .dropdown-content, .nav-right .dropdown:focus-within .dropdown-content { transform: translate(-50%, 0); }
-    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--accent-text); }
-    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--accent-text); }
-
-:root {
-  --black: #000000;
-  --white: #ffffff;
-  --orange-dark: var(--orange-deep);
-  --orange-soft: var(--orange-deep);
-  --orange-light: rgba(255, 144, 0, 0.1);
-  --gray: #57534e;
-  --gray-medium: #78716c;
-  --gray-soft: #a8a29e;
-  --light-gray: #f5f5f4;
-  --warm-white: #FFFFFF;
-  --cream: #fff7ed;
-  --green: #2a7d5b;
-  --green-bright: #10B981;
-  --red: #b04a5a;
-  --amber: #c4882e;
-  --blue: #3a6fa0;
-}
-
-body {
-  font-family: var(--font-body);
-  background: var(--warm-white);
-  color: var(--ink);
-  line-height: 1.5;
-  font-size: 17px;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translate(-50%, 10px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-
-@keyframes fadeInMega { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-@keyframes mobileSlideUp { to { opacity: 1; transform: translateY(0); } }
-
-.wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 2rem; }
-
-/* ============================================
-   RENT VS. BUY: page styles
-   (humanized tool pass, September 2026)
-   ============================================ */
-:root{--bdr:var(--ink-line)}
-body{background:var(--paper)}
-input[type=number]{-moz-appearance:textfield}
-input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
-
-/* Hero: left-set, one eyebrow, one plain headline */
-.tool-hero{max-width:var(--max-width);margin:0 auto;padding:150px var(--gutter) 44px}
-.tool-hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.75rem}
-.tool-meta{font-size: 0.95rem;color:var(--ink-faint)}
-.tool-hero h1{font-size:clamp(2.4rem,4.8vw,4rem);font-weight: 900;line-height: .98;letter-spacing: -.042em;max-width:16ch;margin-bottom:1.25rem}
-.tool-lede{font-size:1.15rem;line-height:1.55;color:var(--ink-dim);max-width:60ch;font-weight: 400}
-.tool-lede strong{font-weight:600;color:var(--ink)}
-
-/* Layout */
-.calc-section{max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter) 72px}
-.calc-grid{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
-.controls-panel{background:#fff;border:1px solid var(--bdr);padding:28px;min-width:0; --accent-text: #000; }
-.results-col{display:flex;flex-direction:column;gap:20px;min-width:0}
-
-/* Inputs */
-.panel-title{margin-bottom:1.4rem}
-.input-group{margin-bottom:18px}
-.input-group:last-child{margin-bottom:0}
-.input-label{display:flex;align-items:center;gap:.45rem;font-size: 1.02rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:6px;cursor:default}
-.info-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--ink-line);color:var(--ink-faint);font-size: 0.95rem;font-weight: 600;line-height:1;cursor:help;position:relative;flex-shrink:0}
-.info-icon:hover{border-color:var(--ink);color:var(--ink)}
-.tooltip-text{visibility:hidden;opacity:0;width:230px;background:var(--ink);color:var(--paper);text-align:left;padding:.65rem .8rem;position:absolute;z-index:10;bottom:130%;left:50%;transform:translateX(-50%);transition:opacity .2s ease;font-family:var(--font-body);font-size: 1rem;font-weight:400;line-height:1.45;pointer-events:none; --accent-text: #FF9000; }
-.tooltip-text::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border-width:5px;border-style:solid;border-color:var(--ink) transparent transparent transparent}
-.info-icon:hover .tooltip-text{visibility:visible;opacity:1}
-.input-wrapper{position:relative}
-.input-wrapper input,.input-wrapper select{width:100%;padding:12px 14px;border:1px solid var(--bdr);border-radius:0;background:var(--paper);font-size:1.05rem;font-weight: 600;color:var(--ink);outline:none;transition:border-color .2s,background .2s;font-variant-numeric:tabular-nums; --accent-text: #000; }
-.input-wrapper input{padding-right:52px}
-.input-wrapper select{font-family:var(--font-body);font-size:.95rem;font-weight:500;padding:11px 14px}
-.input-wrapper input:focus,.input-wrapper select:focus{border-color:var(--ink);background:#fff; --accent-text: #000; }
-.input-wrapper .symbol{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size: 1.02rem;color:var(--ink-faint);pointer-events:none}
-.input-help{display:block;margin-top:6px;color:var(--ink-faint);font-size: 1rem;line-height:1.45}
-.advanced-toggle{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bdr);margin-top:22px;padding:18px 0 0;display:flex;align-items:center;justify-content:space-between;font-family:inherit;font-size: 1.02rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);cursor:pointer}
-.advanced-toggle:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.advanced-toggle .arrow{font-size: 0.95rem;color:var(--ink-faint);transition:transform .3s ease}
-.advanced-toggle.open .arrow{transform:rotate(180deg)}
-.advanced-content{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.advanced-content.open{max-height:4000px}
-.advanced-content-inner{padding-top:22px}
-.section-divider-label{font-size: 0.95rem;font-weight: 600;color:var(--ink-faint);margin:22px 0 14px;padding-top:18px;border-top:1px solid var(--bdr)}
-.section-divider-label:first-child{padding-top:0;border-top:0;margin-top:0}
-
-/* Result: one sentence, on ink. The page's one dark moment. */
-.verdict{background:var(--ink);color:var(--paper);padding:36px 36px 30px; --accent-text: #FF9000; }
-.verdict .eyebrow{margin-bottom:1.1rem}
-.result-sentence{font-size:clamp(1.45rem,2.3vw,2.05rem);font-weight:400;line-height:1.32;letter-spacing:-.025em;color:var(--paper);text-wrap:pretty}
-.result-sentence b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.result-sentence .grow{color: var(--accent-text)}
-.result-note{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--paper-line);font-size:.98rem;line-height:1.5;color:var(--paper-dim)}
-.result-note b{font-weight:600;color:var(--paper)}
-
-/* Chart */
-.chart-card{background:#fff;border:1px solid var(--bdr);padding:24px;min-width:0;overflow:hidden; --accent-text: #000; }
-.stit{font-size: 1.02rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
-.stit-meta{font-size: 0.95rem;color:var(--ink-faint);font-weight: 600}
-.chart-legend{display:flex;gap:14px;font-size: 0.95rem;color:var(--ink-faint);font-weight: 600}
-.chart-legend span{display:flex;align-items:center;gap:6px}
-.chart-legend i{width:14px;height:2px;display:inline-block}
-.chart-container{position:relative;width:100%;height:280px}
-.chart-container canvas{max-width:100% !important;height:100% !important}
-
-/* Monthly comparison */
-.monthly-card{background:#fff;border:1px solid var(--bdr);padding:24px; --accent-text: #000; }
-.monthly-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.monthly-col{min-width:0}
-.monthly-col-label{font-size: 1.02rem;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--bdr)}
-.monthly-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:7px 0;font-size: 1.02rem;color:var(--ink-dim);border-bottom:1px solid var(--ink-line-soft)}
-.monthly-line span:last-child{font-size: 1.02rem;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.monthly-line.subtotal{color:var(--ink);font-weight:600;border-bottom:0;padding-top:9px}
-.monthly-line.total{color:var(--ink);font-weight:600;border-top:1px solid var(--ink);border-bottom:0;padding-top:10px;margin-top:2px}
-.monthly-line.total span:last-child{font-weight:700;font-size:.95rem}
-.monthly-difference{margin-top:20px;padding-top:14px;border-top:1px solid var(--bdr);font-size:.98rem;line-height:1.5;color:var(--ink-dim)}
-.monthly-difference b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* How it works */
-.how{padding:0 4px}
-.how p{font-size:.95rem;line-height:1.6;color:var(--ink-dim);max-width:62ch;margin-top:.75rem}
-.how p b{font-weight:600;color:var(--ink)}
-
-/* The costs that are easy to miss: ruled rows, not a card grid */
-.learn{border-top:1px solid var(--bdr)}
-.learn-inner{max-width:var(--max-width);margin:0 auto;padding:64px var(--gutter) 56px}
-.learn h2{font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight: 900;line-height: 1;letter-spacing: -.04em;max-width:24ch;margin-top:.9rem}
-.learn-lede{font-size:1.08rem;line-height:1.55;color:var(--ink-dim);max-width:62ch;margin-top:1rem;font-weight: 400}
-.learn-list{margin-top:2rem;border-top:1px solid var(--bdr)}
-.learn-row{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--bdr)}
-.learn-row h3{font-size:1rem;font-weight: 800;letter-spacing:-.01em;color:var(--ink)}
-.learn-row p{font-size:.98rem;line-height:1.55;color:var(--ink-dim);max-width:66ch}
-.learn-row p b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* Keep going: ruled rows, not a card grid */
-.next{border-top:1px solid var(--bdr)}
-.next-inner{max-width:var(--max-width);margin:0 auto;padding:56px var(--gutter) 64px}
-.next-list{margin-top:1.25rem;border-top:1px solid var(--bdr)}
-.next-row{display:grid;grid-template-columns:220px 1fr auto;gap:1.5rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--bdr);color:var(--ink);text-decoration:none}
-.next-title{font-weight:600;letter-spacing:-.01em}
-.next-desc{color:var(--ink-dim);font-size:.98rem}
-.next-arrow{color:var(--ink-faint);transition:transform .25s cubic-bezier(.16,1,.3,1),color .2s}
-.next-row:hover .next-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.next-row:hover .next-arrow{transform:translateX(4px);color:var(--ink)}
-.disc{font-size: 0.95rem;color:var(--ink-faint);margin-top:1.75rem;line-height:1.6}
-
-/* ============================================
-   RESPONSIVE
-   ============================================ */
-@media (max-width: 1200px) {
-  .nav-right a { font-size: 0.95rem; }
-  .btn-donate, .btn-get-involved { padding: 0.65rem 1.5rem; font-size: 1.02rem; }
-}
-
-@media (max-width: 1080px) {
-  .calc-grid { grid-template-columns: 340px 1fr; gap: 20px; }
-}
-
-@media (max-width: 968px) {
-  :root { font-size: 15.5px; }
-  .tool-hero { padding: 120px var(--gutter) 32px; }
-  .calc-grid { grid-template-columns: 1fr; gap: 16px; }
-  .monthly-grid { grid-template-columns: 1fr; gap: 20px; }
-  .learn-inner { padding: 48px var(--gutter) 44px; }
-  .learn-row { grid-template-columns: 1fr; gap: .35rem; }
-  .next-row { grid-template-columns: 1fr auto; row-gap: .2rem; }
-  .next-desc { grid-column: 1/-1; }
-  .next-arrow { grid-row: 1; grid-column: 2; }
-}
-
-@media (max-width: 600px) {
-  .tool-hero { padding: 104px var(--gutter) 24px; }
-  .controls-panel, .chart-card, .monthly-card { padding: 22px 18px; }
-  .verdict { padding: 24px 20px 22px; }
-  .chart-container { height: 220px; }
-  .tooltip-text { width: 200px; left: auto; right: -10px; transform: none; }
-  .tooltip-text::after { left: auto; right: 15px; margin-left: 0; }
-}
-  
-    /* chrome:nav-simple — one column, names only; Get involved is the one button */
-    .dropdown-content.dropdown-simple { min-width: 240px; padding: .5rem 0; }
-    .dropdown-simple .dropdown-item { padding: .55rem 1.25rem; }
-    .nav-right .btn-get-involved { background: var(--orange-ink); border-color: var(--orange-ink); color: #fff !important; padding: .55rem 1.15rem !important; transition: background .25s ease, border-color .25s ease !important; }
-    .nav-right .btn-get-involved:hover { background: var(--ink); border-color: var(--ink); }
-  </style>
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=f49fba97">
+  <link rel="stylesheet" href="css/site.css?v=c9246f1f">
+  <link rel="stylesheet" href="css/pages.css?v=e413e93a">
 </head>
-<body>
 
-<!-- ============ NAV ============ -->
-<!-- chrome:nav -->
+<body>
+  <!-- chrome:nav -->
   <nav id="nav" aria-label="Main">
     <div class="bar">
       <a href="index.html" class="home"><img src="images/brand/finmango.svg" alt="FinMango" width="186" height="73"></a>
@@ -265,6 +51,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
           <a href="disaster-desk.html">After a disaster</a>
           <a href="housing-calculator.html">The real cost of a home</a>
           <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="financial-health-check.html">Check your financial health</a>
           <a href="resources.html" class="more">All lessons and tools</a>
         </div></div>
         <div class="item end"><a href="about.html" class="lead" data-section="about">About</a><div class="drop">
@@ -302,6 +89,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
         <a href="disaster-desk.html">After a disaster</a>
         <a href="housing-calculator.html">The real cost of a home</a>
         <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="financial-health-check.html">Check your financial health</a>
         <a href="resources.html">All lessons and tools</a>
       </div></details>
       <details name="menu" data-section="about"><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
@@ -316,309 +104,62 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
   </nav>
   <!-- /chrome:nav -->
 
-<!-- ============ HERO ============ -->
-<section class="tool-hero">
-<div class="tool-hero-top">
-<div class="eyebrow">Calculator · Rent vs. buy</div>
-<div class="tool-meta">Uses 2024 standard deduction amounts and a $10,000 SALT cap</div>
-</div>
-<h1>Should you rent or buy?</h1>
-<p class="tool-lede">Put in a home price and what you'd pay in rent for something similar. We count the closing costs, the maintenance, the fees when you sell, and what the down payment could have earned if you'd invested it instead. Then we tell you which choice leaves you with more after the years you plan to stay. <strong>Change how long you stay first. It moves the answer more than the rate does.</strong></p>
-</section>
-
-<!-- ============ CALCULATOR ============ -->
-<section class="calc-section">
-    <div class="calc-grid">
-
-      <!-- LEFT: Controls -->
-      <div class="controls-panel">
-        <div class="eyebrow panel-title">Your numbers</div>
-
-        <div class="input-group">
-          <label class="input-label" for="homePrice">Home price</label>
-          <div class="input-wrapper">
-            <input type="number" id="homePrice" value="350000">
-            <span class="symbol">$</span>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label" for="monthlyRent">Monthly rent (comparable)</label>
-          <div class="input-wrapper">
-            <input type="number" id="monthlyRent" value="2000">
-            <span class="symbol">$</span>
-          </div>
-          <span class="input-help">What a similar place would cost you to rent.</span>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label" for="downPaymentPercent">Down payment</label>
-          <div class="input-wrapper">
-            <input type="number" id="downPaymentPercent" value="20">
-            <span class="symbol">%</span>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label" for="interestRate">Mortgage interest rate</label>
-          <div class="input-wrapper">
-            <input type="number" id="interestRate" value="6.8" step="0.1">
-            <span class="symbol">%</span>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label" for="mortgageTerm">Mortgage term</label>
-          <div class="input-wrapper">
-            <select id="mortgageTerm">
-              <option value="30">30 years</option>
-              <option value="15">15 years</option>
-              <option value="50">50 years</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label" for="years">How long you'll stay</label>
-          <div class="input-wrapper">
-            <input type="number" id="years" value="7">
-            <span class="symbol">yrs</span>
-          </div>
-          <span class="input-help">Try 3, then 15. This is the number that decides it.</span>
-        </div>
-
-        <button class="advanced-toggle" onclick="toggleAdvanced()" id="advancedToggle" aria-expanded="false" aria-controls="advancedContent">
-          <span>Advanced settings</span>
-          <span class="arrow" aria-hidden="true">&#9660;</span>
-        </button>
-
-        <div class="advanced-content" id="advancedContent">
-          <div class="advanced-content-inner">
-
-            <div class="section-divider-label">Buying costs</div>
-
-            <div class="input-group">
-              <label class="input-label" for="buyingClosingCosts">Closing costs when you buy</label>
-              <div class="input-wrapper">
-                <input type="number" id="buyingClosingCosts" value="3" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-              <span class="input-help">Origination, title and appraisal fees, as a share of the price.</span>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="sellingClosingCosts">Costs when you sell</label>
-              <div class="input-wrapper">
-                <input type="number" id="sellingClosingCosts" value="6" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-              <span class="input-help">Mostly agent commissions, usually about 6% of the sale price.</span>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="propertyTax">Property tax (yearly)</label>
-              <div class="input-wrapper">
-                <input type="number" id="propertyTax" value="1.2" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="maintenance">
-                Maintenance (yearly)
-                <span class="info-icon">i<span class="tooltip-text">A common rule of thumb is to set aside 1% of the home's value every year for repairs. Older homes may need more.</span></span>
-              </label>
-              <div class="input-wrapper">
-                <input type="number" id="maintenance" value="1.0" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="hoa">HOA dues (monthly)</label>
-              <div class="input-wrapper">
-                <input type="number" id="hoa" value="0">
-                <span class="symbol">$</span>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="homeInsurance">Home insurance (yearly)</label>
-              <div class="input-wrapper">
-                <input type="number" id="homeInsurance" value="1200">
-                <span class="symbol">$</span>
-              </div>
-            </div>
-
-            <div class="section-divider-label">Renting costs</div>
-
-            <div class="input-group">
-              <label class="input-label" for="rentInsurance">Renter's insurance (monthly)</label>
-              <div class="input-wrapper">
-                <input type="number" id="rentInsurance" value="15">
-                <span class="symbol">$</span>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="rentInflation">Rent increases (yearly)</label>
-              <div class="input-wrapper">
-                <input type="number" id="rentInflation" value="3.0" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-            </div>
-
-            <div class="section-divider-label">Market assumptions</div>
-
-            <div class="input-group">
-              <label class="input-label" for="appreciation">
-                Home appreciation (yearly)
-                <span class="info-icon">i<span class="tooltip-text">The national average is around 3 to 4% a year. Hot markets can run 5 to 7% or more, slower markets 1 to 2%. Location matters.</span></span>
-              </label>
-              <div class="input-wrapper">
-                <input type="number" id="appreciation" value="3.0" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="investmentReturn">Investment return (yearly)</label>
-              <div class="input-wrapper">
-                <input type="number" id="investmentReturn" value="7.0" step="0.1">
-                <span class="symbol">%</span>
-              </div>
-              <span class="input-help">What the cash you don't put into a house earns in the market.</span>
-            </div>
-
-            <div class="section-divider-label">Tax assumptions</div>
-
-            <div class="input-group">
-              <label class="input-label" for="taxBracket">
-                Tax bracket
-                <span class="info-icon">i<span class="tooltip-text">Your marginal federal rate, the one applied to your last dollar earned. It sets how much a deduction is worth to you.</span></span>
-              </label>
-              <div class="input-wrapper">
-                <input type="number" id="taxBracket" value="24" step="1" min="0" max="37">
-                <span class="symbol">%</span>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label class="input-label" for="filingStatus">Filing status</label>
-              <div class="input-wrapper">
-                <select id="filingStatus">
-                  <option value="single">Single</option>
-                  <option value="married" selected>Married filing jointly</option>
-                </select>
-              </div>
-              <span class="input-help">Sets the standard deduction your itemized deductions have to beat.</span>
-            </div>
-
-            <div class="section-divider-label">Behavior</div>
-
-            <div class="input-group">
-              <label class="input-label" for="savingsDiscipline">
-                Savings discipline
-                <span class="info-icon">i<span class="tooltip-text">If renting is cheaper month to month, what share of the difference will you actually invest? Be honest.</span></span>
-              </label>
-              <div class="input-wrapper">
-                <input type="number" id="savingsDiscipline" value="50" step="5" min="0" max="100">
-                <span class="symbol">%</span>
-              </div>
-              <span class="input-help">The share of what renting saves you that you'd really invest.</span>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: Results -->
-      <div class="results-col">
-
-        <!-- Verdict: a sentence, on ink -->
-        <div class="verdict on-ink" id="verdictCard" aria-live="polite">
-          <div class="eyebrow">The verdict</div>
-          <p class="result-sentence" id="rSentence"></p>
-          <p class="result-note" id="rNote"></p>
-        </div>
-
-        <!-- Chart -->
-        <div class="chart-card">
-          <div class="stit"><span>Net wealth, year by year</span><span class="chart-legend"><span><i style="background:rgba(0, 0, 0,.75)"></i>Buying</span><span><i style="background:var(--orange)"></i>Renting and investing</span></span></div>
-          <div class="chart-container">
-            <canvas id="wealthChart" aria-label="Line chart of net wealth by year for buying and for renting and investing" role="img"></canvas>
-          </div>
-        </div>
-
-        <!-- Monthly comparison -->
-        <div class="monthly-card">
-          <div class="stit"><span>What each costs per month</span><span class="stit-meta">Year one</span></div>
-          <div class="monthly-grid">
-            <div class="monthly-col">
-              <div class="monthly-col-label">Buying</div>
-              <div class="monthly-line"><span>Mortgage (principal and interest)</span><span id="mortgagePI">$0</span></div>
-              <div class="monthly-line"><span>Property tax</span><span id="propertyTaxMonthly">$0</span></div>
-              <div class="monthly-line"><span>Home insurance</span><span id="homeInsMonthly">$0</span></div>
-              <div class="monthly-line"><span>Maintenance</span><span id="maintenanceMonthly">$0</span></div>
-              <div class="monthly-line"><span>HOA dues</span><span id="hoaMonthly">$0</span></div>
-              <div class="monthly-line subtotal"><span>Before tax savings</span><span id="buySubtotal">$0</span></div>
-              <div class="monthly-line tax-savings"><span>Tax savings from deductions</span><span id="taxSavings">$0</span></div>
-              <div class="monthly-line total"><span>What buying costs</span><span id="buyTotal">$0</span></div>
-            </div>
-            <div class="monthly-col">
-              <div class="monthly-col-label">Renting</div>
-              <div class="monthly-line"><span>Rent</span><span id="rentMonthly">$0</span></div>
-              <div class="monthly-line"><span>Renter's insurance</span><span id="rentInsMonthly">$0</span></div>
-              <div class="monthly-line total"><span>What renting costs</span><span id="rentTotal">$0</span></div>
-            </div>
-          </div>
-          <p class="monthly-difference" id="paymentDifference"></p>
-        </div>
-
-        <!-- How it works -->
-        <div class="how">
-          <div class="eyebrow">How this is worked out</div>
-          <p><b>Buying</b> ends with the home's value, minus what you still owe on the mortgage, minus the cost of selling it, plus anything you invested on the side when owning was the cheaper option month to month.</p>
-          <p><b>Renting</b> ends with the down payment and closing costs you never spent, invested at <span id="returnLabel">7%</span> a year, plus the monthly difference invested at the discipline you set.</p>
-          <p>Mortgage interest and property tax only count as a tax saving in the years they add up to more than the standard deduction, with property tax capped at $10,000. Home value, rent and the market all move at a steady rate every year, which they never do in real life, so read the result as a direction rather than a promise. Nothing you type leaves this page.</p>
-        </div>
-
-      </div>
+<main class="fm">
+    <div class="tool-head">
+      <div class="row"><h1 class="h1 wide">Rent or buy?</h1></div>
+      <p class="lede">We count everything: closing costs, repairs, the fee to sell, and what your down payment could have earned. Then we say who ends up with more. Change how long you’ll stay first. It matters most.</p>
     </div>
-</section>
+    <div class="tool">
+      <form class="form" onsubmit="return false">
+          <div class="slot"><label for="stay" class="ask">You’ll stay <output id="stay-out" for="stay"></output></label><input id="stay" class="slide" type="range" min="1" max="30" step="1" value="7"></div>
+          <div class="slot"><label for="price" class="ask">Home price <output id="price-out" for="price"></output></label><input id="price" class="slide" type="range" min="50000" max="1500000" step="5000" value="350000"></div>
+          <div class="slot"><label for="rent" class="ask">Rent for a similar place <output id="rent-out" for="rent"></output></label><input id="rent" class="slide" type="range" min="400" max="8000" step="50" value="2000"></div>
+          <div class="slot"><label for="down" class="ask">Down payment <output id="down-out" for="down"></output></label><input id="down" class="slide" type="range" min="0" max="50" step="1" value="20"></div>
+          <div class="slot"><label for="rate" class="ask">Mortgage rate <output id="rate-out" for="rate"></output></label><input id="rate" class="slide" type="range" min="3" max="10" step="0.05" value="7.15"><span class="hint" id="rate-hint">The average was 7.15% on December 17, 2026, says Freddie Mac.</span></div>
+          <fieldset class="q"><legend>Pay it off over</legend><div class="pair" data-name="term"><button type="button" class="tog" data-v="15" aria-pressed="false">15 years</button><button type="button" class="tog" data-v="30" aria-pressed="true">30 years</button></div></fieldset>
+          <details class="fold"><summary>Change what we assume</summary><div class="two-up">
+          <div class="q"><label for="closing">Closing costs</label><div class="money"><input id="closing" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="3"><span>%</span></div></div>
+          <div class="q"><label for="selling">Cost to sell</label><div class="money"><input id="selling" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="6"><span>%</span></div></div>
+          <div class="q"><label for="tax">Property tax a year</label><div class="money"><input id="tax" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="1.2"><span>%</span></div></div>
+          <div class="q"><label for="fix">Repairs a year</label><div class="money"><input id="fix" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="1"><span>%</span></div></div>
+          <div class="q"><label for="ins">Home insurance a year</label><div class="money"><span>$</span><input id="ins" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="1,200" data-commas></div></div>
+          <div class="q"><label for="hoa">HOA dues a month</label><div class="money"><span>$</span><input id="hoa" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" data-commas></div></div>
+          <div class="q"><label for="rentIns">Renter’s insurance a month</label><div class="money"><span>$</span><input id="rentIns" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="15" data-commas></div></div>
+          <div class="q"><label for="rentRise">Rent goes up each year</label><div class="money"><input id="rentRise" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="3"><span>%</span></div></div>
+          <div class="q"><label for="rise">Home value goes up each year</label><div class="money"><input id="rise" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="3"><span>%</span></div></div>
+          <div class="q"><label for="invest">Investments grow each year</label><div class="money"><input id="invest" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="7"><span>%</span></div></div>
+          <div class="q"><label for="keep">Share of the difference you’d really invest</label><div class="money"><input id="keep" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="50"><span>%</span></div></div>
+          <div class="q"><label for="bracket">Your tax bracket</label><div class="money"><input id="bracket" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="22"><span>%</span></div></div>
+          <div class="q" style="grid-column: 1 / -1"><label for="filing">You file taxes as</label><div class="pick"><select id="filing" style="font-size: 23px"><option value="single">Single</option><option value="married" selected>Married, together</option></select></div></div></div></details>
+      </form>
+      <section class="answer" aria-label="Your answer">
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+          <div class="check yes"><div><h2>When buying pulls ahead</h2><p id="turn-p"></p></div><span class="is" id="turn-v"></span></div>
+          <div class="check no"><div><h2>Month to month</h2><p id="month-p"></p></div><span class="is" id="month-v"></span></div>
+          <div class="check soft"><div><h2>Cash you need to buy</h2><p id="cash-p"></p></div><span class="is" id="cash-v"></span></div>
+      </section>
+    </div>
+    <section class="sec" style="padding-bottom: clamp(48px, 5vw, 80px)">
+      <h2 class="h2">What you’d have, year by year.</h2>
+      <p class="lede">After selling the home and paying off the loan, or with the down payment invested instead.</p>
+      <div class="race" id="race" role="img"></div>
+    </section>
+    <section class="leaf sec">
+      <h2 class="h2" style="margin-bottom: clamp(24px, 2.8vw, 42px)">Each month, in year one.</h2>
+      <div class="cols"><table class="bill"><tbody id="bill-buy"></tbody></table><table class="bill"><tbody id="bill-rent"></tbody></table></div>
+    </section>
+    <section class="sec" id="next">
+      <h2 class="h2">Then look closer.</h2>
+      <div style="margin-top: clamp(24px, 2.8vw, 42px)">
+        <a class="paper duo" href="housing-calculator.html"><span class="t">The real cost of a home</span><span style="font-size: 20px; line-height: 1.42">What you’d pay each month, and whether it fits your pay.</span></a>
+        <a class="paper duo" href="housing-affordability-stories.html"><span class="t">Why homes cost this much</span><span style="font-size: 20px; line-height: 1.42">Nine short lessons on how housing got so expensive.</span></a>
+        <div style="border-top: 2px solid #000"></div>
+      </div>
+    </section>
+    <p class="pad small plain" style="padding-bottom: clamp(48px, 5vw, 80px); max-width: 1000px">How we work it out: whoever pays less each month invests part of the difference. Mortgage interest and property tax only help at tax time when they beat the standard deduction, which is $16,600 for one person and $33,200 for a couple in 2027. Prices, rent and markets never rise as steadily as this, so read it as a direction, not a promise. This is a guide, not financial advice.</p>
+  </main>
 
-<!-- ============ THE COSTS THAT ARE EASY TO MISS ============ -->
-<section class="learn">
-<div class="learn-inner">
-<div class="eyebrow">Before you decide</div>
-<h2>The costs that don't show up in the mortgage payment</h2>
-<p class="learn-lede">The monthly payment is the easy part to compare. These are the things that actually decide who ends up ahead, and every one of them is a setting in the calculator above.</p>
-<div class="learn-list">
-<div class="learn-row"><h3>Closing costs</h3><p>On a $350,000 home with 3% closing costs, more than <b>$10,500</b> goes to the appraisal, title insurance, origination and the lender's fee before you move in. None of it builds equity.</p></div>
-<div class="learn-row"><h3>Maintenance</h3><p>Renters call the landlord when the fridge breaks. Owners write the check. Set aside about <b>1% of the home's value</b> every year for repairs. A roof, a furnace or a water heater is a question of when, not if.</p></div>
-<div class="learn-row"><h3>Opportunity cost</h3><p>The biggest hidden cost is the money you didn't invest. A <b>$70,000</b> down payment could be compounding in the market. If stocks return 7% and the home appreciates 3%, that cash is working harder outside the house than in it.</p></div>
-<div class="learn-row"><h3>The deduction</h3><p>Mortgage interest and property tax are deductible, but only if itemizing beats the standard deduction: <b>$14,600</b> single or <b>$29,200</b> married in this calculator. Most homeowners never clear that bar, so the tax break is smaller than it sounds.</p></div>
-<div class="learn-row"><h3>The SALT cap</h3><p>The property tax deduction is capped at <b>$10,000</b> a year, and interest counts only on the first <b>$750,000</b> of the loan. In expensive areas that shrinks the tax advantage a lot.</p></div>
-<div class="learn-row"><h3>Discipline</h3><p>The renting side of the math only works if you invest what you save, every month, for years. A mortgage is forced saving. Renting is not. That is what the savings discipline setting is for, and being honest with it changes the answer more than almost anything else.</p></div>
-<div class="learn-row"><h3>What buying gets you</h3><p>A housing cost that rent increases can't touch, and equity that builds whether or not you think about it. Stay long enough and that usually outweighs everything above.</p></div>
-</div>
-</div>
-</section>
-
-<section class="next">
-<div class="next-inner">
-<div class="eyebrow">Keep going</div>
-<div class="next-list">
-<a class="next-row" href="housing-calculator.html"><span class="next-title">Housing affordability</span><span class="next-desc">Work out what home price your income actually supports before you compare it to rent.</span><span class="next-arrow">&rarr;</span></a>
-<a class="next-row" href="budget-balancer.html"><span class="next-title">Budget balancer</span><span class="next-desc">See where a mortgage or a rent check fits alongside everything else you pay for.</span><span class="next-arrow">&rarr;</span></a>
-<a class="next-row" href="compound-interest.html"><span class="next-title">Compound interest</span><span class="next-desc">What the down payment would turn into if it stayed invested instead.</span><span class="next-arrow">&rarr;</span></a>
-<a class="next-row" href="housing-affordability-stories.html"><span class="next-title">Housing affordability stories</span><span class="next-desc">How this decision plays out for real people in different cities and incomes.</span><span class="next-arrow">&rarr;</span></a>
-</div>
-<p class="disc">Estimates for learning, not financial or tax advice. Federal rules only, with 2024 deduction amounts. FinMango is a 501(c)(3) nonprofit. No account, no ads, nothing stored.</p>
-</div>
-</section>
-<!-- ============ FOOTER ============ -->
-<!-- chrome:footer -->
+  <!-- chrome:footer -->
   <footer id="foot">
     <div class="cols">
       <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a></div>
@@ -635,291 +176,6 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     </div>
   </footer>
   <!-- /chrome:footer -->
-
-<script>
-
-// Advanced toggle
-function toggleAdvanced() {
-  const content = document.getElementById('advancedContent');
-  const toggle = document.getElementById('advancedToggle');
-  content.classList.toggle('open');
-  toggle.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', toggle.classList.contains('open') ? 'true' : 'false');
-}
-
-let chart;
-
-function about(v) { // round the headline number so the sentence reads like a person said it
-  v = Math.abs(v);
-  if (v >= 1e6) return Math.round(v / 1e4) * 1e4;
-  if (v >= 1e5) return Math.round(v / 1e3) * 1e3;
-  if (v >= 1e4) return Math.round(v / 100) * 100;
-  return Math.round(v);
-}
-
-function calculate() {
-  const homePrice = parseFloat(document.getElementById('homePrice').value) || 0;
-  const monthlyRent = parseFloat(document.getElementById('monthlyRent').value) || 0;
-  const downPaymentPercent = parseFloat(document.getElementById('downPaymentPercent').value) / 100;
-  const interestRate = parseFloat(document.getElementById('interestRate').value) / 100;
-  const mortgageTerm = parseInt(document.getElementById('mortgageTerm').value) || 30;
-  const years = parseInt(document.getElementById('years').value) || 1;
-
-  const buyingClosingCostsPercent = parseFloat(document.getElementById('buyingClosingCosts').value) / 100;
-  const sellingClosingCostsPercent = parseFloat(document.getElementById('sellingClosingCosts').value) / 100;
-  const propertyTaxRate = parseFloat(document.getElementById('propertyTax').value) / 100;
-  const maintenanceRate = parseFloat(document.getElementById('maintenance').value) / 100;
-  const hoa = parseFloat(document.getElementById('hoa').value) || 0;
-  const homeInsurance = parseFloat(document.getElementById('homeInsurance').value) || 0;
-  const rentInsurance = parseFloat(document.getElementById('rentInsurance').value) || 0;
-  const rentInflation = parseFloat(document.getElementById('rentInflation').value) / 100;
-  const appreciation = parseFloat(document.getElementById('appreciation').value) / 100;
-  const investmentReturn = parseFloat(document.getElementById('investmentReturn').value) / 100;
-  const taxBracket = parseFloat(document.getElementById('taxBracket').value) / 100;
-  const filingStatus = document.getElementById('filingStatus').value;
-  const standardDeduction = filingStatus === 'married' ? 29200 : 14600;
-  const savingsDiscipline = parseFloat(document.getElementById('savingsDiscipline').value) / 100;
-
-  const downPayment = homePrice * downPaymentPercent;
-  const loanAmount = homePrice - downPayment;
-  const monthlyRate = interestRate / 12;
-  const numPayments = mortgageTerm * 12;
-  const monthlyMortgage = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
-
-  const buyingClosingCosts = homePrice * buyingClosingCostsPercent;
-  const initialCash = downPayment + buyingClosingCosts;
-
-  let buyerPortfolio = 0;
-  let renterPortfolio = initialCash;
-  let currentHomeValue = homePrice;
-  let currentLoan = loanAmount;
-  let currentRent = monthlyRent;
-
-  const buyWealthData = [];
-  const rentWealthData = [];
-  const labels = [];
-
-  let firstYearMortgagePI = monthlyMortgage;
-  let firstYearPropertyTax = (homePrice * propertyTaxRate) / 12;
-  let firstYearMaintenance = (homePrice * maintenanceRate) / 12;
-  let firstYearHomeIns = homeInsurance / 12;
-  let firstYearTaxSavings = 0;
-
-  let breakevenYear = null;
-
-  for (let i = 1; i <= years; i++) {
-    let yearlyMortgageInterest = 0;
-    let yearlyPropertyTax = currentHomeValue * propertyTaxRate;
-
-    for (let m = 0; m < 12; m++) {
-      const interestPayment = currentLoan * monthlyRate;
-      const principalPayment = monthlyMortgage - interestPayment;
-      currentLoan -= principalPayment;
-      yearlyMortgageInterest += interestPayment;
-
-      const monthlyTax = (currentHomeValue * propertyTaxRate) / 12;
-      const monthlyMaint = (currentHomeValue * maintenanceRate) / 12;
-      const monthlyHomeIns = homeInsurance / 12;
-
-      const cappedPropertyTax = Math.min(yearlyPropertyTax, 10000);
-      const totalItemizedDeductions = yearlyMortgageInterest + cappedPropertyTax;
-      const monthlyTaxSavings = totalItemizedDeductions > standardDeduction
-        ? ((totalItemizedDeductions - standardDeduction) * taxBracket) / 12
-        : 0;
-
-      if (i === 1 && m === 0) firstYearTaxSavings = monthlyTaxSavings;
-
-      const costBuy = monthlyMortgage + monthlyTax + monthlyMaint + hoa + monthlyHomeIns - monthlyTaxSavings;
-      const costRent = currentRent + rentInsurance;
-      const diff = costRent - costBuy;
-
-      if (diff > 0) buyerPortfolio += diff * savingsDiscipline;
-      else renterPortfolio += Math.abs(diff) * savingsDiscipline;
-
-      renterPortfolio *= (1 + (investmentReturn / 12));
-      buyerPortfolio *= (1 + (investmentReturn / 12));
-    }
-
-    currentHomeValue *= (1 + appreciation);
-    currentRent *= (1 + rentInflation);
-
-    const sellingCosts = currentHomeValue * sellingClosingCostsPercent;
-    const totalBuyWealth = (currentHomeValue - currentLoan - sellingCosts) + buyerPortfolio;
-    const totalRentWealth = renterPortfolio;
-
-    buyWealthData.push(totalBuyWealth);
-    rentWealthData.push(totalRentWealth);
-    labels.push(`Yr ${i}`);
-
-    // Detect breakeven (buying surpasses renting for the first time)
-    if (breakevenYear === null && totalBuyWealth >= totalRentWealth) breakevenYear = i;
-  }
-
-  // Monthly comparison display
-  const buySubtotal = firstYearMortgagePI + firstYearPropertyTax + firstYearHomeIns + firstYearMaintenance + hoa;
-  const buyEffective = buySubtotal - firstYearTaxSavings;
-  const rentTotal = monthlyRent + rentInsurance;
-
-  document.getElementById('mortgagePI').textContent = formatCurrency(firstYearMortgagePI);
-  document.getElementById('propertyTaxMonthly').textContent = formatCurrency(firstYearPropertyTax);
-  document.getElementById('homeInsMonthly').textContent = formatCurrency(firstYearHomeIns);
-  document.getElementById('maintenanceMonthly').textContent = formatCurrency(firstYearMaintenance);
-  document.getElementById('hoaMonthly').textContent = formatCurrency(hoa);
-  document.getElementById('buySubtotal').textContent = formatCurrency(buySubtotal);
-  document.getElementById('taxSavings').textContent = firstYearTaxSavings > 0 ? '−' + formatCurrency(firstYearTaxSavings) : '$0';
-  document.getElementById('buyTotal').textContent = formatCurrency(buyEffective);
-  document.getElementById('rentMonthly').textContent = formatCurrency(monthlyRent);
-  document.getElementById('rentInsMonthly').textContent = formatCurrency(rentInsurance);
-  document.getElementById('rentTotal').textContent = formatCurrency(rentTotal);
-
-  const monthlyDiff = Math.abs(buyEffective - rentTotal);
-  const diffEl = document.getElementById('paymentDifference');
-  if (Math.round(monthlyDiff) === 0) {
-    diffEl.innerHTML = 'In the first year, buying and renting cost about the same each month.';
-  } else if (buyEffective > rentTotal) {
-    diffEl.innerHTML = `In the first year, renting costs <b>${formatCurrency(monthlyDiff)}</b> a month less than buying.`;
-  } else {
-    diffEl.innerHTML = `In the first year, buying costs <b>${formatCurrency(monthlyDiff)}</b> a month less than renting.`;
-  }
-
-  // Verdict
-  const finalBuy = buyWealthData[years - 1];
-  const finalRent = rentWealthData[years - 1];
-  const diffVal = Math.abs(finalBuy - finalRent);
-  const buyWins = finalBuy > finalRent;
-  const yearsText = years + (years === 1 ? ' year' : ' years');
-
-  document.getElementById('returnLabel').textContent = (investmentReturn * 100).toFixed(1) + '%';
-
-  const sentenceEl = document.getElementById('rSentence');
-  const verdictCard = document.getElementById('verdictCard');
-  verdictCard.classList.remove('buying', 'renting');
-  verdictCard.classList.add(buyWins ? 'buying' : 'renting');
-
-  const closeCall = diffVal < 500 || diffVal < 0.01 * Math.max(Math.abs(finalBuy), Math.abs(finalRent), 1);
-  if (closeCall) {
-    sentenceEl.innerHTML = `After <b>${yearsText}</b> it is close to a wash. You'd end up with about <b>${formatCurrency(finalBuy)}</b> as an owner and <b>${formatCurrency(finalRent)}</b> renting and investing the difference.`;
-  } else if (buyWins) {
-    sentenceEl.innerHTML = `After <b>${yearsText}</b>, buying leaves you about <b class="grow">${formatCurrency(about(diffVal))}</b> ahead. You'd have <b>${formatCurrency(finalBuy)}</b> as an owner, against <b>${formatCurrency(finalRent)}</b> renting and investing the difference.`;
-  } else {
-    sentenceEl.innerHTML = `After <b>${yearsText}</b>, renting leaves you about <b class="grow">${formatCurrency(about(diffVal))}</b> ahead. You'd have <b>${formatCurrency(finalRent)}</b> renting and investing the difference, against <b>${formatCurrency(finalBuy)}</b> as an owner.`;
-  }
-
-  // The note: something a person would add after reading the sentence
-  const wealthRatio = finalBuy / Math.max(finalRent, 1);
-  let note = '';
-  if (years < 5 && !buyWins) {
-    note = `Short stays favor renting. The closing costs going in and the ${(sellingClosingCostsPercent * 100).toFixed(0)}% commission coming out usually take <b>five years or more</b> to earn back.`;
-  } else if (savingsDiscipline < 0.5 && !buyWins) {
-    note = `That assumes you invest <b>${Math.round(savingsDiscipline * 100)}%</b> of what renting saves you. Renting still comes out ahead here, but the less of that you actually invest, the better the forced saving of a mortgage looks.`;
-  } else if (interestRate > 0.07 && buyWins) {
-    note = `Even at <b>${(interestRate * 100).toFixed(1)}%</b> rates, buying comes out ahead here, because appreciation and paying down the loan outrun what the invested cash earns.`;
-  } else if (appreciation < 0.03 && buyWins) {
-    note = `Buying wins here even with modest appreciation. Most of the gap comes from <b>paying down the loan</b>, not from the market.`;
-  } else if (buyWins && breakevenYear && breakevenYear > 5 && years < breakevenYear + 5) {
-    note = `Buying only pulls ahead in <b>year ${breakevenYear}</b>. If there is a real chance you move before then, renting is the safer bet.`;
-  } else if (buyWins) {
-    const pct = Math.round((wealthRatio - 1) * 100);
-    note = (breakevenYear && breakevenYear > 1 ? `Buying pulls ahead in <b>year ${breakevenYear}</b>. ` : '') + `Over ${yearsText} it is ahead by about <b>${pct}%</b>, and the gap widens the longer you stay.`;
-  } else {
-    const pct = Math.round((1 - wealthRatio) * 100 + 0.5);
-    note = `Renting and investing is ahead by about <b>${pct}%</b>. The down payment earning ${(investmentReturn * 100).toFixed(0)}% in the market is doing more than the home's equity. Buying doesn't catch up within these ${yearsText}. Add a few and see when it does.`;
-  }
-  document.getElementById('rNote').innerHTML = note;
-
-  updateChart(labels, buyWealthData, rentWealthData);
-}
-
-function formatCurrency(num) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
-}
-
-function updateChart(labels, buyData, rentData) {
-  if (typeof Chart === 'undefined') return; // page still works without the chart library
-  const ctx = document.getElementById('wealthChart').getContext('2d');
-  if (chart) chart.destroy();
-
-  chart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: labels,
-      datasets: [
-        {
-          label: 'Buying',
-          data: buyData,
-          borderColor: 'rgba(10,10,10,.75)',
-          backgroundColor: 'rgba(10,10,10,.05)',
-          borderWidth: 2,
-          tension: 0.3,
-          fill: true,
-          pointRadius: 0,
-          pointHoverRadius: 4,
-          pointHoverBackgroundColor: '#0A0A0A',
-          pointHoverBorderColor: '#fff',
-          pointHoverBorderWidth: 2
-        },
-        {
-          label: 'Renting and investing',
-          data: rentData,
-          borderColor: '#FF9000',
-          backgroundColor: 'rgba(255, 144, 0,.08)',
-          borderWidth: 2,
-          tension: 0.3,
-          fill: true,
-          pointRadius: 0,
-          pointHoverRadius: 4,
-          pointHoverBackgroundColor: '#FF9000',
-          pointHoverBorderColor: '#fff',
-          pointHoverBorderWidth: 2
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: '#0A0A0A',
-          titleFont: { family: "'JetBrains Mono', monospace", size: 11, weight: '500' },
-          bodyFont: { family: "'DM Sans', sans-serif", size: 12, weight: '500' },
-          padding: 12, cornerRadius: 0, displayColors: true,
-          callbacks: {
-            label: function (context) {
-              return context.dataset.label + ': ' + formatCurrency(context.raw);
-            }
-          }
-        }
-      },
-      scales: {
-        y: {
-          grid: { color: 'rgba(10,10,10,0.06)', drawBorder: false },
-          ticks: {
-            callback: v => Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + v,
-            font: { family: "'JetBrains Mono', monospace", size: 11 },
-            color: 'rgba(10,10,10,.55)'
-          }
-        },
-        x: {
-          grid: { display: false },
-          ticks: {
-            font: { family: "'JetBrains Mono', monospace", size: 11 },
-            color: 'rgba(10,10,10,.55)', maxTicksLimit: 10
-          }
-        }
-      }
-    }
-  });
-}
-
-// Bind inputs
-document.querySelectorAll('input').forEach(i => i.addEventListener('input', calculate));
-document.querySelectorAll('select').forEach(s => s.addEventListener('change', calculate));
-
-// Init
-calculate();
-</script>
 
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <!-- chrome:script -->
@@ -966,5 +222,8 @@ calculate();
   </script>
   <!-- /chrome:script -->
 
+  <script src="js/tool-kit.js"></script>
+  <script src="js/tool-rentbuy.js"></script>
 </body>
+
 </html>

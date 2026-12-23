@@ -131,8 +131,8 @@
             white-space: nowrap;
         }
 
-        .tile-change.up { color: #EF4444; }
-        .tile-change.down { color: #10B981; }
+        .tile-change.up, 
+        .tile-change.down { color: var(--ink); }
         .tile-change.none { font-style: italic; opacity: .7; }
 
         .tile-bar {
@@ -249,19 +249,11 @@
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
 
-            // Severity ramp. The old set was #10B981 / #F59E0B / #F97316 /
-            // #EF4444 — three adjacent oranges carrying 1.18, 1.31 and 1.34:1
-            // between neighbours, so the choropleth read as one flat blob.
-            //
-            // This embed flips ground via ?theme=dark, and a ramp has to be
-            // read against its ground, so there are two. The ink set steps
-            // through hue (2.00 / 1.82 / 2.13:1 apart, 4:1+ on #0A0A0A); the
-            // paper set darkens monotonically instead, because the ink set's
-            // pale amber is 1.19:1 on #FAFAF7 and would vanish.
-            // Keep in sync with getColorForValue()/getColorForValueOnPaper()
-            // in scripts/dashboard-app.js.
-            var RAMP_ON_INK   = ['#14B8A6', '#FDE68A', '#FB923C', '#DC2626'];
-            var RAMP_ON_PAPER = ['#12A594', '#A16207', '#9A3412', '#701A1A'];
+            // The four bands in brand colors. This embed can sit on black or on
+            // white (?theme=), so each ground has its own set, dark enough or light
+            // enough to read there.
+            var RAMP_ON_INK   = ['#79BF1F', '#FFD596', '#FF9000', '#F0521B'];
+            var RAMP_ON_PAPER = ['#4C8A0A', '#A86200', '#C23A00', '#6B1F00'];
 
             function colorFor(value) {
                 var dark = document.documentElement.getAttribute('data-theme') === 'dark';

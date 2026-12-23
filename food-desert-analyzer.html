@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food Desert Analyzer | FinMango</title>
+    <title>Find Food Near You | FinMango</title>
     <meta name="description"
-        content="Check if your area is a food desert. Enter your zip code to analyze food access in your neighborhood and find local resources.">
+        content="Find food banks and shops that take SNAP near your ZIP code, and see whether your home counts as low access to groceries.">
     <meta name="keywords"
         content="food desert, food access, grocery stores, food insecurity, SNAP, food banks, nutrition, FinMango">
     <meta name="author" content="FinMango">
@@ -24,12 +24,10 @@
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://finmango.org/food-desert-analyzer">
-    <meta property="og:title" content="Food Desert Analyzer | FinMango">
+    <meta property="og:title" content="Find Food Near You | FinMango">
     <meta property="og:description"
-        content="Check if your area is a food desert. Analyze food access in your neighborhood.">
+        content="Find food banks and shops that take SNAP near your ZIP code, and see whether your home counts as low access to groceries.">
     <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20260924">
-
-  <!-- Performance: Preconnect to external domains -->
     
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DW5HBYS9JW"></script>
@@ -40,407 +38,14 @@
         gtag('config', 'G-DW5HBYS9JW');
     </script>
 
-    <style>
-
-    body {
-      font-family: var(--font-body);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.5;
-      font-size: 17px;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    /* Nav dropdowns open centred under their trigger, so each fits at every
-       desktop width; the active section's trigger and the current page's
-       entry carry the marker */
-    .dropdown-trigger[aria-current="page"]::after { width: 100%; }
-    .nav-right .dropdown-content { left: 50%; right: auto; transform: translate(-50%, 8px); }
-    .nav-right .dropdown:hover .dropdown-content, .nav-right .dropdown:focus-within .dropdown-content { transform: translate(-50%, 0); }
-    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--accent-text); }
-    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--accent-text); }
-
-        :root {
-            --black: #000000;
-            --white: #ffffff;
-            --orange-dark: var(--orange-deep);
-            --gray: var(--ink-dim);
-            --gray-medium: var(--ink-dim);
-            --light-gray: var(--ink-line);
-            --success: #10B981;
-            --error: #EF4444;
-            --warning: #F59E0B;
-            --info: #3B82F6;
-            --nav-max-width: 1280px;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--white);
-            color: var(--black);
-            line-height: 1.6;
-            font-size: 18px;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 2rem 2rem;
-            text-align: center;
-            background: var(--white);
-            border-left: 1px solid var(--orange);
-        }
-
-        .hero-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero-label {
-            font-size: 1rem;
-            font-weight: 900;
-            color: var(--orange-ink);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 900;
-            line-height: .98;
-            letter-spacing: -.042em;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto 0;
-        }
-
-        /* Analyzer Card */
-        .analyzer-section {
-            padding: 2rem 2rem 5rem;
-            background: var(--white);
-        }
-
-        .analyzer-card {
-            max-width: 550px;
-            margin: 0 auto;
-            background: var(--light-gray);
-            border-radius: 0;
-            padding: 3rem;
-            border: 1px solid var(--black);
-        }
-
-        .input-group {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .zip-input {
-            flex: 1;
-            padding: 1rem 1.5rem;
-            font-size: 1.1rem;
-            border: 1px solid var(--black);
-            border-radius: 0;
-            font-family: inherit;
-            text-align: center;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            background: var(--white);
-        }
-
-        .zip-input:focus {
-            outline: none;
-            border-color: var(--orange);
-        }
-
-        .analyze-btn {
-            padding: 1rem 2rem;
-            background: var(--black);
-            color: var(--white);
-            border: 1px solid var(--black);
-            border-radius: 0;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-
-        .analyze-btn:hover {
-            background: var(--orange);
-            border-color: var(--orange);
-        }
-
-        /* Results */
-        .results {
-            display: none;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(0, 0, 0, 0.1);
-        }
-
-        .results.visible {
-            display: block;
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .result-header {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .result-zip {
-            font-size: 1rem;
-            color: var(--gray);
-            margin-bottom: 0.5rem;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 0.5rem 1.25rem;
-            border-radius: 0;
-            font-weight: 700;
-            font-size: 1.02rem;
-        }
-
-        .status-risk {
-            background: #FEE2E2;
-            color: #991B1B;
-        }
-
-        .status-moderate {
-            background: #FEF3C7;
-            color: #92400E;
-        }
-
-        .status-good {
-            background: #D1FAE5;
-            color: #065F46;
-        }
-
-        .metrics {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .metric {
-            background: var(--white);
-            padding: 1rem 1.25rem;
-            border-radius: 0;
-        }
-
-        .metric-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .metric-label {
-            font-size: 1.02rem;
-            font-weight: 600;
-        }
-
-        .metric-value {
-            font-size: 1rem;
-            color: var(--gray);
-        }
-
-        .metric-bar {
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 0;
-            overflow: hidden;
-        }
-
-        .metric-fill {
-            height: 100%;
-            border-radius: 0;
-            transition: width 0.8s ease;
-        }
-
-        .resources-link {
-            display: block;
-            text-align: center;
-            padding: 1rem;
-            background: var(--orange);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 0;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-
-        .resources-link:hover {
-            background: var(--black);
-        }
-
-        /* Methodology Section */
-        .methodology {
-            padding: 6rem 2rem;
-            background: var(--light-gray);
-        }
-
-        .methodology-container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .methodology h2 {
-            font-size: 2rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .methodology-intro {
-            text-align: center;
-            color: var(--gray);
-            margin-bottom: 3rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .method-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 0;
-            border: 1px solid var(--black);
-        }
-
-        .method-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .method-card h3 {
-            font-size: 1.1rem;
-            font-weight: 800;
-            margin-bottom: 0.75rem;
-        }
-
-        .method-card p {
-            font-size: 0.95rem;
-            color: var(--gray);
-            line-height: 1.5;
-        }
-
-        /* Learn More Section */
-        .learn-more {
-            padding: 6rem 2rem;
-            text-align: center;
-            background: var(--white);
-        }
-
-        .learn-more h2 {
-            font-size: 2rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-        }
-
-        .learn-more p {
-            color: var(--gray);
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .learn-more-btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: var(--black);
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 700;
-            border: 1px solid var(--black);
-            transition: all 0.2s;
-        }
-
-        .learn-more-btn:hover {
-            background: var(--orange);
-            border-color: var(--orange);
-        }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-
-            .hero {
-                padding: 8rem 1.5rem 4rem;
-            }
-
-            .analyzer-card {
-                padding: 2rem;
-            }
-
-            .input-group {
-                flex-direction: column;
-            }
-
-            .method-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-    @keyframes fadeInMega {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes mobileSlideUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ============================================
-       RESPONSIVE — SHARED COMPONENTS ONLY
-       ============================================ */
-    @media (max-width: 1200px) {
-      .nav-right a { font-size: 0.95rem; }
-      .btn-donate, .btn-get-involved { padding: 0.65rem 1.5rem; font-size: 1.02rem; }
-    }
-
-    /* chrome:nav-simple — one column, names only; Get involved is the one button */
-    .dropdown-content.dropdown-simple { min-width: 240px; padding: .5rem 0; }
-    .dropdown-simple .dropdown-item { padding: .55rem 1.25rem; }
-    .nav-right .btn-get-involved { background: var(--orange-ink); border-color: var(--orange-ink); color: #fff !important; padding: .55rem 1.15rem !important; transition: background .25s ease, border-color .25s ease !important; }
-    .nav-right .btn-get-involved:hover { background: var(--ink); border-color: var(--ink); }
-  </style>
-
   <!-- Shared Navbar Styles -->
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=f49fba97">
+  <link rel="stylesheet" href="css/site.css?v=c9246f1f">
+  <link rel="stylesheet" href="css/pages.css?v=e413e93a">
 </head>
 
 <body>
-    <!-- Navigation -->
-      <!-- chrome:nav -->
+  <!-- chrome:nav -->
   <nav id="nav" aria-label="Main">
     <div class="bar">
       <a href="index.html" class="home"><img src="images/brand/finmango.svg" alt="FinMango" width="186" height="73"></a>
@@ -463,6 +68,7 @@
           <a href="disaster-desk.html">After a disaster</a>
           <a href="housing-calculator.html">The real cost of a home</a>
           <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="financial-health-check.html">Check your financial health</a>
           <a href="resources.html" class="more">All lessons and tools</a>
         </div></div>
         <div class="item end"><a href="about.html" class="lead" data-section="about">About</a><div class="drop">
@@ -500,6 +106,7 @@
         <a href="disaster-desk.html">After a disaster</a>
         <a href="housing-calculator.html">The real cost of a home</a>
         <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="financial-health-check.html">Check your financial health</a>
         <a href="resources.html">All lessons and tools</a>
       </div></details>
       <details name="menu" data-section="about"><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
@@ -514,127 +121,51 @@
   </nav>
   <!-- /chrome:nav -->
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-label">Free Tool</div>
-            <h1>Food Desert Analyzer</h1>
-            <p class="hero-subtitle">
-                Check food access in your neighborhood. Enter your zip code to see if your area has limited access to
-                fresh, healthy food.
-            </p>
+<main class="fm">
+    <div class="tool-head">
+      <div class="row"><h1 class="h1 wide">Find food near you.</h1></div>
+      <p class="lede">Food banks, shops that take SNAP, and people who’ll help you find both. Nothing you type is saved.</p>
+    </div>
+    <div class="tool">
+      <form class="form" onsubmit="return false">
+          <div class="q"><label for="zip">Your ZIP code</label><div class="money"><input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="44240" style="font-size: 52px"></div></div>
+          <p style="font-size: 20px">Need food today? Call <a href="tel:211" style="font-weight: 700">211</a>, or the National Hunger Hotline at <a href="tel:18663486479" class="nw" style="font-weight: 700">1-866-348-6479</a>. For Spanish, call <a href="tel:18778426273" class="nw" style="font-weight: 700">1-877-842-6273</a>.</p>
+      </form>
+      <section class="answer" aria-label="Where to look">
+        <p class="verdict" id="near" aria-live="polite" style="min-height: 0">Start with your ZIP code.</p>
+        <div class="check act yes" id="local" hidden><div><h2 id="local-name"></h2><p>They can point you to food nearby, and help you apply for SNAP.</p></div><a class="btn" id="local-link" href="#" target="_blank" rel="noopener noreferrer">Go to their site</a></div>
+        <div class="check act no"><div><h2>Food banks</h2><p>Free groceries. Many never ask what you earn.</p></div><a class="btn" href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener noreferrer">Find one</a></div>
+        <div class="check act soft"><div><h2>Shops that take SNAP</h2><p>The USDA’s map, with every store that takes the card.</p></div><a class="btn" href="https://www.fns.usda.gov/snap/retailer-locator" target="_blank" rel="noopener noreferrer">Open the map</a></div>
+        <div class="check act"><div><h2>Don’t have SNAP yet?</h2><p>See if you’re likely to get it, and about how much.</p></div><a class="btn" href="food-assistance-calculator.html">Check</a></div>
+      </section>
+    </div>
+    <section id="access" style="padding-top: clamp(60px, 7vw, 108px)">
+      <div class="pad"><h2 class="h2">Is it hard to get groceries where you live?</h2><p class="lede">If it is, that isn’t your fault. The USDA has a line for how far is too far.</p></div>
+      <div class="tool">
+        <div class="form">
+          <fieldset class="q"><legend>Where do you live?</legend><div class="pair" data-name="place"><button type="button" class="tog" data-v="city" aria-pressed="true">City or suburb</button><button type="button" class="tog" data-v="country" aria-pressed="false">The country</button></div></fieldset>
+          <div class="slot"><label for="miles" class="ask">Nearest big grocery store <output id="miles-out" for="miles"></output></label><input id="miles" class="slide" type="range" min="0" max="30" step="0.5" value="2"></div>
+          <fieldset class="q"><legend>Do you have a car?</legend><div class="pair" data-name="car"><button type="button" class="tog" data-v="yes" aria-pressed="true">Yes</button><button type="button" class="tog" data-v="no" aria-pressed="false">No</button></div></fieldset>
         </div>
-    </section>
-
-    <!-- Analyzer -->
-    <section class="analyzer-section">
-        <div class="analyzer-card">
-            <div class="input-group">
-                <input type="text" id="zipInput" class="zip-input" placeholder="Enter Zip Code" maxlength="5"
-                    pattern="[0-9]{5}" inputmode="numeric">
-                <button class="analyze-btn" onclick="analyze()">Analyze</button>
-            </div>
-
-            <div class="results" id="results">
-                <div class="result-header">
-                    <div class="result-zip">Results for <strong id="displayZip"></strong></div>
-                    <div class="status-badge" id="statusBadge"></div>
-                </div>
-
-                <div class="metrics">
-                    <div class="metric">
-                        <div class="metric-header">
-                            <span class="metric-label">🏪 Grocery Store Access</span>
-                            <span class="metric-value" id="groceryValue">--</span>
-                        </div>
-                        <div class="metric-bar">
-                            <div class="metric-fill" id="groceryBar" style="width: 0; background: #e0e0e0;"></div>
-                        </div>
-                    </div>
-
-                    <div class="metric">
-                        <div class="metric-header">
-                            <span class="metric-label">🥗 Fresh Food Availability</span>
-                            <span class="metric-value" id="freshValue">--</span>
-                        </div>
-                        <div class="metric-bar">
-                            <div class="metric-fill" id="freshBar" style="width: 0; background: #e0e0e0;"></div>
-                        </div>
-                    </div>
-
-                    <div class="metric">
-                        <div class="metric-header">
-                            <span class="metric-label">🚌 Transportation Access</span>
-                            <span class="metric-value" id="transportValue">--</span>
-                        </div>
-                        <div class="metric-bar">
-                            <div class="metric-fill" id="transportBar" style="width: 0; background: #e0e0e0;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank"
-                    class="resources-link">
-                    Find Food Resources Near You →
-                </a>
-            </div>
+        <div class="answer" aria-live="polite">
+          <p class="verdict" id="hard"></p>
+          <div class="check no" id="hard-row"><div><h2>Where the line is</h2><p id="hard-why"></p></div></div>
+          <div class="check act"><div><h2>See your whole area</h2><p>A “food desert” is a low-income area where a lot of people are past that line. The USDA maps them all.</p></div><a class="btn" href="https://www.ers.usda.gov/data-products/food-access-research-atlas/" target="_blank" rel="noopener noreferrer">Open the atlas</a></div>
         </div>
+      </div>
     </section>
-
-    <!-- Methodology -->
-    <section class="methodology">
-        <div class="methodology-container">
-            <h2>How It Works</h2>
-            <p class="methodology-intro">
-                Our analyzer uses established food access research methodologies to estimate food desert risk in your
-                area.
-            </p>
-
-            <div class="method-grid">
-                <div class="method-card">
-                    <div class="method-icon">🏪</div>
-                    <h3>Grocery Store Access</h3>
-                    <p>Measures proximity to supermarkets and large grocery stores. Low-income areas more than 1 mile
-                        (urban) or 10 miles (rural) from a store are considered low access.</p>
-                </div>
-
-                <div class="method-card">
-                    <div class="method-icon">🥗</div>
-                    <h3>Fresh Food Availability</h3>
-                    <p>Evaluates the presence of stores selling fresh produce, lean proteins, and whole grains. Areas
-                        with only convenience stores or fast food score lower.</p>
-                </div>
-
-                <div class="method-card">
-                    <div class="method-icon">🚌</div>
-                    <h3>Transportation Access</h3>
-                    <p>Considers public transit availability and vehicle access rates. Limited transportation compounds
-                        food access challenges significantly.</p>
-                </div>
-            </div>
-
-            <div style="margin-top: 3rem; text-align: center;">
-                <p style="color: var(--gray); font-size: 0.95rem; max-width: 700px; margin: 0 auto;">
-                    <strong>Note:</strong> This tool provides an educational estimate based on zip code characteristics.
-                    For official food desert data, visit the
-                    <a href="https://www.ers.usda.gov/data-products/food-access-research-atlas/" target="_blank"
-                        style="color:var(--accent-text);">USDA Food Access Research Atlas</a>.
-                </p>
-            </div>
-        </div>
+    <section class="sec" id="next">
+      <h2 class="h2">Go deeper.</h2>
+      <div style="margin-top: clamp(24px, 2.8vw, 42px)">
+        <a class="paper duo" href="food-insecurity-stories.html"><span class="t">Why people go hungry</span><span style="font-size: 20px; line-height: 1.42">Short lessons on what causes it, and what helps.</span></a>
+        <a class="paper duo" href="food-security.html"><span class="t">What we’ve learned</span><span style="font-size: 20px; line-height: 1.42">Our research on who goes without food in the United States.</span></a>
+        <a class="paper duo" href="research-reports.html"><span class="t">Five places, up close</span><span style="font-size: 20px; line-height: 1.42">Case studies from Atlanta, Chicago, Kansas City, Twin Falls and Wolfe County.</span></a>
+        <div style="border-top: 2px solid #000"></div>
+      </div>
     </section>
+  </main>
 
-    <!-- Learn More -->
-    <section class="learn-more">
-        <h2>Want to Learn More?</h2>
-        <p>
-            Explore our interactive lessons on food insecurity, causes, impacts, and how to get help.
-        </p>
-        <a href="food-insecurity-stories.html" class="learn-more-btn">Food Insecurity Stories →</a>
-    </section>
-
-    <!-- Footer -->
-      <!-- chrome:footer -->
+  <!-- chrome:footer -->
   <footer id="foot">
     <div class="cols">
       <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a></div>
@@ -652,73 +183,6 @@
   </footer>
   <!-- /chrome:footer -->
 
-    <script>
-        // Enter key trigger
-        document.getElementById('zipInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') analyze();
-        });
-
-        function analyze() {
-            const zip = document.getElementById('zipInput').value;
-
-            if (zip.length !== 5 || !/^\d{5}$/.test(zip)) {
-                alert('Please enter a valid 5-digit zip code');
-                return;
-            }
-
-            document.getElementById('displayZip').textContent = zip;
-            document.getElementById('results').classList.add('visible');
-
-            // Generate consistent scores from zip code
-            const seed = parseInt(zip);
-            const groceryScore = 25 + (seed % 55);
-            const freshScore = 20 + ((seed * 7) % 60);
-            const transportScore = 30 + ((seed * 13) % 50);
-
-            setTimeout(() => {
-                updateMetric('grocery', groceryScore);
-                updateMetric('fresh', freshScore);
-                updateMetric('transport', transportScore);
-
-                // Update status
-                const avg = (groceryScore + freshScore + transportScore) / 3;
-                const badge = document.getElementById('statusBadge');
-
-                if (avg < 42) {
-                    badge.textContent = '⚠️ Food Desert Risk';
-                    badge.className = 'status-badge status-risk';
-                } else if (avg < 58) {
-                    badge.textContent = '🔶 Moderate Access';
-                    badge.className = 'status-badge status-moderate';
-                } else {
-                    badge.textContent = '✅ Good Access';
-                    badge.className = 'status-badge status-good';
-                }
-            }, 100);
-
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function updateMetric(name, score) {
-            const bar = document.getElementById(name + 'Bar');
-            const value = document.getElementById(name + 'Value');
-
-            bar.style.width = score + '%';
-
-            if (score > 55) {
-                bar.style.background = '#10B981';
-                value.textContent = 'Good';
-            } else if (score > 40) {
-                bar.style.background = '#F59E0B';
-                value.textContent = 'Moderate';
-            } else {
-                bar.style.background = '#EF4444';
-                value.textContent = 'Limited';
-            }
-        }
-    </script>
-
-  <!-- Shared Navbar JavaScript -->
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <!-- chrome:script -->
   <script>
@@ -764,6 +228,9 @@
   </script>
   <!-- /chrome:script -->
 
+  <script src="js/local-help.js"></script>
+  <script src="js/tool-kit.js"></script>
+  <script src="js/tool-food.js"></script>
 </body>
 
 </html>

@@ -84,1034 +84,13 @@
     </script>
 
     <!-- Chart.js (pinned version for reliability) -->
-    <!-- TODO (performance): Ideally this should be lazy-loaded via IntersectionObserver
-         when .chart-section enters the viewport, rather than blocking the initial page load.
-         Keeping it here for now to ensure the chart initialises correctly on DOMContentLoaded. -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <style>
-
-        body {
-            font-family: var(--font-body);
-            background: var(--ink);
-            color: var(--paper);
-            line-height: 1.5;
-            font-size: 17px;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale; --accent-text: #FF9000;
-    }
-    /* Nav dropdowns open centred under their trigger, so each fits at every
-       desktop width; the active section's trigger and the current page's
-       entry carry the marker */
-    .dropdown-trigger[aria-current="page"]::after { width: 100%; }
-    .nav-right .dropdown-content { left: 50%; right: auto; transform: translate(-50%, 8px); }
-    .nav-right .dropdown:hover .dropdown-content, .nav-right .dropdown:focus-within .dropdown-content { transform: translate(-50%, 0); }
-    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--accent-text); }
-    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--accent-text); }
-
-        /* ----------------------------------------------------------
-           STALE DATA BANNER — JS toggles display only
-           ---------------------------------------------------------- */
-        #stale-data-banner {
-            background: rgba(248, 113, 113, .08);
-            color: var(--signal-bad);
-            border: 1px solid rgba(248, 113, 113, .4);
-            border-left: 3px solid var(--signal-bad);
-            text-align: left;
-            padding: .85rem 1.1rem;
-            margin-bottom: 2rem;
-            font-weight: 600;
-            font-size: 1.02rem;
-            line-height: 1.5;
-            letter-spacing: -.005em;
-        }
-
-        /* ----------------------------------------------------------
-           DASHBOARD LAYOUT
-           ---------------------------------------------------------- */
-        .dashboard-main {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 7.5rem var(--gutter) 5rem;
-        }
-
-        .dashboard-inline-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 2.25rem;
-        }
-        .dashboard-head-left { display: flex; flex-direction: column; gap: 1rem; }
-        .dashboard-title {
-            font-size: clamp(2rem, 4.2vw, 3.2rem);
-            font-weight: 900;
-            letter-spacing: -.04em;
-            line-height: 1;
-        }
-        .dashboard-title em { font-style: normal; color: var(--accent-text); }
-
-        .dashboard-meta {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            padding-bottom: .35rem;
-        }
-        .live-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: .55rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--signal-good);
-        }
-        .live-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--signal-good);
-            border-radius: 50%;
-            animation: pulse-live 2s infinite;
-        }
-        @keyframes pulse-live {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: .4; transform: scale(.8); }
-        }
-        .last-updated {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-        }
-
-        /* ----------------------------------------------------------
-           INDICATOR CARDS — the instrument's readouts.
-           JS toggles .active and severity-* classes; ids preserved.
-           ---------------------------------------------------------- */
-        .indicator-cards {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
-            background: var(--paper-line);
-            border: 1px solid var(--paper-line);
-            margin-bottom: 2.5rem;
-        }
-
-        .indicator-card {
-            background: var(--ink);
-            padding: 1.6rem 1.75rem 1.4rem;
-            cursor: pointer;
-            border-left: 2px solid transparent;
-            transition: background .2s ease, border-color .2s ease;
-            display: flex;
-            flex-direction: column;
-            gap: .5rem; --accent-text: #FF9000;
-    }
-        .indicator-card:hover { background: rgba(255, 255, 255, .04); }
-
-        /* Severity Border Classes — applied by JS based on current value */
-        /* Severity ramp — see getColorForValue() in scripts/dashboard-app.js
-           for why these four and not the old adjacent oranges. Keep in sync
-           with .legend-* below and with getColor() in index.html. */
-        .indicator-card.severity-low { border-left-color: #14B8A6; }
-        .indicator-card.severity-moderate { border-left-color: #FDE68A; }
-        .indicator-card.severity-elevated { border-left-color: #FB923C; }
-        .indicator-card.severity-high { border-left-color: #DC2626; }
-
-        .indicator-card.active {
-            background: rgba(255, 144, 0, .08);
-            border-left-color: var(--orange);
-        }
-        .indicator-card.active .indicator-label { color: var(--accent-text); }
-
-        .indicator-label {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-        }
-
-        .indicator-value {
-            font-size: clamp(2rem, 3vw, 2.75rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -.03em;
-            color: var(--paper);
-        }
-
-        .indicator-change {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-        }
-        .indicator-change .up { color: var(--signal-bad); }
-        .indicator-change .down { color: var(--signal-good); }
-        /* No measured change, and no change series at all, are distinct from a
-           rise. Both render neutral so neither reads as movement. */
-        .indicator-change .flat { color: var(--paper-dim); }
-        .indicator-change .change-none {
-            color: var(--paper-dim);
-            font-style: italic;
-            border-bottom: 1px dotted var(--paper-line);
-            cursor: help;
-        }
-
-        .indicator-sparkline { margin-top: .25rem; height: 28px; opacity: .55; }
-        .indicator-card.active .indicator-sparkline { opacity: .8; }
-        .indicator-sparkline svg { width: 100%; height: 100%; }
-        .indicator-sparkline .spark-note {
-            display: flex;
-            align-items: flex-end;
-            height: 100%;
-            border-bottom: 1px dashed currentColor;
-            font-size: 0.95rem;
-        }
-
-        /* ----------------------------------------------------------
-           MAP — hairline-framed plate
-           ---------------------------------------------------------- */
-        .map-section { margin-bottom: 4rem; }
-
-        .map-container {
-            border: 1px solid var(--paper-line);
-            padding: 2.25rem;
-            position: relative;
-            overflow: visible;
-        }
-        .map-wrapper { position: relative; width: 100%; margin: 0 auto; }
-
-        #us-map { width: 100%; height: auto; display: block; }
-        #us-map svg { width: 100%; height: auto; display: block; }
-        #us-map path {
-            transition: filter .2s ease, opacity .2s ease;
-            cursor: pointer;
-            stroke: rgba(0, 0, 0, .7);
-            stroke-width: .75;
-        }
-        #us-map path:hover {
-            opacity: .85;
-            filter: brightness(1.15);
-        }
-
-        /* State Tooltip — paper chip over the ink instrument */
-        .state-tooltip {
-            position: fixed;
-            background: var(--paper);
-            color: var(--ink);
-            padding: .7rem .9rem;
-            font-size: 0.95rem;
-            pointer-events: none;
-            z-index: 20;
-            opacity: 0;
-            transition: opacity .2s ease;
-            white-space: nowrap; --accent-text: #000;
-    }
-        .state-tooltip.visible { opacity: 1; }
-        .tooltip-state {
-            font-weight: 600;
-            margin-bottom: .3rem;
-        }
-        .tooltip-value { color: var(--accent-text); font-weight: 500; }
-
-        /* Map Legend — mono apparatus */
-        .map-legend {
-            display: flex;
-            justify-content: flex-start;
-            gap: 1.75rem;
-            margin-top: 1.25rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-            flex-wrap: wrap;
-        }
-        .legend-item { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
-        .legend-color { width: 14px; height: 6px; flex-shrink: 0; }
-        .legend-low { background: #14B8A6; }
-        .legend-moderate { background: #FDE68A; }
-        .legend-elevated { background: #FB923C; }
-        .legend-high { background: #DC2626; }
-
-        /* ----------------------------------------------------------
-           SECTION HEADERS
-           ---------------------------------------------------------- */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 900;
-            letter-spacing: -.025em;
-            color: var(--paper);
-        }
-        .dashboard-section {
-            border-top: 1px solid var(--paper-line);
-            padding-top: 2.75rem;
-            margin-bottom: 4rem;
-        }
-
-        /* ----------------------------------------------------------
-           CHART — paper plate inside the ink instrument.
-           (Chart.js line color is set in dashboard-app.js as #000000,
-           so the canvas keeps a paper ground for visibility.)
-           ---------------------------------------------------------- */
-        .chart-controls { display: flex; gap: .75rem; flex-wrap: wrap; }
-        .chart-controls select {
-            padding: .6rem 1rem;
-            border: 1px solid var(--paper-line);
-            background: var(--ink);
-            color: var(--paper);
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: border-color .2s ease;
-            color-scheme: dark; --accent-text: #FF9000;
-    }
-        .chart-controls select:hover { border-color: var(--paper-faint); }
-        .chart-controls select:focus {
-            outline: none;
-            border-color: var(--orange);
-        }
-
-        .chart-container {
-            background: var(--paper);
-            border: 1px solid var(--paper-line);
-            padding: 1.5rem;
-            height: 350px; --accent-text: #000;
-    }
-        /* If Chart.js fails to load, the bare canvas keeps its intrinsic
-           300px width — clamp it so it can't overflow narrow screens. */
-        .chart-container canvas { max-width: 100%; }
-        .chart-container { position: relative; }
-        .chart-container.is-empty canvas { visibility: hidden; }
-        .chart-empty { display: none; }
-        .chart-container.is-empty .chart-empty {
-            position: absolute;
-            inset: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: .6rem;
-            text-align: center;
-            border: 1px dashed var(--ink-line, rgba(0, 0, 0, .15));
-            color: var(--ink-faint, rgba(0, 0, 0, .58));
-            font-size: 1.02rem;
-            line-height: 1.5;
-            padding: 1.5rem;
-        }
-        .chart-empty strong {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--ink, #000000);
-        }
-        .chart-empty span { max-width: 44ch; }
-        .chart-caption {
-            margin-top: .9rem;
-            font-size: 1rem;
-            line-height: 1.6;
-            color: var(--paper-faint);
-            max-width: 76ch;
-        }
-        .chart-caption strong { color: var(--paper-dim); font-weight: 600; }
-
-        /* ----------------------------------------------------------
-           RANKINGS — ruled table, mono readouts
-           ---------------------------------------------------------- */
-        .rankings-search { display: flex; align-items: center; }
-        .rankings-search input {
-            padding: .6rem 1rem;
-            border: 1px solid var(--paper-line);
-            background: var(--ink);
-            color: var(--paper);
-            font-family: inherit;
-            font-size: 1.02rem;
-            width: 220px;
-            transition: border-color .2s ease; --accent-text: #FF9000;
-    }
-        .rankings-search input::placeholder { color: var(--paper-faint); }
-        .rankings-search input:focus {
-            outline: none;
-            border-color: var(--orange);
-        }
-
-        .rankings-table-container {
-            border: 1px solid var(--paper-line);
-            overflow: hidden;
-            overflow-x: auto;
-        }
-        .rankings-table { width: 100%; border-collapse: collapse; }
-        .rankings-table th,
-        .rankings-table td {
-            padding: 1rem 1.5rem;
-            text-align: left;
-            border-bottom: 1px solid var(--paper-line);
-        }
-        .rankings-table th {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-            cursor: pointer;
-            transition: color .2s ease;
-            white-space: nowrap;
-        }
-        .rankings-table th[data-sort]:hover { color: var(--accent-text); }
-        .rankings-table th:not([data-sort]) { cursor: default; }
-        .rankings-table th[aria-sort="ascending"],
-        .rankings-table th[aria-sort="descending"] { color: var(--paper); }
-        .rankings-table th[aria-sort="ascending"] .sort-arrow,
-        .rankings-table th[aria-sort="descending"] .sort-arrow { color: var(--accent-text); }
-        .rankings-table tbody tr { cursor: pointer; }
-        .rankings-table tbody tr:focus-visible { outline: 2px solid var(--orange-ink); outline-offset: -2px; }
-        .rankings-table td.value-cell.sorted-col .value-text { color: var(--paper); }
-        .rankings-empty td { text-align: center; color: var(--paper-faint); padding: 1.5rem; }
-        .rankings-table td { font-size: 1.02rem; }
-        .rankings-table td strong { font-weight: 600; letter-spacing: -.01em; }
-        .rankings-table tbody tr { transition: background .2s ease; }
-        .rankings-table tbody tr:hover { background: rgba(255, 144, 0, .06); }
-        .rankings-table tbody tr:last-child td { border-bottom: none; }
-
-        .rank-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border: 1px solid var(--paper-line);
-            color: var(--paper-dim);
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-radius: 50%;
-        }
-
-        /* Value bars in table — JS sets width + data color inline */
-        .value-cell { position: relative; }
-        .value-bar {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            transform: translateY(-50%);
-            height: 55%;
-            opacity: .28;
-            z-index: 0;
-        }
-        .value-text {
-            position: relative;
-            z-index: 1;
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .table-pagination {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding: 1rem 1.5rem;
-            border-top: 1px solid var(--paper-line);
-        }
-        .pagination-info {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-        }
-        .pagination-buttons { display: flex; gap: .5rem; }
-        .pagination-btn {
-            padding: .55rem 1.1rem;
-            border: 1px solid var(--paper-line);
-            background: transparent;
-            cursor: pointer;
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: -.01em;
-            transition: border-color .2s ease;
-            color: var(--paper);
-        }
-        .pagination-btn:hover:not(:disabled) { border-color: var(--paper); }
-        .pagination-btn:disabled { opacity: .35; cursor: not-allowed; }
-
-        /* ----------------------------------------------------------
-           RESEARCHER TOOLS — hairline toolbar
-           ---------------------------------------------------------- */
-        .tools-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .6rem;
-            align-items: center;
-            border: 1px solid var(--paper-line);
-            padding: .85rem 1rem;
-        }
-        .tool-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            padding: .55rem 1rem;
-            border: 1px solid var(--paper-line);
-            background: transparent;
-            cursor: pointer;
-            transition: border-color .2s ease, color .2s ease;
-            text-decoration: none;
-            color: var(--paper);
-            font-family: inherit;
-        }
-        .tool-btn:hover { border-color: var(--paper); }
-        .tool-label {
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: -.01em;
-        }
-        .tool-external { font-size: 1rem; color: var(--paper-faint); }
-        .tool-btn:hover .tool-external { color: var(--accent-text); }
-        .tools-divider { width: 1px; height: 24px; background: var(--paper-line); margin: 0 .25rem; }
-
-        /* ----------------------------------------------------------
-           METHODOLOGY — hairline panel, accordions preserved
-           ---------------------------------------------------------- */
-        .methodology-section {
-            border: 1px solid var(--paper-line);
-            padding: 2rem 2.5rem;
-        }
-        .methodology-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-        .methodology-section h3 {
-            font-size: 1.3rem;
-            font-weight: 800;
-            letter-spacing: -.025em;
-            margin-bottom: 0;
-            color: var(--paper);
-        }
-
-        .methodology-accordion-item { border-bottom: 1px solid var(--paper-line); }
-        .methodology-accordion-item:last-child { border-bottom: none; }
-
-        .methodology-accordion-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 1.1rem 0;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-            text-align: left;
-        }
-        .methodology-accordion-btn h4 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--accent-text);
-            margin: 0;
-        }
-        .methodology-accordion-btn .accordion-arrow {
-            font-size: 0.95rem;
-            color: var(--paper-faint);
-            transition: transform .3s ease;
-            flex-shrink: 0;
-            margin-left: 1rem;
-        }
-        .methodology-accordion-btn.open .accordion-arrow { transform: rotate(180deg); }
-
-        .methodology-accordion-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height .3s ease-out;
-        }
-        .methodology-accordion-body.open { max-height: 2000px; }
-        .methodology-accordion-content { padding: 0 0 1.4rem 0; }
-        .methodology-accordion-content p {
-            font-size: 1.02rem;
-            font-weight: 400;
-            color: var(--paper-dim);
-            line-height: 1.7;
-            max-width: 76ch;
-            margin-bottom: .75rem;
-        }
-        .methodology-accordion-content p:last-child { margin-bottom: 0; }
-        .methodology-accordion-content ul {
-            list-style: none;
-            padding: 0;
-            margin: .25rem 0 1rem;
-        }
-        .methodology-accordion-content li {
-            font-size: 1.02rem;
-            font-weight: 400;
-            color: var(--paper-dim);
-            line-height: 1.7;
-            padding-left: 2.2rem;
-            position: relative;
-            margin-bottom: .5rem;
-        }
-        .methodology-accordion-content li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: .8em;
-            width: 24px;
-            height: 1px;
-            background: var(--orange);
-        }
-        .prov-badge {
-            display: inline-block;
-            padding: 1px 8px;
-            border-radius: 999px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: .02em;
-            white-space: nowrap;
-        }
-        .prov-live { background: rgba(16,185,129,.15); color: #10B981; }
-        .prov-fallback { background: rgba(245,158,11,.15); color: #F59E0B; }
-        .prov-carried { background: rgba(249,115,22,.15); color: #F97316; }
-        .prov-estimated { background: rgba(239,68,68,.15); color: #EF4444; }
-        .prov-unused { background: rgba(255,255,255,.08); color: var(--paper-dim); }
-        .provenance-note {
-            margin-top: 1rem;
-            padding-top: .9rem;
-            border-top: 1px solid var(--paper-line);
-        }
-        .provenance-warn {
-            border-top: none;
-            border-left: 3px solid #F59E0B;
-            padding: .7rem .9rem;
-            background: rgba(245,158,11,.08);
-        }
-        .methodology-accordion-content strong { color: var(--paper); font-weight: 600; }
-        .methodology-accordion-content em { color: var(--paper-dim); }
-        .methodology-accordion-content a { color: var(--accent-text); text-decoration: none; }
-
-        /* Data dictionary table */
-        .data-dictionary {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            font-size: 1rem;
-            border: 1px solid var(--paper-line);
-        }
-        .data-dictionary th,
-        .data-dictionary td {
-            text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid var(--paper-line);
-        }
-        .data-dictionary th {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-        }
-        .data-dictionary td {
-            font-weight: 400;
-            color: var(--paper-dim);
-            line-height: 1.55;
-        }
-        .data-dictionary td strong { color: var(--paper); font-weight: 600; }
-        .data-dictionary tr:last-child td { border-bottom: none; }
-
-        .citation-label {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--accent-text);
-            margin-bottom: .5rem;
-        }
-        .citation-intro { font-size: 1.02rem; font-weight: 400; color: var(--paper-dim); margin-bottom: .5rem; }
-        .citation-block {
-            border: 1px solid var(--paper-line);
-            padding: 1rem;
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-top: .5rem;
-            color: var(--paper-dim);
-            user-select: all;
-        }
-        .license-line {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-            margin-top: 1rem;
-        }
-        .license-line a { color: var(--paper-dim); text-decoration: none; transition: color .2s ease; }
-        .license-line a:hover { color: var(--accent-text); }
-
-        /* ----------------------------------------------------------
-           STATE DETAIL PANEL — ink sheet, hairline frame.
-           JS injects .panel-indicator markup; classes preserved.
-           ---------------------------------------------------------- */
-        .state-panel {
-            position: fixed;
-            top: 0;
-            right: -420px;
-            width: 400px;
-            height: 100vh;
-            background: var(--ink);
-            border-left: 1px solid var(--paper-line);
-            padding: 2rem;
-            z-index: 1200;
-            transition: right .3s ease;
-            overflow-y: auto;
-            color: var(--paper); --accent-text: #FF9000;
-    }
-        .state-panel.open { right: 0; }
-
-        .panel-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: transparent;
-            border: 1px solid var(--paper-line);
-            color: var(--paper);
-            font-size: 1rem;
-            cursor: pointer;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: border-color .2s ease, color .2s ease;
-        }
-        .panel-close:hover { border-color: var(--orange); color: var(--accent-text); }
-
-        .panel-title {
-            font-size: 1.6rem;
-            font-weight: 900;
-            letter-spacing: -.03em;
-            margin-bottom: 1.5rem;
-            padding-right: 2.5rem;
-            color: var(--paper);
-        }
-
-        .panel-indicators { display: flex; flex-direction: column; gap: 1rem; }
-        .panel-indicator {
-            padding: 1.1rem 1.25rem;
-            border: 1px solid var(--paper-line);
-        }
-        .panel-indicator-label {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-            margin-bottom: .35rem;
-        }
-        .panel-indicator-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .panel-indicator-value { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; }
-        .panel-indicator-meta { text-align: right; font-size: 1rem; }
-        .panel-rank {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--accent-text);
-        }
-        .panel-change {
-            font-size: 0.95rem;
-            color: var(--paper-faint);
-        }
-        .panel-change .up { color: var(--signal-bad); }
-        .panel-change .down { color: var(--signal-good); }
-        .panel-change .flat { color: var(--paper-dim); }
-        .panel-change .change-none {
-            color: var(--paper-dim);
-            font-style: italic;
-            cursor: help;
-        }
-
-        .panel-comparison { margin-top: .75rem; }
-        .panel-comparison-label {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--paper-faint);
-            margin-bottom: .35rem;
-        }
-        .panel-comparison-bar-track {
-            height: 6px;
-            background: rgba(255, 255, 255, .08);
-            position: relative;
-            overflow: hidden;
-        }
-        .panel-comparison-bar-fill { height: 100%; transition: width .4s ease; }
-        .panel-comparison-marker {
-            position: absolute;
-            top: -2px;
-            width: 2px;
-            height: 10px;
-            background: var(--paper);
-            z-index: 1; --accent-text: #000;
-    }
-        .panel-comparison-values {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.95rem;
-            color: var(--paper-faint);
-            margin-top: .3rem;
-        }
-
-        /* Share block inside the state panel — permalink, image card, socials */
-        .panel-share {
-            margin-top: 1.5rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--paper-line);
-        }
-        .panel-share-label {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--paper-faint);
-            margin-bottom: .75rem;
-        }
-        .panel-share-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-        .share-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-            padding: .5rem .85rem;
-            border: 1px solid var(--paper-line);
-            background: transparent;
-            color: var(--paper);
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: border-color .2s ease, color .2s ease;
-        }
-        .share-btn:hover { border-color: var(--orange); color: var(--accent-text); }
-        .share-btn[disabled] { opacity: .5; cursor: wait; }
-        .panel-share-note {
-            font-size: 0.95rem;
-            color: var(--paper-faint);
-            margin-top: .7rem;
-            line-height: 1.5;
-        }
-
-        .panel-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, .6);
-            z-index: 1150;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .3s ease;
-        }
-        .panel-overlay.visible { opacity: 1; pointer-events: auto; }
-
-        /* ----------------------------------------------------------
-           EMBED MODAL — iframe snippet builder for the tools toolbar
-           ---------------------------------------------------------- */
-        .embed-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 1300;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            background: rgba(0, 0, 0, .68);
-        }
-        .embed-modal.open { display: flex; }
-        .embed-dialog {
-            background: var(--ink);
-            color: var(--paper);
-            border: 1px solid var(--paper-line);
-            width: min(760px, 100%);
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 2rem;
-            position: relative; --accent-text: #FF9000;
-    }
-        .embed-dialog h3 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -.02em;
-            margin-bottom: .4rem;
-        }
-        .embed-intro {
-            font-size: 1rem;
-            color: var(--paper-dim);
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            max-width: 56ch;
-        }
-        .embed-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid var(--paper-line);
-            background: transparent;
-            color: var(--paper);
-            cursor: pointer;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: border-color .2s ease, color .2s ease;
-        }
-        .embed-close:hover { border-color: var(--orange); color: var(--accent-text); }
-        .embed-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-        }
-        .embed-field { display: flex; flex-direction: column; gap: .35rem; }
-        .embed-field label {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--paper-faint);
-        }
-        .embed-field select {
-            background: transparent;
-            border: 1px solid var(--paper-line);
-            color: var(--paper);
-            font-family: inherit;
-            font-size: 1rem;
-            padding: .5rem .7rem;
-            min-width: 170px;
-            cursor: pointer;
-        }
-        .embed-field select option { background: #000000; color: #FFFFFF; --accent-text: #FF9000; }
-        .embed-preview-frame {
-            width: 100%;
-            border: 1px solid var(--paper-line);
-            background: var(--paper);
-            display: block; --accent-text: #000;
-    }
-        .embed-code {
-            width: 100%;
-            min-height: 96px;
-            margin-top: 1.25rem;
-            background: rgba(255, 255, 255, .04);
-            border: 1px solid var(--paper-line);
-            color: var(--paper);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            padding: .85rem;
-            resize: vertical;
-        }
-        .embed-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            align-items: center;
-            margin-top: .85rem;
-        }
-        .embed-note {
-            font-size: 0.95rem;
-            color: var(--paper-faint);
-            line-height: 1.6;
-            margin-top: 1rem;
-        }
-
-        @media (max-width: 640px) {
-            .embed-dialog { padding: 1.5rem 1.25rem; }
-            .embed-field select { min-width: 0; width: 100%; }
-            .embed-field { width: 100%; }
-        }
-
-        @media (max-width: 1100px) {
-            .indicator-cards { grid-template-columns: repeat(2, 1fr); }
-            .state-panel { width: 100%; right: -100%; }
-        }
-
-        @media (max-width: 968px) {
-
-            .dashboard-main { padding: 6.5rem var(--gutter) 4rem; }
-            .map-container { padding: 1.25rem; }
-        }
-
-        /* Tablet tier (iPads in portrait, small landscape) — scale the
-           header up from phone sizing so it uses the wider canvas */
-        @media (min-width: 600px) and (max-width: 968px) {
-            .dashboard-title { font-size: clamp(2.4rem, 5.4vw, 3rem); }
-            .indicator-cards { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        /* Mobile bottom-sheet state panel */
-        @media (max-width: 768px) {
-            .state-panel {
-                top: auto;
-                right: 0;
-                bottom: -100dvh;
-                left: 0;
-                width: 100%;
-                height: 82dvh;
-                border-left: none;
-                border-top: 1px solid var(--paper-line);
-                padding: 1.5rem 1.5rem 2rem;
-                transition: bottom .32s cubic-bezier(.32, .72, 0, 1);
-            }
-            /* Drag-handle rule */
-            .state-panel::before {
-                content: '';
-                display: block;
-                width: 36px;
-                height: 2px;
-                background: var(--paper-faint);
-                margin: 0 auto 1.25rem;
-            }
-            .state-panel.open { bottom: 0; }
-            .panel-close { top: 1.25rem; right: 1rem; width: 40px; height: 40px; }
-        }
-
-        @media (max-width: 600px) {
-            .indicator-cards {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                gap: 1px;
-                padding-bottom: 0;
-            }
-            .indicator-card {
-                min-width: 250px;
-                flex-shrink: 0;
-                scroll-snap-align: start;
-            }
-
-            .dashboard-inline-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: .75rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .section-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
-            .rankings-search input { width: 100%; }
-            .rankings-search { width: 100%; }
-            .rankings-table th, .rankings-table td { padding: .8rem .9rem; }
-            .methodology-section { padding: 1.5rem 1.25rem; }
-            .data-dictionary { display: block; overflow-x: auto; white-space: nowrap; }
-            .chart-controls { width: 100%; }
-            .chart-controls select { flex: 1; }
-        }
-    
-    /* chrome:nav-simple — one column, names only; Get involved is the one button */
-    .dropdown-content.dropdown-simple { min-width: 240px; padding: .5rem 0; }
-    .dropdown-simple .dropdown-item { padding: .55rem 1.25rem; }
-    .nav-right .btn-get-involved { background: var(--orange-ink); border-color: var(--orange-ink); color: #fff !important; padding: .55rem 1.15rem !important; transition: background .25s ease, border-color .25s ease !important; }
-    .nav-right .btn-get-involved:hover { background: var(--ink); border-color: var(--ink); }
-  </style>
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=f49fba97">
+  <link rel="stylesheet" href="css/site.css?v=c9246f1f">
+  <link rel="stylesheet" href="css/pages.css?v=e413e93a">
 </head>
 
 <body>
-
-    <!-- chrome:nav -->
+  <!-- chrome:nav -->
   <nav id="nav" aria-label="Main">
     <div class="bar">
       <a href="index.html" class="home"><img src="images/brand/finmango.svg" alt="FinMango" width="186" height="73"></a>
@@ -1134,6 +113,7 @@
           <a href="disaster-desk.html">After a disaster</a>
           <a href="housing-calculator.html">The real cost of a home</a>
           <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="financial-health-check.html">Check your financial health</a>
           <a href="resources.html" class="more">All lessons and tools</a>
         </div></div>
         <div class="item end"><a href="about.html" class="lead" data-section="about">About</a><div class="drop">
@@ -1171,6 +151,7 @@
         <a href="disaster-desk.html">After a disaster</a>
         <a href="housing-calculator.html">The real cost of a home</a>
         <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="financial-health-check.html">Check your financial health</a>
         <a href="resources.html">All lessons and tools</a>
       </div></details>
       <details name="menu" data-section="about"><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
@@ -1185,177 +166,88 @@
   </nav>
   <!-- /chrome:nav -->
 
-    <!-- Main Dashboard -->
-    <main class="dashboard-main">
+<main class="fm baro">
 
-        <!-- Staleness banner: shown by JS when the pipeline has stalled or the
-             underlying measurements have not refreshed. Lives inside <main> so
-             it sits below the fixed nav instead of behind it. -->
-        <div id="stale-data-banner" role="alert" style="display:none;"></div>
-
-        <!-- Header + Indicator Cards -->
-        <div class="dashboard-inline-header">
-            <div class="dashboard-head-left">
-                <span class="eyebrow">Official data, updated daily · 50 states + DC</span>
-                <h1 class="dashboard-title">Financial Health <em>Barometer</em></h1>
-            </div>
-            <div class="dashboard-meta">
-                <div class="live-indicator" id="live-indicator"><span class="live-dot"></span> LIVE</div>
-                <span class="last-updated">Last updated: <span id="last-updated-date">Loading...</span></span>
-            </div>
+    <section id="top">
+      <div class="pad" style="padding-top: clamp(14px, 1.6vw, 24px)">
+        <h1 class="h1">Financial Health Barometer</h1>
+        <p class="lede" style="max-width: 940px">Four scores for the country and every state. Official data, last updated <span id="last-updated-date">today</span>. Pick a score to map it. <strong id="live-indicator" hidden></strong></p>
+        <p id="stale-data-banner" role="alert" style="display: none"></p>
+        <div class="cards" id="scores" role="group" aria-label="U.S. scores. Pick one to map it." style="margin-top: clamp(20px, 2vw, 30px)">
+          <button type="button" class="card" data-key="financial_anxiety" aria-pressed="true"><span class="n">Financial Anxiety</span><span class="v">--</span><span class="lvl">&nbsp;</span><span class="w"></span></button>
+          <button type="button" class="card" data-key="food_insecurity" aria-pressed="false"><span class="n">Food Insecurity</span><span class="v">--</span><span class="lvl">&nbsp;</span><span class="w"></span></button>
+          <button type="button" class="card" data-key="housing_stress" aria-pressed="false"><span class="n">Housing Stress</span><span class="v">--</span><span class="lvl">&nbsp;</span><span class="w"></span></button>
+          <button type="button" class="card" data-key="affordability" aria-pressed="false"><span class="n">Affordability</span><span class="v">--</span><span class="lvl">&nbsp;</span><span class="w"></span></button>
         </div>
+      </div>
+      <div class="map-row">
+        <div class="map-col">
+          <div id="state-map"></div>
+          <div class="key pad"><span><i style="background: #79BF1F"></i>Low, under 90</span><span><i style="background: #FFD596"></i>Moderate, 90 to 119</span><span><i style="background: #FF9000"></i>Elevated, 120 to 149</span><span><i style="background: #8E2A00"></i>High, 150 and up</span><em>Drag the map to turn it. Tap a state.</em></div>
+        </div>
+        <div class="state-col" id="state">
+          <label for="where" style="display: block; font-weight: 700; font-size: 20px">How is your state doing?</label>
+          <div class="pick"><select id="where"></select></div>
+          <div aria-live="polite">
+            <p id="st-name" style="margin-top: 20px; font-weight: 700; font-size: 20px; line-height: 1.2"></p>
+            <p class="st-big"><b id="st-value">--</b><span class="lvl" id="st-level"></span></p>
+            <p id="st-place" style="margin-top: 10px; font-size: 18px; line-height: 1.4"></p>
+            <p id="st-why" style="margin-top: 12px; font-weight: 600; font-size: 20px; line-height: 1.32"></p>
+          </div>
+          <div class="st-rest" id="st-rest"></div>
+          <div class="st-share"><span>Share this state</span><button type="button" id="share-copy-link">Copy link</button><button type="button" id="share-download-card">Download image</button><a id="share-x" href="https://x.com" target="_blank" rel="noopener noreferrer">X</a><a id="share-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        </div>
+      </div>
+    </section>
 
-        <section class="indicator-cards" id="indicator-cards">
-            <div class="indicator-card active" data-indicator="financial_anxiety" role="button" tabindex="0" aria-pressed="true" aria-label="Show Financial Anxiety on the map and rankings">
-                <div class="indicator-label">Financial Anxiety</div>
-                <div class="indicator-value" id="val-financial_anxiety">--</div>
-                <div class="indicator-change" id="change-financial_anxiety">--</div>
-                <div class="indicator-sparkline" id="spark-financial_anxiety"></div>
-            </div>
-            <div class="indicator-card" data-indicator="food_insecurity" role="button" tabindex="0" aria-pressed="false" aria-label="Show Food Insecurity on the map and rankings">
-                <div class="indicator-label">Food Insecurity</div>
-                <div class="indicator-value" id="val-food_insecurity">--</div>
-                <div class="indicator-change" id="change-food_insecurity">--</div>
-                <div class="indicator-sparkline" id="spark-food_insecurity"></div>
-            </div>
-            <div class="indicator-card" data-indicator="housing_stress" role="button" tabindex="0" aria-pressed="false" aria-label="Show Housing Stress on the map and rankings">
-                <div class="indicator-label">Housing Stress</div>
-                <div class="indicator-value" id="val-housing_stress">--</div>
-                <div class="indicator-change" id="change-housing_stress">--</div>
-                <div class="indicator-sparkline" id="spark-housing_stress"></div>
-            </div>
-            <div class="indicator-card" data-indicator="affordability" role="button" tabindex="0" aria-pressed="false" aria-label="Show Affordability on the map and rankings">
-                <div class="indicator-label">Affordability</div>
-                <div class="indicator-value" id="val-affordability">--</div>
-                <div class="indicator-change" id="change-affordability">--</div>
-                <div class="indicator-sparkline" id="spark-affordability"></div>
-            </div>
-        </section>
+    <section id="trend" class="pad" style="padding-top: clamp(60px, 7vw, 104px)">
+      <div class="row">
+        <div class="wide" style="max-width: 980px">
+          <h2 class="h2" id="trend-title">Financial Anxiety over time.</h2>
+          <p class="lede" id="chart-caption" style="max-width: 900px">Only the last point is a real score. The line before it follows Google searches, scaled to match.</p>
+        </div>
+        <div class="spans" id="spans" role="group" aria-label="How far back"><button type="button" class="tog" data-years="1" aria-pressed="false">1 year</button><button type="button" class="tog" data-years="5" aria-pressed="false">5 years</button><button type="button" class="tog" data-years="10" aria-pressed="true">10 years</button></div>
+      </div>
+      <div class="plot"><div id="trend-chart" tabindex="0" role="img" aria-label="Line chart of the chosen score"></div></div>
+      <p id="trend-empty" hidden><strong>We’re checking this history.</strong> It has gaps, so we don’t draw it. Today’s score is unaffected.</p>
+    </section>
 
-        <!-- Map Section -->
-        <section class="map-section">
-            <div class="map-container">
-                <div class="map-wrapper">
-                    <svg id="us-map" viewBox="0 0 959 593" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Choropleth map of the United States. Each state is a button; activate it to open that state's readings."></svg>
-                </div>
-                <div class="state-tooltip" id="state-tooltip">
-                    <div class="tooltip-state"></div>
-                    <div class="tooltip-value"></div>
-                </div>
-            </div>
-            <div class="map-legend">
-                <div class="legend-item">
-                    <div class="legend-color legend-low"></div> Low (&lt;90)
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color legend-moderate"></div> Moderate (90-120)
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color legend-elevated"></div> Elevated (120-150)
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color legend-high"></div> High (150+)
-                </div>
-            </div>
-        </section>
+    <section id="rankings" class="pad" style="padding-top: clamp(96px, 10vw, 150px); padding-bottom: clamp(60px, 7vw, 104px)">
+      <h2 class="h2">State rankings.</h2>
+      <p class="lede">Most stressed first, by <span id="rank-by">Financial Anxiety</span>. Pick another score to re-sort.</p>
+      <div role="table" aria-label="State rankings" id="rank-table" style="margin-top: clamp(22px, 2.4vw, 36px)"></div>
+      <button type="button" class="btn line" id="rank-more" style="margin-top: 26px">Show all 50 states and D.C.</button>
+    </section>
 
-        <!-- Time Series Chart -->
-        <section class="chart-section dashboard-section">
-            <div class="section-header">
-                <h2 class="section-title">Trend over time</h2>
-                <div class="chart-controls">
-                    <select id="chart-indicator">
-                        <option value="financial_anxiety">Financial Anxiety</option>
-                        <option value="food_insecurity">Food Insecurity</option>
-                        <option value="housing_stress">Housing Stress</option>
-                        <option value="affordability">Affordability</option>
-                    </select>
-                    <select id="chart-period">
-                        <option value="3m">Last 3 Months</option>
-                        <option value="6m">Last 6 Months</option>
-                        <option value="12m">Last 12 Months</option>
-                        <option value="5y" selected>Last 5 Years</option>
-                        <option value="10y">Last 10 Years</option>
-                    </select>
-                </div>
-            </div>
-            <div class="chart-container">
-                <canvas id="trend-chart" role="img" aria-label="Line chart of the selected indicator over the selected period"></canvas>
-            </div>
-            <p class="chart-caption" id="chart-caption">Only the most recent point is an actual index
-                value. Earlier points trace Google Health Trends search interest for one representative
-                term, rescaled to today&rsquo;s index and smoothed over three months &mdash; see
-                &ldquo;Trend Chart&rdquo; in the methodology.</p>
-        </section>
+    <section class="leaf sec" id="method">
+      <div class="row" style="align-items: flex-start; gap: 32px clamp(40px, 6vw, 96px)">
+        <div style="flex: 1 1 360px">
+          <h2 class="h2">How we build the scores.</h2>
+          <p class="lede" style="max-width: 440px">Higher means more stress. Compare states on the same score, not one score against another.</p>
+          <a href="#methodology" class="btn" style="margin-top: 26px">Read the full method</a>
+        </div>
+        <dl class="how">
+          <dt>Financial Anxiety</dt><dd>Starts with unemployment, from the Bureau of Labor Statistics.</dd>
+          <dt>Food Insecurity</dt><dd>Starts with poverty, from the Census Bureau.</dd>
+          <dt>Housing Stress</dt><dd>Starts with rent as a share of income, from the Census Bureau. Local rents and house prices move it up or down.</dd>
+          <dt>Affordability</dt><dd>60% Housing Stress and 40% Food Insecurity.</dd>
+          <dt>Google searches</dt><dd>Searches like “debt help” can add up to 10 points.</dd>
+          <dt>Our judgment</dt><dd>We adjust each state by hand for things like cost of living and deep poverty. That drives about half of the difference between states, so we publish every adjustment.</dd>
+        </dl>
+      </div>
+    </section>
 
-        <!-- State Rankings -->
-        <section class="rankings-section dashboard-section">
-            <div class="section-header">
-                <h2 class="section-title">State rankings</h2>
-                <div class="rankings-search">
-                    <input type="text" id="rankings-search" placeholder="Search states..." aria-label="Search states">
-                </div>
-            </div>
-            <div class="rankings-table-container">
-                <table class="rankings-table" id="rankings-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Rank</th>
-                            <th scope="col" data-sort="name" aria-sort="none" title="Sort by state name">State <span class="sort-arrow" aria-hidden="true">↕</span></th>
-                            <th scope="col" data-sort="financial_anxiety" aria-sort="descending" title="Sort by Financial Anxiety">Anxiety <span class="sort-arrow" aria-hidden="true">↕</span></th>
-                            <th scope="col" data-sort="food_insecurity" aria-sort="none" title="Sort by Food Insecurity">Food <span class="sort-arrow" aria-hidden="true">↕</span></th>
-                            <th scope="col" data-sort="housing_stress" aria-sort="none" title="Sort by Housing Stress">Housing <span class="sort-arrow" aria-hidden="true">↕</span></th>
-                            <th scope="col" data-sort="affordability" aria-sort="none" title="Sort by Affordability">Afford <span class="sort-arrow" aria-hidden="true">↕</span></th>
-                        </tr>
-                    </thead>
-                    <tbody id="rankings-body"></tbody>
-                </table>
-                <div class="table-pagination">
-                    <div class="pagination-info">Showing <span id="page-start">1</span>-<span id="page-end">10</span> of
-                        <span id="page-total">51</span></div>
-                    <div class="pagination-buttons">
-                        <button class="pagination-btn" id="prev-btn" disabled>← Prev</button>
-                        <button class="pagination-btn" id="next-btn">Next →</button>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section class="black sec" id="use">
+      <h2 class="h2">Use it in your own work.</h2>
+      <div class="acts" style="gap: 6px clamp(24px, 3vw, 44px)"><button type="button" class="link hot" id="download-csv">Download CSV</button><button type="button" class="link hot" id="download-json">Download JSON</button><button type="button" class="link hot" id="copy-citation">Copy citation</button><a class="link hot" href="https://github.com/finmango/research/blob/main/WHITEPAPER_2025.md" target="_blank" rel="noopener noreferrer">Read the whitepaper</a><button type="button" class="link hot" id="embed-widget">Embed it on your site</button><a class="link hot" href="barometer-validation.html">How we check it</a></div>
+    </section>
 
-        <!-- Researcher Tools -->
-        <section class="tools-section dashboard-section">
-            <div class="section-header">
-                <h2 class="section-title">Researcher tools</h2>
-            </div>
-            <div class="tools-toolbar">
-                <button class="tool-btn" id="download-csv" title="Download all state data as CSV"><span class="tool-label">Download CSV</span></button>
-                <button class="tool-btn" id="download-json" title="Download all state data as JSON"><span class="tool-label">Download JSON</span></button>
-                <div class="tools-divider"></div>
-                <button class="tool-btn" id="copy-citation" title="Copy academic citation to clipboard"><span class="tool-label">Copy citation</span></button>
-                <a class="tool-btn" href="https://github.com/finmango/research/blob/main/WHITEPAPER_2025.md"
-                    target="_blank" rel="noopener noreferrer" title="Read the full methodology whitepaper"><span class="tool-label">Whitepaper</span><span class="tool-external">↗</span></a>
-                <div class="tools-divider"></div>
-                <button class="tool-btn" id="embed-widget" title="Get embed code for your website"><span class="tool-label">Embed</span></button>
-                <a class="tool-btn" href="#methodology" title="Jump to methodology section"><span class="tool-label">Methodology</span></a>
-                <a class="tool-btn" href="barometer-validation.html" title="How the Barometer validates against independent ground-truth data"><span class="tool-label">Validation</span></a>
-            </div>
-        </section>
-
-        <section class="methodology-section dashboard-section" id="methodology">
-            <div class="methodology-head">
-                <h3>Methodology &amp; data dictionary</h3>
-                <a href="https://github.com/finmango/research/blob/main/WHITEPAPER_2025.md" target="_blank"
-                    rel="noopener noreferrer" class="tool-btn">
-                    <span class="tool-label">Whitepaper</span><span class="tool-external">↗</span>
-                </a>
-            </div>
-
-            <!-- What this run actually used (rendered from the data file itself) -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn open" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>What today&rsquo;s reading actually used</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body open">
+    <section class="sec" id="methodology">
+      <h2 class="h2" style="margin-bottom: clamp(24px, 2.6vw, 40px)">The full method.</h2>
+      <!-- What this run actually used (rendered from the data file itself) -->
+            <details class="meth">
+                <summary>What today&rsquo;s reading actually used</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>The table below is not a description of the intended pipeline &mdash; it is
                         read from the published data file, so it shows which source answered for
@@ -1373,21 +265,18 @@
                         <p class="provenance-note provenance-warn" id="provenance-partial" style="display:none"></p>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Data Sources -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn open" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Data Sources</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body open">
+            <details class="meth">
+                <summary>Data Sources</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>The Financial Health Barometer aggregates official government statistics with a
                             search-interest volatility signal. The table below is the pipeline as <em>designed</em> &mdash; for what
                             actually answered for the current reading, including any fallbacks or carried-forward
                             values, see &ldquo;What today&rsquo;s reading actually used&rdquo; above.</p>
-                        <table class="data-dictionary">
+                        <div class="scroll"><table class="data-dictionary">
                             <thead>
                                 <tr>
                                     <th>Variable</th>
@@ -1440,18 +329,15 @@
                                     <td>Calibration source for <em>Housing Stress</em>.</td>
                                 </tr>
                             </tbody>
-                        </table>
+                        </table></div>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Index Formulas -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Index Formulas</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body">
+            <details class="meth">
+                <summary>Index Formulas</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>Each indicator combines a government data source with a base index, scaling factor, and regional adjustment:</p>
                         <ul>
@@ -1464,15 +350,12 @@
                         <em>Primary sources: Census ACS B25071, HUD FMR API, FRED HPI. Fallback: Harvard JCHS 2025.</em></p>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Scaling & Regional Adjustment -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Scaling &amp; Regional Adjustment</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body">
+            <details class="meth">
+                <summary>Scaling &amp; Regional Adjustment</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>The base index values (120 for Financial Anxiety, 85 for Food Insecurity, 100 for Housing Stress)
                             are chosen to place typical economic conditions in the "Moderate" range.</p>
@@ -1531,15 +414,12 @@
                             the current reading is shown at the top of this section.</p>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Index Interpretation -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Index Interpretation</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body">
+            <details class="meth">
+                <summary>Index Interpretation</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>Indices are relative measures of economic stress, scaled on a 0&ndash;200 reference
                             range (extreme periods, such as 2020&ndash;2022, can exceed 200):</p>
@@ -1564,15 +444,12 @@
                             r&nbsp;=&nbsp;<span data-stat="afford-r">0.90</span> by construction. Do not read it as a fourth, corroborating signal.</p>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Trend Chart -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Trend Chart</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body">
+            <details class="meth">
+                <summary>Trend Chart</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p><strong>The trend chart is not a history of the index.</strong> The index is computed
                             daily from current data and has never been back-calculated for past months &mdash; the
@@ -1596,15 +473,12 @@
                             &mdash; focus on longer-term direction rather than individual data points.</p>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Academic Note -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Academic Note: Heuristic Stress Model (HSM)</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body">
+            <details class="meth">
+                <summary>Academic Note: Heuristic Stress Model (HSM)</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>The indices utilize a <strong>Heuristic Stress Model</strong> to quantify economic
                             pressure, standardizing disparate metrics into a unified 0&ndash;200 stress index.</p>
@@ -1613,15 +487,12 @@
                                 underlying metrics (provided in the full CSV export).</em></p>
                     </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Known Limitations -->
-            <div class="methodology-accordion-item">
-                <button class="methodology-accordion-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">
-                    <h4>Known limitations</h4>
-                    <span class="accordion-arrow">&#9660;</span>
-                </button>
-                <div class="methodology-accordion-body">
+            <details class="meth">
+                <summary>Known limitations</summary>
+                <div>
                     <div class="methodology-accordion-content">
                         <p>Everything we know to be a weakness in this instrument, in one place. If you find
                             another, <a href="https://github.com/finmango/website/issues" target="_blank" rel="noopener noreferrer">open an issue</a>.</p>
@@ -1684,49 +555,18 @@
                         </ul>
                     </div>
                 </div>
-            </div>
+            </details>
+      <div class="cite">
+        <h3 class="h4">Cite this data</h3>
+        <p style="margin-top: 12px; max-width: 900px; user-select: all">FinMango Research Team. (<span id="citation-year">2026</span>). <em>Financial Health Barometer: US Economic Stress Indicators</em> [Data set]. FinMango. https://finmango.org/barometer</p>
+        <p class="small" style="margin-top: 14px"><a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>. Open source.</p>
+      </div>
+    </section>
 
-            <!-- Citation (always visible) -->
-            <div style="border-top: 1px solid var(--paper-line); margin-top: .5rem; padding-top: 1.25rem;">
-                <div class="citation-label">Cite This Data</div>
-                <p class="citation-intro">To cite the Financial Health Barometer in publications:</p>
-                <div class="citation-block">
-                    FinMango Research Team. (<span id="citation-year">2026</span>). <em>Financial Health Barometer: US Economic Stress
-                        Indicators</em> [Data set]. FinMango. https://finmango.org/barometer
-                </div>
-                <p class="license-line"><a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a> · Open Source · <a href="https://finmango.org/barometer">finmango.org/barometer</a></p>
-            </div>
+  </main>
 
-        </section>
-
-    </main>
-
-    <!-- State Detail Panel -->
-    <div class="panel-overlay" id="panel-overlay"></div>
-    <aside class="state-panel" id="state-panel">
-        <button class="panel-close" id="panel-close">✕</button>
-        <h2 class="panel-title" id="panel-state-name">State Name</h2>
-        <div class="panel-indicators" id="panel-indicators"></div>
-
-        <div class="panel-share">
-            <div class="panel-share-label">Share this state</div>
-            <div class="panel-share-actions">
-                <button class="share-btn" id="share-copy-link" type="button"
-                    title="Copy a permalink that opens the dashboard on this state">Copy link</button>
-                <button class="share-btn" id="share-download-card" type="button"
-                    title="Download a FinMango-branded image of these numbers">Download image</button>
-                <a class="share-btn" id="share-x" href="https://x.com" target="_blank"
-                    rel="noopener noreferrer" title="Share on X">X</a>
-                <a class="share-btn" id="share-linkedin" href="https://www.linkedin.com" target="_blank"
-                    rel="noopener noreferrer" title="Share on LinkedIn">LinkedIn</a>
-            </div>
-            <p class="panel-share-note">The downloadable image is FinMango-branded and dated — attach it
-                when you post these numbers.</p>
-        </div>
-    </aside>
-
-    <!-- Embed snippet builder (opened from Researcher tools → Embed) -->
-    <div class="embed-modal" id="embed-modal" role="dialog" aria-modal="true"
+  <!-- Embed snippet builder (opened from "Embed it on your site") -->
+  <div class="embed-modal" id="embed-modal" role="dialog" aria-modal="true"
         aria-labelledby="embed-modal-title">
         <div class="embed-dialog">
             <button class="embed-close" id="embed-close" type="button" aria-label="Close">✕</button>
@@ -1781,8 +621,7 @@
         </div>
     </div>
 
-    <!-- ======================= FOOTER ======================= -->
-    <!-- chrome:footer -->
+  <!-- chrome:footer -->
   <footer id="foot">
     <div class="cols">
       <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a></div>
@@ -1800,14 +639,8 @@
   </footer>
   <!-- /chrome:footer -->
 
-    <!-- dashboard-data.js freshness: GitHub Pages ignores _headers, so the ?v= stamp
-         (rewritten daily by scripts/stamp-data-version.js) is the working cache-buster -->
-    <script src="data/dashboard-data.js?v=20261223"></script>
-    <script src="scripts/us-map-content.js"></script>
-    <script src="scripts/dashboard-app.js"></script>
-
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-    <!-- chrome:script -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <!-- chrome:script -->
   <script>
     // Header: line under it once the page scrolls (null-safe: embeds may strip the header)
     (function () {
@@ -1850,6 +683,13 @@
     });
   </script>
   <!-- /chrome:script -->
+
+  <!-- The ?v= stamp is rewritten daily by scripts/stamp-data-version.js so returning visitors get today's data -->
+  <script src="data/dashboard-data.js?v=20261223"></script>
+  <script src="js/fm-scores.js"></script>
+  <script src="js/map3d.js"></script>
+  <script src="scripts/dashboard-app.js"></script>
+  <script src="js/barometer.js"></script>
 </body>
 
 </html>

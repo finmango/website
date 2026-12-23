@@ -1,18 +1,14 @@
 /**
  * FinMango Research Dashboard Logic
- * Handles map interaction, data visualization, animations, and UI updates
+ * Freshness checks, provenance, methodology figures, downloads, sharing and the
+ * embed builder. The map, chart and rankings are drawn by js/barometer.js.
  */
 
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
     // --- State Management ---
     const APP_STATE = {
         currentIndicator: 'financial_anxiety',
-        currentPeriod: '12m',
-        chartInstance: null,
-        mapData: null,
-        currentState: null,  // US-XX while the state panel is open, else null
-        sortKey: 'financial_anxiety', // rankings table sort column
-        sortDir: 'desc'               // 'desc' = most stressed first
+        currentState: null  // US-XX of the state on show
     };
 
     // --- DOM Elements ---
@@ -20,31 +16,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         lastUpdated: document.getElementById('last-updated-date'),
         liveIndicator: document.getElementById('live-indicator'),
         staleDataBanner: document.getElementById('stale-data-banner'),
-        indicatorCards: document.querySelectorAll('.indicator-card'),
-        valAnxiety: document.getElementById('val-financial_anxiety'),
-        changeAnxiety: document.getElementById('change-financial_anxiety'),
-        valFood: document.getElementById('val-food_insecurity'),
-        changeFood: document.getElementById('change-food_insecurity'),
-        valHousing: document.getElementById('val-housing_stress'),
-        changeHousing: document.getElementById('change-housing_stress'),
-        valAfford: document.getElementById('val-affordability'),
-        changeAfford: document.getElementById('change-affordability'),
-        usMap: document.getElementById('us-map'),
-        tooltip: document.getElementById('state-tooltip'),
-        panelOverlay: document.getElementById('panel-overlay'),
-        statePanel: document.getElementById('state-panel'),
-        panelClose: document.getElementById('panel-close'),
-        panelStateName: document.getElementById('panel-state-name'),
-        panelIndicators: document.getElementById('panel-indicators'),
-        chartCanvas: document.getElementById('trend-chart'),
-        chartIndicatorSelect: document.getElementById('chart-indicator'),
-        chartPeriodSelect: document.getElementById('chart-period'),
-        rankingsBody: document.getElementById('rankings-body'),
-        rankingsTable: document.getElementById('rankings-table'),
-        prevBtn: document.getElementById('prev-btn'),
-        nextBtn: document.getElementById('next-btn'),
-        pageStart: document.getElementById('page-start'),
-        pageEnd: document.getElementById('page-end'),
         downloadCsv: document.getElementById('download-csv'),
         downloadJson: document.getElementById('download-json'),
         copyCitation: document.getElementById('copy-citation'),
@@ -73,10 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ];
 
     // --- Initialization ---
-    async function init() {
-        // Load Map SVG
-        await loadMapSVG();
-
+    function init() {
         // Check if data is loaded
         if (typeof DASHBOARD_DATA === 'undefined') {
             console.error('DASHBOARD_DATA not loaded');
@@ -84,20 +52,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Initialize each component independently so a single failure
-        // (e.g. Chart.js CDN down) doesn't take down the whole dashboard.
+        // (e.g. missing metadata) doesn't take down the whole dashboard.
         const steps = [
             ['updateHeader', updateHeader],
-            ['updateIndicatorCards', updateIndicatorCards],
-            ['initMapInteraction', initMapInteraction],
-            ['initChart', initChart],
-            ['initRankings', initRankings],
             ['setupEventListeners', setupEventListeners],
-            ['updateMapView', () => updateMapView(APP_STATE.currentIndicator)],
-            ['updateRankingsTable', () => setSort(APP_STATE.currentIndicator, 'desc')],
             ['initEmbedBuilder', initEmbedBuilder],
             ['renderProvenance', renderProvenance],
-            ['renderMethodologyStats', renderMethodologyStats],
-            ['openStateFromUrl', openStateFromUrl]
+            ['renderMethodologyStats', renderMethodologyStats]
         ];
 
         for (const [name, fn] of steps) {
@@ -120,80 +81,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         return val.toFixed(1);
     }
 
-    // Render a period-over-period change.
-    //
-    // Three distinct states, which this used to collapse into one. An indicator
-    // with no change series at all (Food Insecurity and Affordability have
-    // none — SAIPE poverty is annual, and Affordability is a restatement of the
-    // other two) publishes change: null. That was previously stored as a
-    // hardcoded 0 and rendered here as a red "▲ 0.0%", telling every reader
-    // that food insecurity was rising when no change had been measured.
-    //
-    //   null  -> "no change data", with the reason on hover
-    //   ~0    -> flat, neutral
-    //   +/-   -> up (red) or down (green)
-    function formatChange(val, basis) {
-        if (typeof val !== 'number' || !isFinite(val)) {
-            const title = basis ? ` title="${String(basis).replace(/"/g, '&quot;')}"` : '';
-            return `<span class="change-none"${title}>no change data</span>`;
-        }
-
-        if (Math.abs(val) < 0.05) {
-            return `<span class="flat" title="No measurable change since the last reading"> — 0.0%</span>`;
-        }
-
-        const sign = val > 0 ? '▲' : '▼';
-        const cssClass = val > 0 ? 'up' : 'down'; // Red = rising stress
-        // The percentage is a change in the underlying measurement (e.g. the
-        // year-over-year unemployment rate), not in the index itself. Say so
-        // on hover rather than letting it read as index movement.
-        const title = basis ? ` title="Change in ${String(basis).replace(/"/g, '&quot;')}"` : '';
-        return `<span class="${cssClass}"${title}> ${sign} ${Math.abs(val).toFixed(1)}%</span>`;
-    }
-
-    // Colour for a value that may be missing: null/NaN get a neutral grey so a
-    // state with no reading is not painted as "Low".
-    const NO_DATA_COLOR = 'rgba(250, 250, 247, .12)';
-    function colorOrNoData(value, indicator) {
-        return (typeof value === 'number' && isFinite(value))
-            ? getColorForValue(value, indicator)
-            : NO_DATA_COLOR;
-    }
-
-    // Severity ramp. Standardized scale, matches the map legend & methodology:
-    //   < 90      Low
-    //   90 - 120  Moderate
-    //   120 - 150 Elevated
-    //   > 150     High
-    //
-    // Two ramps, because the ramp has to be read against its ground. The old
-    // single set (#10B981 / #F59E0B / #F97316 / #EF4444) put three adjacent
-    // oranges next to each other — 1.18, 1.31 and 1.34:1 between neighbours,
-    // i.e. indistinguishable — so a choropleth painted with it read as one
-    // flat blob regardless of the data.
-    //
-    // ON INK (everything on screen: the map, the indicator cards, the state
-    // panel, the rankings bars). Steps through hue with 2.00 / 1.82 / 2.13:1
-    // between neighbours and 4:1 or better against #0A0A0A.
-    // Keep in sync with .legend-* and .indicator-card.severity-* in
-    // barometer.html, and with getColor() in index.html.
-    function getColorForValue(value, indicator) {
-        if (value < 90) return '#14B8A6';  // teal
-        if (value < 120) return '#FDE68A'; // pale amber
-        if (value < 150) return '#FB923C'; // orange
-        return '#DC2626';                  // red
-    }
-
-    // ON PAPER (the downloadable share card, drawn on #FAFAF7). The ink ramp
-    // cannot be reused here: #FDE68A against paper is 1.19:1, so a Moderate
-    // bar would be invisible on the card. This one darkens monotonically as
-    // severity rises — 2.94 / 4.71 / 6.99 / 10.85:1 against paper, with 1.48:1
-    // or better between neighbours.
-    function getColorForValueOnPaper(value, indicator) {
-        if (value < 90) return '#12A594';  // teal
-        if (value < 120) return '#A16207'; // dark amber
-        if (value < 150) return '#9A3412'; // dark orange
-        return '#701A1A';                  // deep red
+    // Severity bands, the same four on the map legend, the cards and in the
+    // methodology: < 90 Low, 90-120 Moderate, 120-150 Elevated, > 150 High.
+    // Used for the bars on the downloadable image. Keep in sync with .lvl in
+    // css/pages.css, js/fm-scores.js and barometer-embed.html.
+    function getColorForValue(value) {
+        if (value < 90) return '#79BF1F';
+        if (value < 120) return '#FFD596';
+        if (value < 150) return '#FF9000';
+        return '#8E2A00';
     }
 
     // --- Provenance: what this reading actually used ---
@@ -530,8 +426,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (fileAgeHours !== null && fileAgeHours > 72) {
             const dateStr = new Date(DASHBOARD_DATA.meta.generated)
                 .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-            showBanner(`⚠️ The data pipeline has not run since ${dateStr}. These figures may be well out of date.`);
-            setBadge('⚠ PIPELINE STALLED');
+            showBanner(`The data pipeline has not run since ${dateStr}. These figures may be well out of date.`);
+            setBadge('Updates paused');
             return;
         }
 
@@ -540,20 +436,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         // monthly, so a fortnight without a fresh read means a release was
         // likely missed rather than merely not due yet.
         if (dataAgeDays !== null && dataAgeDays >= 14) {
-            showBanner(`⚠️ Underlying data has not refreshed since ${dataAge.oldest_observation} ` +
+            showBanner(`Underlying data has not refreshed since ${dataAge.oldest_observation} ` +
                 `(${dataAgeDays} days). The ${labelForSource(dataAge.oldest_source)} figures are being ` +
                 `held at their last published values, not re-measured.`);
-            setBadge(`⚠ DATA ${dataAgeDays}D OLD`);
+            setBadge(`Data is ${dataAgeDays} days old`);
             return;
         }
 
         if (dataAgeDays !== null && dataAgeDays >= 2) {
-            setBadge(`HELD · ${dataAgeDays}D`, 'held');
+            setBadge(`Held for ${dataAgeDays} days`);
             return;
         }
 
         if (fileAgeHours !== null && fileAgeHours > 26) {
-            setBadge('⚠ STALE DATA');
+            setBadge('Update overdue');
         }
     }
 
@@ -578,12 +474,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.error(`[Freshness] ${text}`);
     }
 
-    function setBadge(text, tone) {
+    function setBadge(text) {
         if (!els.liveIndicator) return;
-        els.liveIndicator.innerHTML = text;
-        els.liveIndicator.style.cssText = tone === 'held'
-            ? 'color:#92400E; background:#FEF3C7; border:1px solid #FCD34D; border-radius:4px; padding:2px 8px; font-weight:600; font-size:0.8rem;'
-            : 'color:#92400E; background:#FEF3C7; border:1px solid #F59E0B; border-radius:4px; padding:2px 8px; font-weight:600; font-size:0.8rem;';
+        els.liveIndicator.textContent = text;
+        els.liveIndicator.hidden = false;
     }
 
     // --- Header & Top Stats ---
@@ -594,327 +488,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         checkDataFreshness();
     }
 
-    function getSeverityClass(value) {
-        if (value < 90) return 'severity-low';
-        if (value < 120) return 'severity-moderate';
-        if (value < 150) return 'severity-elevated';
-        return 'severity-high';
-    }
-
-    function applyCardSeverity() {
-        const national = DASHBOARD_DATA.national;
-        const indicators = ['financial_anxiety', 'food_insecurity', 'housing_stress', 'affordability'];
-        indicators.forEach(indicator => {
-            const card = document.querySelector(`.indicator-card[data-indicator="${indicator}"]`);
-            if (!card) return;
-            card.classList.remove('severity-low', 'severity-moderate', 'severity-elevated', 'severity-high');
-            card.classList.add(getSeverityClass(national[indicator].value));
-        });
-    }
-
-    // The national object carries no change_basis of its own; every state
-    // does, and it is the same series for all of them, so borrow the first.
-    function nationalChangeBasis(indicator) {
-        const national = DASHBOARD_DATA.national[indicator] || {};
-        if (national.change_basis) return national.change_basis;
-        const st = Object.values(DASHBOARD_DATA.states || {}).find(s => s[indicator]?.change_basis);
-        return st ? st[indicator].change_basis : undefined;
-    }
-
-    function updateIndicatorCards() {
-        const national = DASHBOARD_DATA.national;
-
-        els.valAnxiety.textContent = formatValue(national.financial_anxiety.value);
-        els.changeAnxiety.innerHTML = formatChange(national.financial_anxiety.change, nationalChangeBasis('financial_anxiety'));
-
-        els.valFood.textContent = formatValue(national.food_insecurity.value);
-        els.changeFood.innerHTML = formatChange(national.food_insecurity.change, nationalChangeBasis('food_insecurity'));
-
-        els.valHousing.textContent = formatValue(national.housing_stress.value);
-        els.changeHousing.innerHTML = formatChange(national.housing_stress.change, nationalChangeBasis('housing_stress'));
-
-        els.valAfford.textContent = formatValue(national.affordability.value);
-        els.changeAfford.innerHTML = formatChange(national.affordability.change, nationalChangeBasis('affordability'));
-
-        // Apply severity border classes
-        applyCardSeverity();
-
-        // Render sparklines
-        renderSparklines();
-    }
-
-    // A national history is only drawn when it looks like a measurement:
-    // enough months, not pinned to its floor for long stretches (months stuck
-    // at the minimum, zero included, are missing search data rather than calm),
-    // and more than a handful of distinct levels. A history that fails this is
-    // replaced by a note instead of a line that would read as a real trend.
-    function isUsableHistory(points) {
-        if (!points || points.length < 12) return false;
-        const values = points.map(p => Number(p.value));
-        const floor = Math.min(...values);
-        const atFloor = values.filter(v => v === floor).length;
-        return atFloor / values.length < 0.2 && new Set(values).size >= 5;
-    }
-
-    // --- Sparklines ---
-    function renderSparklines() {
-        const indicators = ['financial_anxiety', 'food_insecurity', 'housing_stress', 'affordability'];
-        indicators.forEach(indicator => {
-            const container = document.getElementById('spark-' + indicator);
-            if (!container) return;
-
-            const rawPoints = (DASHBOARD_DATA.timeseries && DASHBOARD_DATA.timeseries.national && DASHBOARD_DATA.timeseries.national[indicator]) || [];
-            if (!isUsableHistory(rawPoints)) {
-                container.innerHTML = '<span class="spark-note">History under review</span>';
-                return;
-            }
-            // Use last 12 points for sparkline
-            const points = rawPoints.slice(-12);
-            if (points.length < 2) return;
-
-            const values = points.map(p => p.value);
-            const min = Math.min(...values);
-            const max = Math.max(...values);
-            const range = max - min || 1;
-
-            const w = 120;
-            const h = 28;
-            const padding = 1;
-
-            const coords = values.map((v, i) => {
-                const x = padding + (i / (values.length - 1)) * (w - padding * 2);
-                const y = h - padding - ((v - min) / range) * (h - padding * 2);
-                return `${x},${y}`;
-            });
-
-            const card = container.closest('.indicator-card');
-            const isActive = card && card.classList.contains('active');
-            const strokeColor = isActive ? 'rgba(255,255,255,0.8)' : 'var(--orange)';
-
-            container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-                <polyline points="${coords.join(' ')}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>`;
-        });
-    }
-
-    // --- Map Implementation ---
-    async function loadMapSVG() {
-        // Try multiple loading methods to handle both http:// and file:// protocols
-        let svgText = null;
-
-        // Method 0: Check for inlined content (Fix for local file:// & legacy browsers)
-        if (typeof MAP_SVG_CONTENT !== 'undefined') {
-            svgText = MAP_SVG_CONTENT;
-        }
-
-        // Method 1: Try fetch (works on http/https)
-        if (!svgText) {
-            try {
-                const response = await fetch('us-map-v2.svg');
-                if (response.ok) {
-                    svgText = await response.text();
-                }
-            } catch (e) {
-                console.log('Fetch failed, trying XMLHttpRequest...');
-            }
-        }
-
-        // Method 2: Try XMLHttpRequest (sometimes works on file://)
-        if (!svgText) {
-            try {
-                svgText = await new Promise((resolve, reject) => {
-                    const xhr = new XMLHttpRequest();
-                    xhr.open('GET', 'us-map-v2.svg', true);
-                    xhr.onload = () => {
-                        if (xhr.status === 200 || xhr.status === 0) { // status 0 for file://
-                            resolve(xhr.responseText);
-                        } else {
-                            reject(new Error('XHR failed'));
-                        }
-                    };
-                    xhr.onerror = () => reject(new Error('XHR error'));
-                    xhr.send();
-                });
-            } catch (e) {
-                console.log('XMLHttpRequest also failed:', e);
-            }
-        }
-
-        // If we got the SVG, inject it
-        if (svgText && svgText.includes('<svg')) {
-            // Extract just the inner content if it's a full SVG
-            const parser = new DOMParser();
-            const svgDoc = parser.parseFromString(svgText, 'image/svg+xml');
-            const svgEl = svgDoc.querySelector('svg');
-
-            if (svgEl) {
-                // Copy all child nodes into our container SVG
-                els.usMap.innerHTML = svgEl.innerHTML;
-
-                // The SVG uses data-id="XX" format, we need to add id="US-XX" for our data lookup
-                els.usMap.querySelectorAll('path[data-id]').forEach(path => {
-                    const stateAbbr = path.getAttribute('data-id');
-                    if (stateAbbr && stateAbbr.length === 2) {
-                        path.id = 'US-' + stateAbbr.toUpperCase();
-                    }
-                });
-
-                console.log('US Map SVG loaded successfully');
-                return;
-            }
-        }
-
-        console.warn('Could not load US map SVG, will use fallback grid');
-    }
-
-    // Quick Fix: Since I didn't put the SVG file, let's create a "Mock" Map Loader for the agent task 
-    // that draws 50 squares if the SVG is empty.
-    async function initMapInteraction() {
-        // Mock Map Generation if empty (just so we have something clickable)
-        if (!els.usMap.querySelector('path')) {
-            // Very rough Grid Map
-            const states = Object.keys(DASHBOARD_DATA.states);
-            let svgContent = '';
-            states.forEach((stateCode, i) => {
-                const row = Math.floor(i / 10);
-                const col = i % 10;
-                // Using rects as paths for simplicity in this fallback
-                svgContent += `<path id="${stateCode}" d="M${col * 90 + 10},${row * 60 + 10} h70 v40 h-70 Z" fill="#ddd" stroke="white" data-state="${stateCode}" />`;
-                svgContent += `<text x="${col * 90 + 45}" y="${row * 60 + 35}" text-anchor="middle" font-size="12" pointer-events="none">${stateCode.replace('US-', '')}</text>`;
-            });
-            els.usMap.innerHTML = svgContent;
-        }
-
-        // Every state is a focusable button for keyboard and screen-reader users.
-        els.usMap.querySelectorAll('path').forEach(path => {
-            if (!DASHBOARD_DATA.states[path.id]) return;
-            path.setAttribute('role', 'button');
-            path.setAttribute('tabindex', '0');
-        });
-
-        // Add Listeners
-        els.usMap.addEventListener('click', (e) => {
-            if (e.target.tagName === 'path') {
-                const stateCode = e.target.id;
-                openStatePanel(stateCode);
-            }
-        });
-
-        els.usMap.addEventListener('keydown', (e) => {
-            if (e.target.tagName !== 'path') return;
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openStatePanel(e.target.id);
-            }
-        });
-
-        els.usMap.addEventListener('mouseover', (e) => {
-            if (e.target.tagName === 'path') {
-                showTooltip(e, e.target.id);
-            }
-        });
-
-        els.usMap.addEventListener('mouseout', (e) => {
-            hideTooltip();
-        });
-
-        els.usMap.addEventListener('mousemove', (e) => {
-            moveTooltip(e);
-        });
-    }
-
-    function updateMapView(indicator) {
-        // Colorize States
-        const paths = els.usMap.querySelectorAll('path');
-        console.log(`[updateMapView] Found ${paths.length} paths. Indicator: ${indicator}`);
-        let coloredCount = 0;
-        paths.forEach(path => {
-            const stateCode = path.id;
-            const stateData = DASHBOARD_DATA.states[stateCode];
-            if (stateData) {
-                const val = stateData[indicator]?.value;
-                path.style.fill = colorOrNoData(val, indicator);
-                const label = (INDICATOR_META.find(i => i.key === indicator) || {}).label || indicator;
-                path.setAttribute('aria-label', `${stateData.name}: ${label} ${formatValue(val)}. Open details.`);
-                coloredCount++;
-            }
-        });
-        console.log(`[updateMapView] Colored ${coloredCount} states with data-driven colors.`);
-    }
-
-
-    // --- State Panel ---
-    function openStatePanel(stateCode) {
-        const data = DASHBOARD_DATA.states[stateCode];
-        if (!data) return;
-
-        els.panelStateName.textContent = data.name;
-        els.panelIndicators.innerHTML = ''; // Clear
-
-        const indicators = [
-            { key: 'financial_anxiety', label: 'Financial Anxiety' },
-            { key: 'food_insecurity', label: 'Food Insecurity' },
-            { key: 'housing_stress', label: 'Housing Stress' },
-            { key: 'affordability', label: 'Affordability' }
-        ];
-
-        indicators.forEach(ind => {
-            const indData = data[ind.key] || {};
-            const nationalVal = DASHBOARD_DATA.national[ind.key]?.value;
-            const hasValue = typeof indData.value === 'number' && isFinite(indData.value);
-            const hasNational = typeof nationalVal === 'number' && isFinite(nationalVal);
-            const maxVal = 200; // scale max
-            const statePercent = hasValue ? Math.min((indData.value / maxVal) * 100, 100) : 0;
-            const nationalPercent = hasNational ? Math.min((nationalVal / maxVal) * 100, 100) : 0;
-            const total = Object.keys(DASHBOARD_DATA.states).length;
-            const diff = (hasValue && hasNational)
-                ? `${indData.value > nationalVal ? '+' : ''}${(indData.value - nationalVal).toFixed(1)} vs mean`
-                : 'no reading';
-            const div = document.createElement('div');
-            div.className = 'panel-indicator';
-            div.innerHTML = `
-                <div class="panel-indicator-label">${ind.label}</div>
-                <div class="panel-indicator-row">
-                    <div class="panel-indicator-value" style="color: ${colorOrNoData(indData.value, ind.key)}">${formatValue(indData.value)}</div>
-                    <div class="panel-indicator-meta">
-                        <div class="panel-rank" title="1 = most stressed of ${total}${indData.clamped ? '. This value sits at the index bound, so it is tied with any other state at that bound.' : ''}">${indData.rank ? `Rank #${indData.rank} of ${total}` : 'Unranked'}${indData.clamped ? ' · tied' : ''}</div>
-                        <div class="panel-change">${formatChange(indData.change, indData.change_basis)}</div>
-                    </div>
-                </div>
-                <div class="panel-comparison">
-                    <div class="panel-comparison-label" title="Unweighted mean of the ${total} state indices">vs National Mean (${formatValue(nationalVal)})</div>
-                    <div class="panel-comparison-bar-track">
-                        <div class="panel-comparison-bar-fill" style="width: ${statePercent}%; background: ${colorOrNoData(indData.value, ind.key)};"></div>
-                        <div class="panel-comparison-marker" style="left: ${nationalPercent}%;" title="National mean"></div>
-                    </div>
-                    <div class="panel-comparison-values">
-                        <span>0</span>
-                        <span>${diff}</span>
-                        <span>200</span>
-                    </div>
-                </div>
-            `;
-            els.panelIndicators.appendChild(div);
-        });
-
-        els.statePanel.classList.add('open');
-        els.panelOverlay.classList.add('visible');
-        if (els.panelClose) els.panelClose.focus({ preventScroll: true });
-
-        APP_STATE.currentState = stateCode;
-        syncStateUrl(stateCode);
-        updateShareLinks(stateCode);
-    }
-
-    function closePanel() {
-        els.statePanel.classList.remove('open');
-        els.panelOverlay.classList.remove('visible');
-        APP_STATE.currentState = null;
-        syncStateUrl(null);
-    }
-
     // --- Shareable State Permalinks ---------------------------------------
-    // The panel is reflected in the URL as ?state=OH so a state view can be
+    // The chosen state is reflected in the URL as ?state=OH so a view can be
     // linked, bookmarked and cited. replaceState (not pushState) keeps the
     // back button behaving exactly as it did before this existed.
 
@@ -927,6 +502,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const url = new URL(window.location.href);
         if (stateCode) {
             url.searchParams.set('state', shortStateCode(stateCode));
+            url.searchParams.delete('score'); // only used to arrive on a score
         } else {
             url.searchParams.delete('state');
         }
@@ -949,11 +525,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         return url.toString();
     }
 
-    function openStateFromUrl() {
-        const requested = new URLSearchParams(window.location.search).get('state');
-        const code = normalizeStateCode(requested);
-        if (code) openStatePanel(code);
+    // Called by js/barometer.js whenever the state or the score on show changes.
+    function show(stateCode, indicator, updateUrl) {
+        const code = normalizeStateCode(stateCode);
+        if (!code) return;
+        APP_STATE.currentState = code;
+        APP_STATE.currentIndicator = indicator;
+        if (updateUrl) syncStateUrl(code);
+        updateShareLinks(code);
     }
+    window.FMBarometer = { show, normalizeStateCode };
 
     function updateShareLinks(stateCode) {
         const data = DASHBOARD_DATA.states[stateCode];
@@ -990,21 +571,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `${months[parseInt(parts[1], 10) - 1] || ''} ${parseInt(parts[2], 10)}, ${parts[0]}`;
     }
 
-    function drawTrackedText(ctx, text, x, y, tracking) {
-        // Canvas letterSpacing is not supported everywhere — space manually.
-        let cursor = x;
-        for (const char of text) {
-            ctx.fillText(char, cursor, y);
-            cursor += ctx.measureText(char).width + tracking;
-        }
-    }
-
     function loadLogo() {
         return new Promise(resolve => {
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);   // fall back to a text wordmark
-            img.src = 'finmango.png';
+            img.src = 'images/brand/finmango.svg';
         });
     }
 
@@ -1023,96 +595,77 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (document.fonts && document.fonts.ready) {
             try { await document.fonts.ready; } catch (e) { /* non-fatal */ }
         }
-        const body = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
-        const mono = "'JetBrains Mono', 'SF Mono', Menlo, monospace";
+        const face = "'Schibsted Grotesk', system-ui, sans-serif";
 
-        // Paper
-        ctx.fillStyle = '#FAFAF7';
+        ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#F25A27';
-        ctx.fillRect(0, 0, w, 10);
+        ctx.fillStyle = '#FF9000';
+        ctx.fillRect(0, 0, w, 18);
 
-        // Eyebrow
-        ctx.fillStyle = '#F25A27';
-        ctx.font = `700 20px ${body}`;
+        ctx.fillStyle = '#000000';
         ctx.textBaseline = 'alphabetic';
-        drawTrackedText(ctx, 'FINANCIAL HEALTH BAROMETER', pad, pad + 34, 3.4);
+        ctx.font = `700 26px ${face}`;
+        ctx.fillText('Financial Health Barometer', pad, pad + 34);
 
-        // State name — shrink to fit rather than overflow (e.g. District of Columbia)
-        ctx.fillStyle = '#0A0A0A';
-        let nameSize = 82;
-        ctx.font = `900 ${nameSize}px ${body}`;
+        // State name: shrink to fit rather than overflow (e.g. District of Columbia)
+        let nameSize = 92;
+        ctx.font = `900 ${nameSize}px ${face}`;
         while (ctx.measureText(data.name).width > w - pad * 2 && nameSize > 40) {
             nameSize -= 4;
-            ctx.font = `900 ${nameSize}px ${body}`;
+            ctx.font = `900 ${nameSize}px ${face}`;
         }
-        ctx.fillText(data.name, pad, pad + 130);
+        ctx.fillText(data.name, pad - 4, pad + 128);
 
         // 2x2 indicator grid
         const colW = (w - pad * 2) / 2;
-        const rowTop = pad + 190;
-        const rowH = 128;
+        const rowTop = pad + 184;
+        const rowH = 132;
 
         INDICATOR_META.forEach((ind, i) => {
             const d = data[ind.key];
-            if (!d) return;
+            if (!d || typeof d.value !== 'number') return;
             const x = pad + (i % 2) * colW;
             const y = rowTop + Math.floor(i / 2) * rowH;
-            const color = getColorForValueOnPaper(d.value, ind.key);
 
-            ctx.fillStyle = 'rgba(10,10,10,.62)';
-            ctx.font = `500 20px ${body}`;
+            ctx.fillStyle = '#000000';
+            ctx.font = `600 23px ${face}`;
             ctx.fillText(ind.label, x, y);
-
-            ctx.fillStyle = color;
-            ctx.font = `500 58px ${mono}`;
-            ctx.fillText(d.value.toFixed(1), x, y + 62);
-
+            ctx.font = `900 62px ${face}`;
+            ctx.fillText(d.value.toFixed(1), x - 2, y + 62);
             const valueWidth = ctx.measureText(d.value.toFixed(1)).width;
-            ctx.fillStyle = 'rgba(10,10,10,.38)';
-            ctx.font = `500 18px ${body}`;
-            // A null change has no percentage to print — say so rather than
-            // rendering a 0.0% that reads as a measured result.
-            const hasChange = typeof d.change === 'number' && isFinite(d.change);
-            const changeText = !hasChange
-                ? 'no change data'
-                : (Math.abs(d.change) < 0.05
-                    ? '— 0.0%'
-                    : `${d.change > 0 ? '▲' : '▼'} ${Math.abs(d.change).toFixed(1)}%`);
-            const meta = (d.rank ? `#${d.rank} of 51` : '') +
-                (d.rank ? '  ·  ' : '') + changeText;
-            ctx.fillText(meta, x + valueWidth + 16, y + 62);
+            ctx.font = `500 20px ${face}`;
+            if (d.rank) ctx.fillText(`${window.FMScores ? FMScores.band(d.value) + ', ' : ''}#${1 + Object.values(DASHBOARD_DATA.states).filter((s) => s[ind.key] && s[ind.key].value > d.value).length} of 51`, x + valueWidth + 16, y + 60);
 
-            // Severity bar (0-200 scale, same as the dashboard)
+            // Bar on the same 0-200 scale as the dashboard
             const barW = colW - 60;
-            ctx.fillStyle = 'rgba(10,10,10,.1)';
-            ctx.fillRect(x, y + 82, barW, 5);
-            ctx.fillStyle = color;
-            ctx.fillRect(x, y + 82, barW * Math.max(0.02, Math.min(1, d.value / 200)), 5);
+            ctx.fillStyle = '#E4E4E4';
+            ctx.fillRect(x, y + 80, barW, 12);
+            ctx.fillStyle = getColorForValue(d.value);
+            ctx.fillRect(x, y + 80, barW * Math.max(0.02, Math.min(1, d.value / 200)), 12);
         });
 
         // Footer rule
         const footY = h - pad - 42;
-        ctx.fillStyle = 'rgba(10,10,10,.1)';
-        ctx.fillRect(pad, footY - 26, w - pad * 2, 1);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(pad, footY - 26, w - pad * 2, 2);
 
         // Wordmark
         const logo = await loadLogo();
         if (logo && logo.width) {
-            const logoH = 42;
+            const logoH = 58;
             const logoW = (logo.width / logo.height) * logoH;
             ctx.drawImage(logo, pad, footY - 6, logoW, logoH);
         } else {
-            ctx.fillStyle = '#0A0A0A';
-            ctx.font = `900 34px ${body}`;
+            ctx.fillStyle = '#000000';
+            ctx.font = `900 34px ${face}`;
             ctx.fillText('FinMango', pad, footY + 26);
         }
 
         // Source line
-        ctx.fillStyle = 'rgba(10,10,10,.38)';
-        ctx.font = `500 18px ${body}`;
+        ctx.fillStyle = '#000000';
+        ctx.font = `500 19px ${face}`;
         ctx.textAlign = 'right';
-        ctx.fillText(`finmango.org/barometer  ·  Updated ${formatAsOfDate(DASHBOARD_DATA.as_of)}`,
+        ctx.fillText(`finmango.org/barometer, updated ${formatAsOfDate(DASHBOARD_DATA.as_of)}`,
             w - pad, footY + 26);
         ctx.textAlign = 'left';
 
@@ -1242,370 +795,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         done();
     }
 
-    // --- Tooltip ---
-    function showTooltip(e, stateCode) {
-        const data = DASHBOARD_DATA.states[stateCode];
-        if (!data) return;
-
-        els.tooltip.querySelector('.tooltip-state').textContent = data.name;
-        const val = data[APP_STATE.currentIndicator]?.value;
-        const formatted = APP_STATE.currentIndicator.replace('_', ' ').toUpperCase();
-        els.tooltip.querySelector('.tooltip-value').textContent = `${formatted}: ${formatValue(val)}`;
-
-        els.tooltip.classList.add('visible');
-    }
-
-    function hideTooltip() {
-        els.tooltip.classList.remove('visible');
-    }
-
-    function moveTooltip(e) {
-        // Offset from mouse
-        els.tooltip.style.left = e.clientX + 15 + 'px';
-        els.tooltip.style.top = e.clientY + 15 + 'px';
-    }
-
-    // --- Charts ---
-    function initChart() {
-        if (typeof Chart === 'undefined') {
-            console.warn('[initChart] Chart.js not loaded — chart disabled');
-            return;
-        }
-        const ctx = els.chartCanvas.getContext('2d');
-        APP_STATE.chartInstance = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: [],
-                datasets: [{
-                    label: 'National Average',
-                    data: [],
-                    borderColor: '#000000',
-                    borderWidth: 3,
-                    tension: 0.4,
-                    pointBackgroundColor: '#F25A27',
-                    pointRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { position: 'bottom' },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => {
-                                const isLast = ctx.dataIndex === ctx.dataset.data.length - 1;
-                                return ` ${Number(ctx.parsed.y).toFixed(1)}${isLast ? ' (current index value)' : ' (search-interest shape)'}`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: { beginAtZero: false, title: { display: true, text: 'Index (0–200 reference scale)' } } // Scales to data
-                }
-            }
-        });
-        updateChart();
-    }
-
-    function updateChart() {
-        if (!APP_STATE.chartInstance) return;
-        const indicator = els.chartIndicatorSelect.value;
-        const period = els.chartPeriodSelect.value;
-
-        // Get actual data points from the static dataset
-        const rawPoints = (DASHBOARD_DATA.timeseries && DASHBOARD_DATA.timeseries.national && DASHBOARD_DATA.timeseries.national[indicator]) || [];
-
-        // A broken history gets a note in place of the chart, not a false line
-        const usable = isUsableHistory(rawPoints);
-        const container = document.querySelector('.chart-container');
-        if (container) {
-            let note = container.querySelector('.chart-empty');
-            if (!usable && !note) {
-                note = document.createElement('div');
-                note.className = 'chart-empty';
-                note.innerHTML = '<strong>History under review</strong>' +
-                    '<span>The search-interest history for this indicator has gaps, so it is not drawn. ' +
-                    'Today’s index value above is unaffected.</span>';
-                container.appendChild(note);
-            }
-            container.classList.toggle('is-empty', !usable);
-        }
-        if (!usable) {
-            APP_STATE.chartInstance.data.labels = [];
-            APP_STATE.chartInstance.data.datasets[0].data = [];
-            APP_STATE.chartInstance.update();
-            updateChartCaption(indicator);
-            return;
-        }
-        
-        const now = new Date();
-        let cutoffDate = new Date();
-        
-        switch (period) {
-            case '3m': cutoffDate.setMonth(now.getMonth() - 3); break;
-            case '6m': cutoffDate.setMonth(now.getMonth() - 6); break;
-            case '12m': cutoffDate.setFullYear(now.getFullYear() - 1); break;
-            case '5y': cutoffDate.setFullYear(now.getFullYear() - 5); break;
-            case '10y': cutoffDate.setFullYear(now.getFullYear() - 10); break;
-            case '15y': cutoffDate.setFullYear(now.getFullYear() - 15); break;
-            default: cutoffDate.setFullYear(now.getFullYear() - 5); break;
-        }
-
-        // Filter points based on selected period
-        const filteredPoints = rawPoints.filter(p => new Date(p.date) >= cutoffDate);
-        // Ensure we always show some data if the filter is too narrow
-        const displayPoints = filteredPoints.length > 0 ? filteredPoints : rawPoints.slice(-2);
-
-        const labelFormat = { month: 'short', year: '2-digit' };
-
-        let labelSuffix = ' (National)';
-        if (displayPoints.length < 4 && period !== '3m') {
-             labelSuffix += ` - Limited History (${displayPoints.length} updates)`;
-        } else if (displayPoints.length === rawPoints.length && rawPoints.length > 0) {
-             labelSuffix += ` - All Available History`;
-        }
-
-        // Dates are YYYY-MM-01; parse as local so the month label never slips
-        // into the previous month in western time zones.
-        const labelFor = d => {
-            const [y, m] = String(d.date).split('-').map(Number);
-            return new Date(y, (m || 1) - 1, 1).toLocaleDateString('en-US', labelFormat);
-        };
-        APP_STATE.chartInstance.data.labels = displayPoints.map(labelFor);
-        APP_STATE.chartInstance.data.datasets[0].data = displayPoints.map(d => Number(d.value));
-        APP_STATE.chartInstance.data.datasets[0].label = indicator.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()) + labelSuffix;
-        APP_STATE.chartInstance.update();
-        updateChartCaption(indicator);
-    }
-
-    // Say under the chart exactly what the line is, for the indicator shown.
-    function updateChartCaption(indicator) {
-        const el = document.getElementById('chart-caption');
-        if (!el) return;
-        const term = DASHBOARD_DATA.meta?.trends_terms?.[indicator];
-        const run = DASHBOARD_DATA.meta?.trends_run;
-        const lastFetch = DASHBOARD_DATA.meta?.trends_cache?.last_successful_fetch;
-        const trendsDown = run && run.attempted !== false && run.state_readings === 0;
-        const termText = term ? `for <strong>“${term}”</strong>` : 'for one representative term';
-        const staleText = trendsDown
-            ? ` The search-interest source did not return data for this reading${lastFetch ? ` (last successful fetch ${lastFetch})` : ''}, so the historical shape is the last one published, re-pinned to today’s value.`
-            : '';
-        el.innerHTML = `Only the most recent point is an actual index value. Earlier points trace Google Health
-            Trends search interest ${termText}, rescaled so the latest month equals today’s index and smoothed
-            over three months — see “Trend Chart” in the methodology.${staleText}`;
-    }
-
-    // --- Rankings Table ---
-    let currentPage = 1;
-    const itemsPerPage = 10;
-
-    function setSort(key, dir) {
-        APP_STATE.sortKey = key;
-        APP_STATE.sortDir = dir;
-        currentPage = 1;
-        document.querySelectorAll('th[data-sort]').forEach(th => {
-            const active = th.dataset.sort === key;
-            th.setAttribute('aria-sort', active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
-            const arrow = th.querySelector('.sort-arrow');
-            if (arrow) arrow.textContent = active ? (dir === 'asc' ? '↑' : '↓') : '↕';
-        });
-        updateRankingsTable();
-    }
-
-    function initRankings() {
-        // Column headers sort the table. Clicking the active column flips the
-        // direction; a new column starts most-stressed first (A-Z for names).
-        document.querySelectorAll('th[data-sort]').forEach(th => {
-            th.setAttribute('tabindex', '0');
-            th.setAttribute('role', 'button');
-            const activate = () => {
-                const key = th.dataset.sort;
-                let dir;
-                if (APP_STATE.sortKey === key) {
-                    dir = APP_STATE.sortDir === 'desc' ? 'asc' : 'desc';
-                } else {
-                    dir = key === 'name' ? 'asc' : 'desc';
-                }
-                setSort(key, dir);
-            };
-            th.addEventListener('click', activate);
-            th.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
-            });
-        });
-
-        els.prevBtn.addEventListener('click', () => {
-            if (currentPage > 1) {
-                currentPage--;
-                updateRankingsTable();
-            }
-        });
-
-        els.nextBtn.addEventListener('click', () => {
-            const max = Math.ceil(Object.keys(DASHBOARD_DATA.states).length / itemsPerPage);
-            if (currentPage < max) {
-                currentPage++;
-                updateRankingsTable();
-            }
-        });
-    }
-
-    function getValueBarWidth(value) {
-        // Scale value 0-200 to percentage width
-        return Math.min((value / 200) * 100, 100);
-    }
-
-    function renderValueCell(ind, indicator, sorted) {
-        const value = ind?.value;
-        const hasValue = typeof value === 'number' && isFinite(value);
-        const color = colorOrNoData(value, indicator);
-        const width = hasValue ? getValueBarWidth(value) : 0;
-        const tied = ind?.clamped ? ' title="At the index bound — tied with any other state at that bound"' : '';
-        return `<td class="value-cell${sorted ? ' sorted-col' : ''}" style="position:relative;"${tied}>
-            <div class="value-bar" style="width:${width}%; background:${color};"></div>
-            <span class="value-text">${formatValue(value)}${ind?.clamped ? '<span aria-hidden="true">*</span>' : ''}</span>
-        </td>`;
-    }
-
-    function updateRankingsTable() {
-        const sortKey = APP_STATE.sortKey;
-        const sortDir = APP_STATE.sortDir;
-        const searchTerm = (document.getElementById('rankings-search')?.value || '').toLowerCase().trim();
-
-        let states = Object.entries(DASHBOARD_DATA.states).map(([code, s]) => ({ ...s, code }));
-
-        // Filter by search
-        if (searchTerm) {
-            states = states.filter(s => s.name.toLowerCase().includes(searchTerm)
-                || (s.abbr || '').toLowerCase() === searchTerm);
-        }
-
-        const valueOf = s => {
-            const v = s[sortKey]?.value;
-            return (typeof v === 'number' && isFinite(v)) ? v : null;
-        };
-        states.sort((a, b) => {
-            if (sortKey === 'name') {
-                return sortDir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
-            }
-            const av = valueOf(a), bv = valueOf(b);
-            if (av === null && bv === null) return a.name.localeCompare(b.name);
-            if (av === null) return 1;   // missing readings sink to the bottom
-            if (bv === null) return -1;
-            if (av === bv) return a.name.localeCompare(b.name);
-            return sortDir === 'asc' ? av - bv : bv - av;
-        });
-
-        const totalStates = states.length;
-        const start = (currentPage - 1) * itemsPerPage;
-        const end = start + itemsPerPage;
-        const pageData = states.slice(start, end);
-
-        // The rank column is the state's published rank on the sorted
-        // indicator (1 = most stressed), not its row number: a search filter
-        // or an ascending sort must not renumber the states.
-        const rankKey = sortKey === 'name' ? APP_STATE.currentIndicator : sortKey;
-
-        els.rankingsBody.innerHTML = '';
-        if (pageData.length === 0) {
-            const tr = document.createElement('tr');
-            tr.className = 'rankings-empty';
-            tr.innerHTML = `<td colspan="6">No state matches “${searchTerm.replace(/</g, '&lt;')}”.</td>`;
-            els.rankingsBody.appendChild(tr);
-        }
-        pageData.forEach((s) => {
-            const tr = document.createElement('tr');
-            tr.dataset.state = s.code;
-            tr.setAttribute('tabindex', '0');
-            tr.setAttribute('title', `Open ${s.name}`);
-            const rank = s[rankKey]?.rank;
-            tr.innerHTML = `
-                <td><span class="rank-badge" title="Rank on ${(INDICATOR_META.find(i => i.key === rankKey) || {}).label || rankKey}">${rank || '–'}</span></td>
-                <td><strong>${s.name}</strong></td>
-                ${renderValueCell(s.financial_anxiety, 'financial_anxiety', sortKey === 'financial_anxiety')}
-                ${renderValueCell(s.food_insecurity, 'food_insecurity', sortKey === 'food_insecurity')}
-                ${renderValueCell(s.housing_stress, 'housing_stress', sortKey === 'housing_stress')}
-                ${renderValueCell(s.affordability, 'affordability', sortKey === 'affordability')}
-            `;
-            els.rankingsBody.appendChild(tr);
-        });
-
-        els.pageStart.textContent = totalStates > 0 ? start + 1 : 0;
-        els.pageEnd.textContent = Math.min(end, totalStates);
-        const totalEl = document.getElementById('page-total');
-        if (totalEl) totalEl.textContent = totalStates;
-
-        els.prevBtn.disabled = currentPage === 1;
-        els.nextBtn.disabled = end >= totalStates;
-    }
-
-
-    // --- Event Listeners Central ---
     function setupEventListeners() {
-        // Indicator Cards — sole map/chart selector (toggle removed)
-        els.indicatorCards.forEach(card => {
-            const select = () => {
-                // Active State
-                els.indicatorCards.forEach(c => {
-                    c.classList.remove('active');
-                    c.setAttribute('aria-pressed', 'false');
-                });
-                card.classList.add('active');
-                card.setAttribute('aria-pressed', 'true');
-
-                // Update State
-                APP_STATE.currentIndicator = card.dataset.indicator;
-
-                // Update View
-                updateMapView(APP_STATE.currentIndicator);
-                setSort(APP_STATE.currentIndicator, 'desc');
-                renderSparklines();
-
-                // Update Chart Select to match
-                els.chartIndicatorSelect.value = APP_STATE.currentIndicator;
-                updateChart();
-
-                // Keep the open state panel's share text on the live indicator
-                if (APP_STATE.currentState) updateShareLinks(APP_STATE.currentState);
-            };
-            card.addEventListener('click', select);
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
-            });
-        });
-
-        // Rankings rows open the state panel
-        if (els.rankingsBody) {
-            const rowState = e => e.target.closest('tr[data-state]')?.dataset.state;
-            els.rankingsBody.addEventListener('click', (e) => {
-                const code = rowState(e);
-                if (code) openStatePanel(code);
-            });
-            els.rankingsBody.addEventListener('keydown', (e) => {
-                if (e.key !== 'Enter' && e.key !== ' ') return;
-                const code = rowState(e);
-                if (code) { e.preventDefault(); openStatePanel(code); }
-            });
-        }
-
-        // Panel
-        els.panelClose.addEventListener('click', closePanel);
-        els.panelOverlay.addEventListener('click', closePanel);
-
-        // Chart Controls
-        els.chartIndicatorSelect.addEventListener('change', updateChart);
-        els.chartPeriodSelect.addEventListener('change', updateChart);
-
-        // Rankings Search
-        const searchInput = document.getElementById('rankings-search');
-        if (searchInput) {
-            searchInput.addEventListener('input', () => {
-                currentPage = 1;
-                updateRankingsTable();
-            });
-        }
-
         // Tools (with null checks for optional elements)
         // Download CSV
         if (els.downloadCsv) {
@@ -1742,14 +932,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
-        // Escape closes whichever layer is open
         document.addEventListener('keydown', (e) => {
-            if (e.key !== 'Escape') return;
-            if (els.embedModal && els.embedModal.classList.contains('open')) {
-                closeEmbedModal();
-            } else if (els.statePanel && els.statePanel.classList.contains('open')) {
-                closePanel();
-            }
+            if (e.key === 'Escape' && els.embedModal && els.embedModal.classList.contains('open')) closeEmbedModal();
         });
     }
 

@@ -26,8 +26,6 @@
 
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <!-- Performance: Preconnect to external domains -->
-
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.finmango.org/">
@@ -88,1082 +86,12 @@
     gtag('js', new Date());
     gtag('config', 'G-DW5HBYS9JW');
   </script>
-
-  <script>try{if(localStorage.getItem('fm-bb-bar-v2')==='dismissed')document.documentElement.classList.add('notes-dismissed')}catch(e){}</script>
-  <style>
-
-    :root {
-      /* Height of the announcement strip above the nav (see .notes-bar) */
-      --bar-h: 36px;
-      /* Palette — the whole page runs on these five */
-      /* Two accents, not one, split by ROLE:
-           --orange      display type and graphics — headline ems, big stat
-                         numbers, rules, dots, SVG strokes. At 30px/900 and up
-                         its 2.7:1 on paper is a deliberate brand deviation.
-           --orange-ink  everything at interface scale — button and pill
-                         fills carrying white text, badges, captions, link
-                         hovers, the focus ring. Clears AA on both counts
-                         (4.95:1 as text on paper, 5.18:1 under white).
-         Keeping these separate is what lets the brand orange stay bright
-         without the small type inheriting an unreadable 2.7:1. */
-      /* Derived ink opacities. dim and faint were .62/.58 — 4% apart, so two
-         tokens rendered as one grey. dim now carries body copy at 7.5:1 and
-         faint stays the label tier at 4.8:1, a gap you can actually see. */
-      /* Derived paper opacities (for ink sections) */
-      /* Type */
-      /* Layout */
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.5;
-      font-size: 17px;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    /* --orange-ink was tuned for paper; on the ink ground it is ~2.4:1 and
-       the ring all but disappears on the barometer tiles and footer links.
-       Display orange clears 6:1 there. */
-    .on-ink :focus-visible { outline-color: var(--orange); }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      z-index: 2000;
-      padding: .8rem 1.4rem;
-      background: var(--ink);
-      color: var(--paper);
-      font-weight: 600;
-      font-size: 1.02rem;
-      text-decoration: none; --accent-text: #FF9000;
-    }
-    .skip-link:focus { left: 0; }
-    /* The announcement strip sits above the nav, so the nav starts below it
-       and slides up when the strip tucks away. */
-    nav#nav { top: var(--bar-h); }
-    nav#nav.scrolled { top: 0; }
-    nav.scrolled .nav-container { padding: .9rem var(--gutter); }
-
-    /* Announcement strip above the nav: one quiet line pointing at
-       Barrier Breakers, with a close mark. Its markup lives just AFTER the
-       chrome:nav markers, not inside them, so tools/stamp_chrome.py does not
-       remove it when the shared nav is re-stamped. It is fixed to the top,
-       the nav offsets by one number (--bar-h), it tucks away once the reader
-       starts scrolling, and it stays hidden on later visits once dismissed
-       (the html.notes-dismissed class is set from localStorage before paint). */
-    .notes-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1049;
-      display: block;
-      height: var(--bar-h);
-      overflow: hidden;
-      background: linear-gradient(rgba(255, 144, 0, .06), rgba(255, 144, 0, .06)), #FFFFFF;
-      border-bottom: 1px solid rgba(255, 144, 0, .12);
-      color: var(--ink-dim);
-      font-size: 1rem;
-      line-height: 1;
-      transition: height .3s ease, border-color .3s ease;
-    }
-    nav.scrolled ~ .notes-bar,
-    html.notes-dismissed .notes-bar { height: 0; border-bottom-color: transparent; }
-    html.notes-dismissed .notes-bar { border-bottom-width: 0; }
-    html.notes-dismissed { --bar-h: 0px; }
-    .notes-bar-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 3rem 0 var(--gutter);
-      height: var(--bar-h);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .5rem;
-      white-space: nowrap;
-      color: inherit;
-      text-decoration: none;
-    }
-    .notes-bar-inner:hover { color: var(--ink); }
-    .notes-bar-inner:focus-visible { outline: 2px solid var(--orange-ink); outline-offset: -2px; }
-    .notes-bar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-right: .55rem; flex: none; }
-    .notes-bar-text { overflow: hidden; text-overflow: ellipsis; }
-    .notes-bar-text strong { color: var(--ink); font-weight: 600; }
-    .notes-bar-cta { color: var(--orange-ink); font-weight: 500; }
-    .notes-bar-x {
-      position: absolute;
-      top: 0;
-      right: calc(var(--gutter) - .5rem);
-      width: 2rem;
-      height: var(--bar-h);
-      border: 0;
-      background: none;
-      color: var(--ink-faint);
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-      transition: color .2s ease;
-    }
-    .notes-bar-x:hover { color: var(--ink); }
-    .notes-bar-x:focus-visible { outline: 2px solid var(--orange-ink); outline-offset: -2px; }
-    /* Nav dropdowns open centred under their trigger, so each fits at every
-       desktop width; the active section's trigger and the current page's
-       entry carry the marker */
-    .dropdown-trigger[aria-current="page"]::after { width: 100%; }
-    .nav-right .dropdown-content { left: 50%; right: auto; transform: translate(-50%, 8px); }
-    .nav-right .dropdown:hover .dropdown-content, .nav-right .dropdown:focus-within .dropdown-content { transform: translate(-50%, 0); }
-    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--accent-text); }
-    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--accent-text); }
-
-    /* ----------------------------------------------------------
-       HERO — billboard with a photograph.
-       The claim on the left, the people it is for on the right. The photo
-       takes the same frame as the "From the field" cards further down, so
-       the opening and that section read as one family. The barometer stays
-       in its own section below, where its caveats can travel with it.
-       ---------------------------------------------------------- */
-    .hero {
-      background: var(--paper);
-      padding: calc(7.25rem + var(--bar-h)) 2rem 0;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden; --accent-text: #000;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-bg::before {
-      content: '';
-      position: absolute;
-      top: 18%;
-      left: -10%;
-      width: 46vw;
-      height: 46vw;
-      background: radial-gradient(circle, rgba(255, 144, 0, .13) 0%, transparent 62%);
-    }
-
-    .hero-container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: var(--hero-max);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 2.75rem;
-      padding-top: 1.5rem;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .hb-status {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink-faint);
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-    }
-    .hb-pulse {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--orange);
-    }
-
-    /* Copy | photo. The copy column is the wider one so the headline can set
-       in three lines at its full size; the photo column still lands near
-       600px at desktop. */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      gap: 2.5rem 5rem;
-      align-items: center;
-    }
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-      min-width: 0;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.6rem, 4.9vw, 5.1rem);
-      font-weight: 900;
-      line-height: .98;
-      letter-spacing: -.042em;
-    }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent-text);
-      position: relative;
-      display: inline-block;
-      white-space: nowrap;
-    }
-    /* hand-drawn underline replaces the heavy text-decoration slab */
-    .hero h1 em svg.hand-stroke {
-      position: absolute;
-      left: -1%;
-      bottom: -.08em;
-      width: 102%;
-      height: .14em;
-      pointer-events: none;
-    }
-    .hero h1 em svg.hand-stroke path {
-      stroke: var(--orange);
-      stroke-width: 5;
-      stroke-linecap: round;
-      fill: none;
-      opacity: .5;
-      stroke-dasharray: 1000;
-      stroke-dashoffset: 1000;
-      animation: draw-stroke 1.2s cubic-bezier(.16, 1, .3, 1) .9s forwards;
-    }
-    @keyframes draw-stroke { to { stroke-dashoffset: 0; } }
-
-    .hb-sub {
-      font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-      font-weight: 400;
-      line-height: 1.5;
-      color: var(--ink-dim);
-      max-width: 44ch;
-      letter-spacing: -.015em;
-    }
-
-    .hb-cta-row { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; justify-content: flex-start; }
-
-    .hb-stats {
-      display: flex;
-      gap: 3.25rem;
-      align-items: flex-end;
-      padding-top: 1.6rem;
-      border-top: 1px solid var(--ink-line-soft);
-    }
-    .hb-stat { display: flex; flex-direction: column; gap: .4rem; }
-    .hb-stat-num {
-      font-size: clamp(2rem, 3vw, 2.7rem);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: .95;
-    }
-    .hb-stat-num em { font-style: normal; color: var(--accent-text); }
-    .hb-stat-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink-faint);
-    }
-
-    /* The photograph — same frame as .moment, a hair of tilt, straightens on
-       hover like the field cards do. */
-    .hero-photo {
-      margin: 0;
-      min-width: 0;
-      border: 1px solid var(--ink-line);
-      background: var(--paper);
-      padding: .6rem;
-      --rot: -.8deg;
-      transform: rotate(var(--rot));
-      transition: transform .5s cubic-bezier(.16, 1, .3, 1), border-color .25s ease; --accent-text: #000;
-    }
-    .hero-photo:hover { --rot: 0deg; border-color: var(--orange-ink); }
-    .hero-photo-frame { overflow: hidden; }
-    .hero-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 4;
-      object-fit: cover;
-      object-position: 50% 42%;
-      animation: photo-settle 1.8s cubic-bezier(.16, 1, .3, 1) both;
-    }
-    @keyframes photo-settle { from { transform: scale(1.05); } to { transform: none; } }
-
-    /* Entry motion — copy rises in beats, photo settles with the second.
-       prefers-reduced-motion collapses it through the global rule above. */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: hero-rise .9s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-    .reveal.r1 { animation-delay: .05s; }
-    .reveal.r2 { animation-delay: .2s; }
-    .reveal.r3 { animation-delay: .34s; }
-    .reveal.r4 { animation-delay: .46s; }
-    @keyframes hero-rise { to { opacity: 1; transform: none; } }
-    /* Trust strip — quiet, folded into the hero's bottom edge */
-    .hero-trust {
-      position: relative;
-      z-index: 1;
-      max-width: var(--hero-max);
-      margin: 1.6rem auto 0;
-      width: 100%;
-      padding: 1.6rem 0 1.9rem;
-      border-top: 1px solid var(--ink-line-soft);
-      display: flex;
-      align-items: center;
-      gap: 3rem;
-    }
-    .hero-trust-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink-faint);
-      flex-shrink: 0;
-    }
-    .hero-trust-logos {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem 2.5rem;
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-    /* Logo strips have to be normalised by optical weight, never by a shared
-       box. A single max-height/max-width pair sized these five by whichever
-       edge happened to bind first, and because their ink sits in frames of
-       very different proportion the result was Google legible at 120px while
-       SEED and RAZ shrank to smudges. Measured ink box inside each file:
-         google1   499x84  of 500x89   (5.9:1 wordmark, no padding)
-         seed      252x247 of 500x281  (1.0:1 mark, 50% baked-in side padding)
-         iprofile  497x130 of 500x135  (3.8:1)
-         raz       489x218 of 500x281  (2.2:1, vertical padding)
-         financial 493x155 of 500x162  (3.2:1)
-       So each gets its own frame height, back-solved so the *ink* lands on a
-       common optical cap-height — wide wordmarks sit shorter than square
-       marks at equal visual weight, which is how the eye reads them as one
-       row. --h is the frame; the comment on each rule is the ink it yields. */
-    .hero-trust img {
-      --h: 28px;             /* default for any logo not tuned below */
-      height: var(--h);
-      width: auto;
-      max-width: none;
-      object-fit: contain;
-      filter: grayscale(1);
-      mix-blend-mode: multiply;
-      opacity: .85;
-      transition: opacity .25s ease, filter .25s ease;
-    }
-    .hero-trust img[src*="google1"]   { --h: 21px; }  /* ink 20px */
-    .hero-trust img[src*="seed"]      { --h: 43px; }  /* ink 38px */
-    .hero-trust img[src*="iprofile"]  { --h: 27px; }  /* ink 26px */
-    .hero-trust img[src*="raz"]       { --h: 39px; filter: grayscale(1) brightness(.72) contrast(1.25); }  /* ink 30px; source art is pale grey, pull it to the others' weight */
-    .hero-trust img[src*="financial"] { --h: 27px; }  /* ink 26px */
-    .hero-trust img:hover, .hero-trust img[src*="raz"]:hover { opacity: 1; filter: grayscale(0) contrast(1); }
-    .trust-break { display: none; }
-
-    /* ----------------------------------------------------------
-       BAROMETER — the instrument. Signature section.
-       Ink ground, orange as data accent, mono readouts.
-       ---------------------------------------------------------- */
-    .barometer-section {
-      background: var(--ink);
-      color: var(--paper);
-      padding: 7rem var(--gutter) 7.5rem;
-      position: relative;
-      overflow: hidden; --accent-text: #FF9000;
-    }
-    .barometer-container { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
-
-    .barometer-head {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 3rem;
-      margin-bottom: 3.5rem;
-    }
-    .barometer-head-left { display: flex; flex-direction: column; gap: 1.5rem; }
-    /* "The crisis isn't coming. It's here." reads as one sentence, so it gets
-       one line. The old max-width: 16ch broke it mid-sentence at every desktop
-       width even though the column had room. The headline sits in the 1fr
-       column of .barometer-head, which is (viewport - 384px) wide until the
-       container caps out, and the sentence needs ~12.95x its own font-size to
-       set on one line — so size it off that column and it fits from the 968px
-       breakpoint up, reaching the full 4rem at ~1245px and holding there. */
-    .barometer-headline {
-      font-size: clamp(2.2rem, calc((100vw - 400px) / 13.2), 4rem);
-      font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -.04em;
-      max-width: none;
-    }
-    .barometer-headline em { font-style: normal; color: var(--accent-text); }
-    .barometer-subline {
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      font-weight: 400;
-      line-height: 1.55;
-      color: var(--paper-dim);
-      max-width: 52ch;
-      letter-spacing: -.01em;
-    }
-    .barometer-subline .stat-num {
-      font-weight: 600;
-      color: var(--paper);
-    }
-    .barometer-subline .stat-change-pill {
-      font-size: .72em;
-      font-weight: 600;
-      padding: .25em .65em;
-      border: 1px solid var(--paper-line);
-      white-space: nowrap;
-      display: inline-block;
-      vertical-align: middle;
-      color: var(--paper-dim);
-    }
-    .barometer-subline .stat-change-pill.up { color: var(--signal-bad); border-color: rgba(248, 113, 113, .3); }
-    .barometer-subline .stat-change-pill.down { color: var(--signal-good); border-color: rgba(52, 211, 153, .3); }
-    .barometer-method-link { color: var(--paper); text-decoration: underline; text-underline-offset: .22em; text-decoration-color: var(--orange); white-space: nowrap; }
-    .barometer-method-link:hover { color: var(--accent-text); }
-
-    .barometer-explore-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      color: var(--paper);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.02rem;
-      padding: .95rem 1.4rem;
-      border: 1px solid var(--paper-line);
-      transition: border-color .25s ease;
-      white-space: nowrap;
-    }
-    .barometer-explore-link:hover { border-color: var(--paper); }
-    .barometer-explore-link svg { width: 13px; height: 13px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-    .barometer-explore-link:hover svg { transform: translateX(3px); }
-
-    .barometer-live {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--paper-faint);
-    }
-
-    /* Instrument grid: map | readouts */
-    .barometer-instrument {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      border: 1px solid var(--paper-line);
-    }
-    .barometer-map-wrapper {
-      padding: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-right: 1px solid var(--paper-line);
-      min-height: 320px;
-    }
-    #home-barometer-map { width: 100%; height: auto; max-height: 320px; }
-    #home-barometer-map path {
-      stroke: rgba(0, 0, 0, .7);
-      stroke-width: .75;
-      transition: filter .2s ease;
-    }
-    #home-barometer-map path:hover { filter: brightness(1.25); cursor: pointer; }
-
-    .barometer-indicators { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-    .barometer-indicator {
-      padding: 1.75rem;
-      cursor: pointer;
-      border-left: 2px solid transparent;
-      transition: background .2s ease, border-color .2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: .5rem;
-      justify-content: center;
-    }
-    .barometer-indicator:nth-child(1), .barometer-indicator:nth-child(2) { border-bottom: 1px solid var(--paper-line); }
-    .barometer-indicator:nth-child(1), .barometer-indicator:nth-child(3) { box-shadow: inset -1px 0 0 var(--paper-line); }
-    .barometer-indicator:hover { background: rgba(255, 255, 255, .04); }
-    .barometer-indicator.active {
-      background: rgba(255, 144, 0, .08);
-      border-left-color: var(--orange);
-    }
-    .barometer-indicator-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--paper-faint);
-    }
-    .barometer-indicator.active .barometer-indicator-label { color: var(--accent-text); }
-    .barometer-indicator-value {
-      font-size: clamp(2rem, 3vw, 2.75rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.03em;
-    }
-    .barometer-indicator-change {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--paper-faint);
-    }
-    .barometer-indicator-change.up { color: var(--signal-bad); }
-    .barometer-indicator-change.down { color: var(--signal-good); }
-    /* No change series, and no measurable change, are both distinct from a
-       rise. `null >= 0` is true, so these previously rendered in the rising
-       stress colour while the text read "--". */
-    .barometer-indicator-change.flat,
-    .barometer-indicator-change.none { color: var(--paper-faint); }
-
-    .barometer-legend {
-      display: flex;
-      justify-content: flex-start;
-      gap: 1.75rem;
-      margin-top: 1.25rem;
-      font-size: 0.95rem;
-      color: var(--paper-faint);
-      flex-wrap: wrap;
-    }
-    .barometer-legend-item { display: flex; align-items: center; gap: .45rem; }
-    .barometer-legend-color { width: 14px; height: 6px; }
-    /* Choropleth ramp. The old bands were #10B981 / #F59E0B / #F97316 /
-       #EF4444 — three adjacent oranges whose adjacent contrast ratios were
-       1.18, 1.31 and 1.34:1, i.e. indistinguishable, so the map read as one
-       flat orange blob and the brand orange doubled as a data value. These
-       four step monotonically in hue and carry 2.00 / 1.82 / 2.13:1 between
-       neighbours, each at 4:1 or better against the ink ground. Keep in sync
-       with getColor() in the barometer script below. */
-    .barometer-legend-color.low { background: #14B8A6; }
-    .barometer-legend-color.moderate { background: #FDE68A; }
-    .barometer-legend-color.elevated { background: #FB923C; }
-    .barometer-legend-color.high { background: #DC2626; }
-
-    /* Problem stats — ruled columns, not boxes */
-
-    .problem-bridge {
-      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-      font-weight: 400;
-      line-height: 1.55;
-      letter-spacing: -.015em;
-      margin-top: 4.5rem;
-      max-width: 56ch;
-      color: var(--paper-dim);
-    }
-
-    /* ----------------------------------------------------------
-       SOLUTION — three ruled columns on paper
-       ---------------------------------------------------------- */
-    .solution { padding: 7.5rem var(--gutter); background: var(--paper); --accent-text: #000; }
-    .solution-container { max-width: var(--max-width); margin: 0 auto; }
-    .solution-head { margin-bottom: 4rem; display: flex; flex-direction: column; gap: 1.25rem; }
-    .solution h2 {
-      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.04em;
-      max-width: 18ch;
-    }
-    .solution h2 em { font-style: normal; color: var(--accent-text); }
-
-    .solution-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--ink-line-soft);
-    }
-    .solution-card {
-      padding: 3rem 2.5rem 3rem 0;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .solution-card + .solution-card { padding-left: 2.5rem; border-left: 1px solid var(--ink-line-soft); }
-    .solution-card::before {
-      content: '';
-      position: absolute;
-      top: -1px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--orange);
-      transition: width .4s cubic-bezier(.16, 1, .3, 1);
-    }
-    .solution-card:hover::before { width: calc(100% - 2.5rem); }
-    .solution-card + .solution-card:hover::before { left: 2.5rem; }
-
-    /* 68px was too small for 1–1.5px linework to resolve — the drawings read
-       as texture rather than illustration. 96px lets them actually be seen. */
-    .solution-icon {
-      width: 96px; height: 96px;
-      margin-bottom: 1.5rem;
-      transition: transform .35s cubic-bezier(.16, 1, .3, 1);
-    }
-    .solution-icon svg { width: 100%; height: 100%; }
-    .solution-card:hover .solution-icon { transform: translateY(-3px); }
-
-    @keyframes drawLine { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
-    @keyframes pulsePoint { 0%, 100% { r: 3; opacity: .8; } 50% { r: 4.5; opacity: 1; } }
-    @keyframes floatUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes spinGlobe { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -60; } }
-    @keyframes tiltTassel { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(4deg); } 75% { transform: rotate(-3deg); } }
-    .solution-icon .draw-in { stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawLine 1.5s cubic-bezier(.16, 1, .3, 1) forwards; }
-    .solution-icon .draw-in-delay-1 { stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawLine 1.5s cubic-bezier(.16, 1, .3, 1) .2s forwards; }
-    .solution-icon .draw-in-delay-2 { stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawLine 1.5s cubic-bezier(.16, 1, .3, 1) .4s forwards; }
-    /* The draw-in on load is the flourish; four further loops running forever
-       in three 96px icons was just motion. They now animate on hover only, so
-       the section is still at rest when you are reading it. */
-    .solution-icon .globe-line { stroke-dasharray: 8 4; }
-    .solution-icon .tassel { transform-origin: 50px 28px; }
-    .solution-card:hover .solution-icon .pulse-dot { animation: pulsePoint 2.5s ease infinite; }
-    .solution-card:hover .solution-icon .float-element { animation: floatUp 3s ease infinite; }
-    .solution-card:hover .solution-icon .globe-line { animation: spinGlobe 6s linear infinite; }
-    .solution-card:hover .solution-icon .tassel { animation: tiltTassel 3s ease infinite; }
-
-    /* "Prove / Equip / Push" is the idea that makes this section more than
-       three links, so it stops being smaller and lighter than the body copy
-       underneath it. */
-    .solution-num {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--orange-ink);
-      margin-bottom: .6rem;
-    }
-    .solution-title {
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: -.03em;
-      margin-bottom: .9rem;
-    }
-    .solution-text {
-      color: var(--ink-dim);
-      line-height: 1.6;
-      font-size: .98rem;
-      font-weight: 400;
-      margin-bottom: 1.75rem;
-      letter-spacing: -.005em;
-    }
-    .solution-link {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.02rem;
-      transition: color .2s ease;
-      align-self: flex-start;
-    }
-    .solution-link svg { width: 13px; height: 13px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-    .solution-link:hover { color: var(--orange-ink); }
-    .solution-link:hover svg { transform: translateX(3px); }
-
-    /* ----------------------------------------------------------
-       FROM THE FIELD — photo plates; tilted, hairline-framed,
-       mono captions. Echoes the ambassador-page collage.
-       ---------------------------------------------------------- */
-    .moments { padding: 0 var(--gutter) 7.5rem; background: var(--paper); --accent-text: #000; }
-    .moments-container { max-width: var(--max-width); margin: 0 auto; }
-    .moments-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-bottom: 3rem;
-    }
-    .moments-head-text { display: flex; flex-direction: column; gap: 1.1rem; align-items: flex-start; }
-    .moments-head h2 {
-      font-size: clamp(1.7rem, 2.6vw, 2.4rem);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1;
-      text-wrap: balance;
-    }
-    .moments-head h2 em { font-style: normal; color: var(--accent-text); }
-    .moments-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.02rem;
-      white-space: nowrap;
-      padding-bottom: .35rem;
-      transition: color .2s ease;
-    }
-    .moments-link svg { width: 13px; height: 13px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-    .moments-link:hover { color: var(--orange-ink); }
-    .moments-link:hover svg { transform: translateX(3px); }
-
-    .moments-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      align-items: start;
-    }
-    .moment {
-      margin: 0;
-      border: 1px solid var(--ink-line);
-      background: var(--paper);
-      padding: .6rem .6rem 0;
-      transition: transform .35s cubic-bezier(.16, 1, .3, 1), border-color .25s ease; --accent-text: #000;
-    }
-    .moment { --lift: 0px; transform: translateY(var(--lift)); }
-    .moment:hover { --lift: -6px; border-color: var(--orange-ink); }
-    .moment img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      display: block;
-    }
-    .moment figcaption {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink-faint);
-      padding: .7rem .1rem .75rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .moment figcaption em { font-style: normal; color: var(--orange-ink); }
-
-    /* ----------------------------------------------------------
-       FEATURED RESEARCH — editorial plate
-       ---------------------------------------------------------- */
-    .featured { padding: 0 var(--gutter) 7.5rem; background: var(--paper); --accent-text: #000; }
-    .featured-container { max-width: var(--max-width); margin: 0 auto; }
-    /* The card sits between two paper sections and above the ink CTA, so it
-       earns attention with an orange masthead rule rather than by going dark
-       (which would merge into the coda below it). */
-    .featured-card {
-      border: 1px solid var(--ink-line);
-      border-top: 4px solid var(--orange);
-      display: grid;
-      grid-template-columns: 1fr .58fr;
-      align-items: stretch;
-      overflow: hidden;
-    }
-    .featured-content {
-      padding: 3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.35rem;
-      order: 1;
-    }
-    .featured-content h2 {
-      font-size: clamp(1.7rem, 2.8vw, 2.5rem);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1;
-      max-width: 18ch;
-      text-wrap: balance;
-    }
-    /* Credential reads as a stamp, not a grey mono footnote */
-    .featured-badge {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--orange-ink);
-      border: 1px solid rgba(194, 65, 12, .35);
-      padding: .4rem .7rem;
-      background: rgba(194, 65, 12, .05);
-    }
-    .featured-text {
-      color: var(--ink-dim);
-      line-height: 1.6;
-      font-size: 1rem;
-      font-weight: 400;
-      max-width: 58ch;
-      letter-spacing: -.005em;
-    }
-    /* Stat rail as ruled cells — same instrument language as the barometer */
-
-    /* Credential panel — the co-brand lockup plus the journals it ran in */
-    .featured-aside {
-      order: 2;
-      border-left: 1px solid var(--ink-line);
-      background: rgba(255, 144, 0, .045);
-      padding: 3rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2.25rem;
-    }
-    /* The source file is a 1080² white plate with the lockup floating in the
-       middle — measured bounding box x 192-879, y 480-604. object-fit:cover
-       only crops the vertical margin, so the horizontal 36% stayed as baked-in
-       padding and the mark rendered far smaller than its panel. Instead: give
-       the window the lockup's own 688:125 proportions and offset the image so
-       the mark alone fills it. All values derive from that box, so they hold at
-       any width:
-         width       1080/688 = 156.977%
-         margin-left  -192/688 = -27.907%
-         margin-top   -480/688 = -69.767%
-       Percentage margins resolve against the container's width, which is what
-       makes the crop scale rather than drift.
-       340px cap is the resolution ceiling, not a taste call: the mark is 688px
-       natively, so beyond ~344 CSS px it upscales and softens on 2x screens. */
-    .featured-lockup {
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-      aspect-ratio: 688 / 125;
-      overflow: hidden;
-    }
-    .featured-lockup img {
-      display: block;
-      width: 156.977%;
-      max-width: none;
-      /* height:auto is load-bearing — the img carries height="1080", a
-         presentational hint that outranks the computed height without it. */
-      height: auto;
-      margin: -69.767% 0 0 -27.907%;
-      mix-blend-mode: multiply;
-    }
-    .featured-journals { display: flex; flex-direction: column; gap: .9rem; }
-    .featured-journals-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink-faint);
-      padding-bottom: .75rem;
-      border-bottom: 1px solid var(--ink-line);
-    }
-    .featured-journal { display: flex; flex-direction: column; gap: .15rem; }
-    .featured-journal-name {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -.02em;
-      line-height: 1.25;
-    }
-    .featured-journal-note {
-      font-size: 0.95rem;
-      color: var(--ink-faint);
-    }
-    .featured-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.02rem;
-      transition: color .2s ease;
-      align-self: flex-start;
-    }
-    .featured-link svg { width: 13px; height: 13px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-    .featured-link:hover { color: var(--orange-ink); }
-    .featured-link:hover svg { transform: translateX(3px); }
-    /* max-width in ch resolved against the inherited 17px body size, not the
-       2rem headline, so the column came out ~320px and the headline broke to
-       three lines with half the band empty. rem instead. */
-    .footer-newsletter-text { max-width: 34rem; flex: 1 1 30rem; }
-    .footer-newsletter p a {
-      color: var(--paper);
-      text-decoration: none;
-      border-bottom: 1px solid var(--paper-line);
-      transition: color .2s ease, border-color .2s ease;
-    }
-    .footer-newsletter p a:hover { color: var(--accent-text); border-bottom-color: var(--orange); }
-    .footer-cta-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: flex-end; }
-
-    @media (max-width: 968px) {
-
-      .notes-bar { font-size: 1rem; }
-      .notes-bar-inner { justify-content: flex-start; padding-right: 2.6rem; }
-      .notes-bar-x { right: calc(var(--gutter) - .6rem); }
-      .notes-bar-desc { display: none; }
-
-      .hero { padding: calc(6rem + var(--bar-h)) var(--gutter) 0; min-height: auto; }
-      .hero-bg::before {
-        top: 4%;
-        left: -35%;
-        width: 110vw;
-        height: 110vw;
-        background: radial-gradient(circle, rgba(255, 144, 0, .10) 0%, transparent 60%);
-      }
-      .hero-container { gap: 1.75rem; padding-top: 0; }
-      .hero-top { flex-wrap: wrap; gap: .5rem 1rem; }
-      .hero-top .eyebrow { font-size: 0.95rem; }
-      /* Photo directly under the headline on phones: the copy wrapper
-         dissolves so its children can be ordered around the figure. */
-      .hero-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-      .hero-copy { display: contents; }
-      .hero h1 { order: 1; font-size: clamp(2rem, 9.5vw, 3.2rem); line-height: .98; letter-spacing: -.042em; }
-      .hero-photo { order: 4; --rot: 0deg; margin: .25rem 0; }
-      .hero-photo img { aspect-ratio: 4 / 3; }
-      .hb-sub { order: 2; }
-      .hb-cta-row { order: 3; justify-content: flex-start; width: 100%; gap: .75rem; }
-      /* On phones the two readouts become ruled cells split by a hairline,
-         the same instrument language as the barometer readouts and the
-         research stat rail. Left-aligned like everything above them. */
-      /* Two columns, numbers on one baseline: top-align the columns (the base
-         rule bottom-aligns, which drops the shorter stat) and keep each label
-         to a single line by hiding the label's long tail on phones. */
-      .hb-stats { order: 5; align-self: stretch; align-items: flex-start; justify-content: flex-start; gap: 0; flex-wrap: nowrap; padding-top: 0; border-bottom: 1px solid var(--ink-line-soft); }
-      .hb-stat { flex: 1; min-width: 0; align-items: flex-start; text-align: left; padding: 1.1rem 0; }
-      .hb-stat-label { font-size: 0.95rem; letter-spacing: .1em; }
-      .hb-stat + .hb-stat { border-left: 1px solid var(--ink-line-soft); padding-left: 1.25rem; }
-      /* The partners strip drops its own rule (the stat cells carry one) and
-         lays the five marks in a single row that swipes sideways, fading at
-         the right edge, instead of wrapping into ragged rows. */
-      .hero-trust { flex-direction: column; align-items: flex-start; text-align: left; gap: .9rem; margin-top: 1.35rem; padding: 0 0 2.25rem; border-top: 0; }
-      .hero-trust-logos {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        gap: 2.25rem;
-        overflow-x: auto;
-        padding: .15rem 0 .35rem;
-        scrollbar-width: none;
-        -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
-        mask-image: linear-gradient(90deg, #000 82%, transparent);
-      }
-      .hero-trust-logos::-webkit-scrollbar { display: none; }
-      .trust-break { display: none; }
-      /* Same optical ratios, scaled to ~0.72 of desktop. */
-      .hero-trust img { flex: 0 0 auto; }
-      .hero-trust img[src*="google1"]   { --h: 16px; }
-      .hero-trust img[src*="seed"]      { --h: 32px; }
-      .hero-trust img[src*="iprofile"]  { --h: 20px; }
-      .hero-trust img[src*="raz"]       { --h: 29px; }
-      .hero-trust img[src*="financial"] { --h: 20px; }
-
-      .barometer-section { padding: 4.5rem var(--gutter) 5rem; }
-      .barometer-head { grid-template-columns: 1fr; gap: 1.75rem; margin-bottom: 2.5rem; }
-      /* Size the headline off the viewport so "The crisis isn't coming. It's
-         here." stays on a single line down to ~300px instead of breaking
-         mid-sentence. No nowrap: if the webfont falls back to wider metrics
-         it wraps rather than overflowing the section. */
-      .barometer-headline { font-size: min(2.2rem, 5.85vw); max-width: none; letter-spacing: -.045em; }
-      .barometer-instrument { grid-template-columns: 1fr; }
-      .barometer-map-wrapper { border-right: none; border-bottom: 1px solid var(--paper-line); min-height: 240px; padding: 1.75rem; }
-      .barometer-indicator { padding: 1.35rem 1.5rem; }
-
-      /* Legend on one row: shrink the type and swatches, let the four items
-         span the width. Still allowed to wrap as a fallback on tiny screens. */
-      .barometer-legend {
-        justify-content: space-between;
-        gap: .4rem .5rem;
-        letter-spacing: .04em;
-        margin-top: 1rem;
-      }
-      .barometer-legend-item { gap: .3rem; white-space: nowrap; }
-      .barometer-legend-color { width: 10px; height: 5px; flex: none; }
-
-      /* Stats: number beside the copy instead of stacked above it — same
-         content, roughly half the height. */
-
-      .problem-bridge { margin-top: 2.75rem; }
-
-      /* Solution: icon rail on the left, copy on the right — turns three
-         tall stacked blocks into three compact rows. */
-      .solution { padding: 5rem var(--gutter); }
-      .solution-head { margin-bottom: 2.5rem; }
-      .solution-grid { grid-template-columns: 1fr; }
-      .solution-card {
-        display: grid;
-        grid-template-columns: 56px 1fr;
-        column-gap: 1.1rem;
-        row-gap: .1rem;
-        align-items: start;
-        padding: 1.5rem 0;
-        border-bottom: 1px solid var(--ink-line-soft);
-      }
-      .solution-card + .solution-card { padding-left: 0; border-left: none; }
-      .solution-card:last-child { border-bottom: none; }
-      .solution-card:hover::before, .solution-card + .solution-card:hover::before { width: 100%; left: 0; }
-      /* Icon pairs with the label/title on the first two rows; the body copy
-         then runs full-bleed so it doesn't pick the lines back up. */
-      .solution-icon { grid-row: 1 / span 2; width: 56px; height: 56px; margin-bottom: 0; }
-      .solution-num { grid-column: 2; margin-bottom: .15rem; }
-      .solution-title { grid-column: 2; font-size: 1.3rem; margin-bottom: 0; }
-      .solution-text { grid-column: 1 / -1; font-size: 1.02rem; line-height: 1.5; margin: .75rem 0 .65rem; }
-      .solution-link { grid-column: 1 / -1; margin-top: 0; font-size: 1rem; }
-
-      .moments { padding: 0 var(--gutter) 5rem; }
-      .moments-head { flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-bottom: 2rem; }
-      /* Three full-width 3:2 plates is a lot of scroll for photography that
-         is setting mood, not carrying information. Flatten the tilt (1px
-         hairlines antialias to fuzz at an angle on a phone) and let the last
-         two share a row under a full-width first. */
-      .moments-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-      .moment-1 { grid-column: 1 / -1; }
-
-      /* Single column, credential panel on top as a compact masthead band so
-         the Google Health lockup is the first thing read. */
-      .featured { padding: 0 var(--gutter) 5rem; }
-      .featured-card { grid-template-columns: 1fr; }
-      .featured-aside {
-        order: 0;
-        border-left: none;
-        border-bottom: 1px solid var(--ink-line);
-        padding: 1.75rem;
-        gap: 1.35rem;
-      }
-      /* Left-aligned in the band; the 340px cap carries over, and on narrow
-         phones the panel itself constrains it to a full-width fit. */
-      .featured-lockup { margin: 0; }
-      .featured-journals { gap: .7rem; }
-      .featured-journals-label { padding-bottom: .6rem; }
-      .featured-journal-name { font-size: 1.02rem; }
-      .featured-content { padding: 1.75rem; gap: 1.1rem; }
-      .featured-content h2 { max-width: none; }
-      .footer-newsletter-text { max-width: none; }
-      .footer-cta-actions { width: 100%; }
-      .footer-cta-actions > a { flex: 1; justify-content: center; text-align: center; }
-    }
-
-    @media (max-width: 560px) {
-      /* Four legend items no longer fit one row here, and the flex wrap left
-         HIGH alone on a second line. A 2x2 grid keeps the bands paired. */
-      .barometer-legend {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: .55rem 1rem;
-        letter-spacing: .06em;
-      }
-      /* Three short readouts stay side by side rather than stacking into a
-         tall column — they fit, and the rail reads as one instrument. */
-      /* Keep the four readouts as a compact 2×2 grid on phones rather than a
-         tall single-column stack, and tighten the spacing so they don't
-         dominate the section vertically. */
-      .barometer-indicator { padding: 1rem 1.1rem; gap: .3rem; }
-      .barometer-indicator-value { font-size: clamp(1.5rem, 7vw, 1.85rem); }
-      /* CTAs: full-width stack instead of ragged wrap */
-      .hb-cta-row, .footer-cta-actions { flex-direction: column; }
-      .hb-cta-row .btn-primary, .hb-cta-row .btn-secondary,
-      .footer-cta-actions .btn-primary, .footer-cta-actions .btn-secondary { width: 100%; justify-content: center; }
-    }
-
-    /* Tablet tier (iPads in portrait, small landscape) — scale the hero up
-       from phone sizing so it uses the wider canvas */
-    @media (min-width: 600px) and (max-width: 968px) {
-      .hero h1 { font-size: clamp(3rem, 7vw, 4rem); }
-      .hero-grid { gap: 2rem; }
-      /* logos fit on one row at tablet width */
-      .trust-break { display: none; }
-      .hero-trust-logos { gap: 1rem 2.25rem; }
-      .hero-trust img[src*="google1"]   { --h: 18px; }
-      .hero-trust img[src*="seed"]      { --h: 36px; }
-      .hero-trust img[src*="iprofile"]  { --h: 23px; }
-      .hero-trust img[src*="raz"]       { --h: 33px; }
-      .hero-trust img[src*="financial"] { --h: 23px; }
-    }
-  
-    /* chrome:nav-simple — one column, names only; Get involved is the one button */
-    .dropdown-content.dropdown-simple { min-width: 240px; padding: .5rem 0; }
-    .dropdown-simple .dropdown-item { padding: .55rem 1.25rem; }
-    .nav-right .btn-get-involved { background: var(--orange-ink); border-color: var(--orange-ink); color: #fff !important; padding: .55rem 1.15rem !important; transition: background .25s ease, border-color .25s ease !important; }
-    .nav-right .btn-get-involved:hover { background: var(--ink); border-color: var(--ink); }
-  </style>
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=f49fba97">
+  <link rel="stylesheet" href="css/site.css?v=c9246f1f">
+  <link rel="stylesheet" href="css/pages.css?v=e413e93a">
 </head>
 
 <body>
-
-  <a href="#main" class="skip-link">Skip to main content</a>
-
   <!-- chrome:nav -->
   <nav id="nav" aria-label="Main">
     <div class="bar">
@@ -1187,6 +115,7 @@
           <a href="disaster-desk.html">After a disaster</a>
           <a href="housing-calculator.html">The real cost of a home</a>
           <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="financial-health-check.html">Check your financial health</a>
           <a href="resources.html" class="more">All lessons and tools</a>
         </div></div>
         <div class="item end"><a href="about.html" class="lead" data-section="about">About</a><div class="drop">
@@ -1224,6 +153,7 @@
         <a href="disaster-desk.html">After a disaster</a>
         <a href="housing-calculator.html">The real cost of a home</a>
         <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="financial-health-check.html">Check your financial health</a>
         <a href="resources.html">All lessons and tools</a>
       </div></details>
       <details name="menu" data-section="about"><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
@@ -1238,241 +168,173 @@
   </nav>
   <!-- /chrome:nav -->
 
-  <!-- Homepage-only announcement strip. Keep it outside the chrome:nav markers (see .notes-bar). -->
-  <div class="notes-bar" id="notesBar">
-    <a href="barrier-breakers.html" class="notes-bar-inner">
-      <span class="notes-bar-dot" aria-hidden="true"></span>
-      <span class="notes-bar-text"><strong>Barrier Breakers 2027</strong> &middot; March 8<span class="notes-bar-desc"> &middot; Northeast Ohio&rsquo;s high school entrepreneurship competition.</span></span>
-      <span class="notes-bar-cta">See the competition <span aria-hidden="true">&rarr;</span></span>
-    </a>
-    <button type="button" class="notes-bar-x" id="notesBarClose" aria-label="Dismiss this announcement">&times;</button>
-  </div>
+<main class="fm">
 
-  <main id="main">
+    <section id="top">
+      <h1 class="h0 open-home">Financial health comes first.</h1>
+      <div class="stage">
+        <div class="say">
+          <p>A budget can’t fix rent you can’t afford. FinMango is a nonprofit that studies what’s in the way and runs programs that help young people get ahead.</p>
+          <div><a href="#research" class="btn">Our research</a><a href="#programs" class="btn white">Our programs</a></div>
+        </div>
+        <img src="images/home/team.jpg" alt="The FinMango team holding the FinMango flag under autumn leaves" width="1600" height="1067" fetchpriority="high">
+      </div>
+    </section>
 
-  <!-- ======================= HERO ======================= -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-container">
+    <section class="pad" style="padding-top: clamp(60px, 7.6vw, 116px); padding-bottom: clamp(48px, 5.4vw, 84px)">
+      <p class="big">Being financially healthy means you can pay for today, handle a surprise, and plan for tomorrow.</p>
+      <div class="acts"><a href="financial-health-check.html" class="link hot">Check yours in two minutes</a></div>
+    </section>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="reveal r1">Financial health should be <em>a right<svg class="hand-stroke" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 50 3, 110 10, 160 6 S 260 4, 296 7"/></svg></em>.</h1>
-          <p class="hb-sub reveal r2">
-            Affordability is mobility. We use data and technology to remove the barriers holding back young adults and vulnerable communities.
-          </p>
-          <div class="hb-cta-row reveal r3">
-            <a href="get-involved.html" class="btn-primary">
-              Get involved
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#solution" class="btn-secondary">See our work</a>
+    <section id="help" class="black" aria-labelledby="help-title">
+      <div class="pad row" style="padding-top: clamp(40px, 4.4vw, 66px); padding-bottom: clamp(28px, 3vw, 44px)">
+        <h2 class="h2 wide" id="help-title">Need help right now? Start&nbsp;here.</h2>
+        <p style="font-size: 20px">Free. No signup.<br>Nothing you type is saved.</p>
+      </div>
+      <div class="help">
+        <a href="food-assistance-calculator.html"><b>Paying for food</b><span>See if you’re likely to get SNAP, and about how much.</span></a>
+        <a href="food-desert-analyzer.html"><b>Finding food near you</b><span>Food banks, and shops that take SNAP.</span></a>
+        <a href="disaster-desk.html"><b>After a disaster</b><span>What aid you can apply for, and who to call.</span></a>
+        <a href="housing-calculator.html"><b>The real cost of a home</b><span>What you’d pay each month, all of it.</span></a>
+      </div>
+    </section>
+
+    <section id="solution" style="padding-top: clamp(60px, 7vw, 108px)">
+      <h2 class="pad" style="padding-bottom: clamp(28px, 3vw, 46px); font-weight: 700; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.2; letter-spacing: -.02em">Two things are true. We work on both.</h2>
+      <div class="two">
+        <div class="half mango">
+          <h3 style="font-size: clamp(48px, 6.3vw, 92px); line-height: .94">The system is broken.</h3>
+          <p>No state has a modest <span class="nw">two-bedroom</span> that one <span class="nw">$15-an-hour</span> job can cover. So we do the research that shows where it breaks.</p>
+          <a href="#research" class="link" style="margin-top: 14px">See our research</a>
+        </div>
+        <div class="half leaf">
+          <h3 style="font-size: clamp(48px, 6.3vw, 92px); line-height: .94">Your choices still matter.</h3>
+          <p>A roommate. A used car. Community college first. So we run programs that help people make good choices early.</p>
+          <a href="#programs" class="link" style="margin-top: 14px">See our programs</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" style="padding-top: clamp(64px, 7.8vw, 120px)">
+      <h2 class="h1 pad" style="max-width: 1300px">Our research shows what’s in&nbsp;the&nbsp;way.</h2>
+
+      <div id="map" style="padding-top: clamp(40px, 5vw, 76px)">
+        <div class="pad row">
+          <div class="wide">
+            <h3 class="h3">Try to budget your way&nbsp;out.</h3>
+            <p class="lede" style="margin-top: 14px; max-width: 520px">The taller a state, the more of your pay goes to rent.</p>
           </div>
-          <div class="hb-stats reveal r4">
-            <div class="hb-stat">
-              <div class="hb-stat-num">10M<em>+</em></div>
-              <div class="hb-stat-label">People reached</div>
-            </div>
-            <div class="hb-stat">
-              <div class="hb-stat-num">100K<em>+</em></div>
-              <div class="hb-stat-label">Students taught</div>
+          <div class="rent-side">
+            <label for="pay" class="ask">If you earn <output id="pay-out" for="pay">$15 an hour</output></label>
+            <input id="pay" class="slide" type="range" min="8" max="50" step="1" value="15">
+            <div class="pair" role="group" aria-label="Who pays the rent">
+              <button type="button" class="tog" id="alone" aria-pressed="true">On your own</button>
+              <button type="button" class="tog" id="shared" aria-pressed="false">With a roommate</button>
             </div>
           </div>
         </div>
-
-        <figure class="hero-photo reveal r2">
-          <div class="hero-photo-frame">
-            <img src="hero.jpg" alt="The FinMango team holding the FinMango flag under autumn leaves" width="1920" height="1080" fetchpriority="high" decoding="async">
+        <div id="rent-map" class="map3d"></div>
+        <div class="pad row" style="padding-bottom: clamp(56px, 7vw, 104px)">
+          <div class="wide" style="max-width: 800px">
+            <p class="result" id="result" aria-live="polite">At $15 an hour on your own, you can’t afford a two&#8209;bedroom in any state.</p>
+            <p class="in-line">In <span class="pick"><label for="home-state" class="vh">Your state</label><select id="home-state"></select></span> it would take <span id="mine">45% of your pay</span>.</p>
           </div>
+          <div class="rent-side">
+            <div class="key"><span><i style="background: #79BF1F"></i>30% or less</span><span><i style="background: #FFC06A"></i>30 to 50%</span><span><i style="background: #FF9000"></i>50 to 75%</span><span><i style="background: #2A0A00"></i>Over 75%</span></div>
+            <p class="small" style="margin-top: 14px">How much of your pay a two-bedroom takes. The usual limit is 30%. Pay is before taxes, 40 hours a week. 2025 rents from HUD and the National Low Income Housing Coalition.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="scores" class="pad" style="padding-bottom: clamp(60px, 7vw, 108px)">
+        <div class="row" style="border-top: 3px solid #000; padding-top: clamp(34px, 3.8vw, 56px)">
+          <div class="wide">
+            <h3 class="h3">Financial Health Barometer</h3>
+            <p class="lede" style="margin-top: 14px">Rent is only one piece. We keep four scores for every state.</p>
+          </div>
+          <a href="barometer.html" class="btn">Open the Barometer</a>
+        </div>
+        <!-- Static values are refreshed nightly by scripts/sync-home-fallbacks.js -->
+        <div class="cards" style="margin-top: clamp(22px, 2.4vw, 34px)">
+          <a class="card" href="barometer.html"><span class="n">Financial Anxiety</span><span class="v" data-score="financial_anxiety">135.5</span><span class="lvl elevated" data-band="financial_anxiety">Elevated</span></a>
+          <a class="card" href="barometer.html?score=food"><span class="n">Food Insecurity</span><span class="v" data-score="food_insecurity">107.5</span><span class="lvl moderate" data-band="food_insecurity">Moderate</span></a>
+          <a class="card" href="barometer.html?score=housing"><span class="n">Housing Stress</span><span class="v" data-score="housing_stress">149.6</span><span class="lvl elevated" data-band="housing_stress">Elevated</span></a>
+          <a class="card" href="barometer.html?score=afford"><span class="n">Affordability</span><span class="v" data-score="affordability">138.9</span><span class="lvl elevated" data-band="affordability">Elevated</span></a>
+        </div>
+        <p class="small" style="margin-top: 16px">U.S. averages, <span data-asof>December 23, 2026</span>. Higher means more stress.</p>
+      </div>
+
+      <div id="covid" class="mango pad row" style="gap: 40px clamp(40px, 6vw, 96px); padding-top: clamp(50px, 5.8vw, 90px); padding-bottom: clamp(50px, 5.8vw, 90px)">
+        <div style="flex: 1.5 1 480px; min-width: 0">
+          <h3 class="h3"><span class="nw">COVID-19</span> Open Data</h3>
+          <p style="margin-top: 20px; max-width: 660px; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.36; font-weight: 500">Our volunteers helped Google build one free dataset covering 22,000 places in more than 190 countries. The WHO, the World Bank and the IMF used it. It was published in <em>Scientific Data</em>, a Nature Portfolio journal.</p>
+          <a href="covid-19-open-data-project.html" class="link" style="margin-top: 16px">Read the story</a>
+        </div>
+        <figure style="flex: 1 1 340px; min-width: 0; max-width: 480px">
+          <blockquote style="font-weight: 700; font-size: clamp(22px, 1.95vw, 28px); line-height: 1.26; letter-spacing: -.018em">“Yet, coming together is also how we’ll defeat this disease. That is exactly what FinMango has done.”</blockquote>
+          <figcaption style="margin-top: 14px; font-size: 17px">Google, letter to FinMango volunteers, 2021</figcaption>
         </figure>
       </div>
 
-    </div>
-    <div class="hero-trust">
-      <div class="hero-trust-label">Partners &amp; collaborators</div>
-      <div class="hero-trust-logos">
-        <img src="google1.png" alt="Google" width="500" height="89" loading="lazy" decoding="async">
-        <img src="seed.png" alt="SEED Consulting" width="500" height="281" loading="lazy" decoding="async">
-        <span class="trust-break" aria-hidden="true"></span>
-        <img src="iprofile.png" alt="iProfile Foundation" width="500" height="135" loading="lazy" decoding="async">
-        <img src="raz.png" alt="Raz Capital" width="500" height="281" loading="lazy" decoding="async">
-        <img src="financial.png" alt="Financial Inclusion Forum Africa" width="500" height="162" loading="lazy" decoding="async">
+      <div class="pad" style="padding-top: clamp(60px, 7vw, 108px); padding-bottom: clamp(64px, 7.6vw, 116px)">
+        <h3 class="h3" style="margin-bottom: clamp(20px, 2vw, 30px)">We publish it so anyone can use it.</h3>
+        <a class="paper" href="research-publications.html"><span>Now</span><span><span class="t">Can Google searches show an eviction coming?</span><span class="d">One of five studies in progress with professors at Austin Peay State, Northeastern and Rutgers.</span></span><span class="by">Working paper</span></a>
+        <a class="paper" href="research-reports.html"><span>2026</span><span><span class="t">Analyzing the American Housing Affordability Crisis</span><span class="d">The same rent crisis in five very different places, from New York City to McCall, Idaho.</span></span><span class="by">SEED Consulting, University of Virginia</span></a>
+        <a class="paper" href="research-reports.html"><span>2025</span><span><span class="t">Food Insecurity &amp; SNAP Access Across the United States</span><span class="d">Who is going without enough food, and who can get help paying for it.</span></span><span class="by">SEED Consulting, University of Virginia</span></a>
+        <a class="paper" href="https://www.tandfonline.com/doi/abs/10.1080/19325037.2023.2209620" target="_blank" rel="noopener noreferrer"><span>2023</span><span><span class="t">The Mango Model</span><span class="d">How a small nonprofit and Google Health built the COVID-19 dataset together, and what others can copy.</span></span><span class="by">American Journal of Health Education</span></a>
+        <div style="border-top: 2px solid #000; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 36px"><a href="research-publications.html" class="link hot">All publications</a><a href="research-reports.html" class="link hot">Case studies and briefs</a><a href="affordability-lab.html" class="link hot">Affordability Lab</a></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ======================= BAROMETER (signature) ======================= -->
-  <section class="barometer-section on-ink" id="barometer-spotlight">
-    <div class="barometer-container">
-
-      <div class="barometer-head">
-        <div class="barometer-head-left">
-          <span class="barometer-live"><span class="barometer-eyebrow-text">Financial Health Barometer · Heuristic Stress Model</span></span>
-          <h2 class="barometer-headline">Financial stress, <em>state by state.</em></h2>
-          <p class="barometer-subline" id="barometer-headline-text">
-            Our Financial Anxiety index reads <span class="stat-num" id="headline-stat-value">136</span> nationally. <span class="stat-change-pill" id="headline-stat-change">Tracking now.</span> Built from BLS, Census and FRED data. <a href="barometer.html#methodology" class="barometer-method-link">How it's built</a>
-          </p>
-        </div>
-        <a href="barometer.html" class="barometer-explore-link">
-          Explore the full dashboard
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <div class="barometer-instrument" id="barometer-preview">
-        <div class="barometer-map-wrapper">
-          <svg id="home-barometer-map" viewBox="0 0 959 593" preserveAspectRatio="xMidYMid meet" role="img" aria-label="United States map colored by financial stress level per state"></svg>
-        </div>
-        <div class="barometer-indicators" role="group" aria-label="Barometer indicators — select one to color the map">
-          <div class="barometer-indicator active" data-indicator="financial_anxiety" role="button" tabindex="0" aria-pressed="true"><div class="barometer-indicator-label">Financial Anxiety</div><div class="barometer-indicator-value" id="home-val-anxiety">136</div><div class="barometer-indicator-change" id="home-change-anxiety">--</div></div>
-          <div class="barometer-indicator" data-indicator="food_insecurity" role="button" tabindex="0" aria-pressed="false"><div class="barometer-indicator-label">Food Insecurity</div><div class="barometer-indicator-value" id="home-val-food">--</div><div class="barometer-indicator-change" id="home-change-food">--</div></div>
-          <div class="barometer-indicator" data-indicator="housing_stress" role="button" tabindex="0" aria-pressed="false"><div class="barometer-indicator-label">Housing Stress</div><div class="barometer-indicator-value" id="home-val-housing">--</div><div class="barometer-indicator-change" id="home-change-housing">--</div></div>
-          <div class="barometer-indicator" data-indicator="affordability" role="button" tabindex="0" aria-pressed="false"><div class="barometer-indicator-label">Affordability</div><div class="barometer-indicator-value" id="home-val-afford">--</div><div class="barometer-indicator-change" id="home-change-afford">--</div></div>
-        </div>
-      </div>
-      <div class="barometer-legend">
-        <div class="barometer-legend-item"><span class="barometer-legend-color low"></span> LOW &lt;90</div>
-        <div class="barometer-legend-item"><span class="barometer-legend-color moderate"></span> MODERATE 90–120</div>
-        <div class="barometer-legend-item"><span class="barometer-legend-color elevated"></span> ELEVATED 120–150</div>
-        <div class="barometer-legend-item"><span class="barometer-legend-color high"></span> HIGH &gt;150</div>
-      </div>
-
-      <p class="problem-bridge">Financial stress is a cost problem before it is a budgeting problem. So we measure what's driving costs.</p>
-
-    </div>
-  </section>
-
-  <!-- ======================= SOLUTION ======================= -->
-  <section class="solution" id="solution">
-    <div class="solution-container">
-      <div class="solution-head">
-        <span class="eyebrow">How we work</span>
-        <h2>From evidence, to classrooms, to communities.</h2>
-      </div>
-      <div class="solution-grid">
-        <div class="solution-card">
-          <div class="solution-icon" aria-hidden="true">
-            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 65 C28 65.5, 52 64.8, 68 65" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/>
-              <path class="draw-in" d="M20 64 L20 46 C20.2 44, 26.8 44, 27 46 L27 64" stroke="#F25A27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="draw-in-delay-1" d="M34 64 L34 28 C34.3 26, 40.7 26, 41 28 L41 64" stroke="#F25A27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="draw-in-delay-2" d="M48 64 L48 38 C48.2 36, 54.8 36, 55 38 L55 64" stroke="#F25A27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M18 48 C26 44, 32 26, 38 24 C44 22, 50 32, 58 30" stroke="#0A0A0A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3" opacity="0.5"/>
-              <circle class="pulse-dot" cx="23" cy="46" r="3" fill="#F25A27" opacity="0.8"/>
-              <circle class="pulse-dot" cx="37" cy="28" r="3" fill="#F25A27" opacity="0.8" style="animation-delay: 0.4s"/>
-              <circle class="pulse-dot" cx="51" cy="38" r="3" fill="#F25A27" opacity="0.8" style="animation-delay: 0.8s"/>
-              <circle cx="62" cy="18" r="7" stroke="#0A0A0A" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6"/>
-              <path d="M67 23 L72 28" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-            </svg>
+    <section id="programs">
+      <div class="leaf">
+        <h2 class="h1 pad" style="max-width: 1340px; padding-top: clamp(60px, 7vw, 108px); padding-bottom: clamp(32px, 3.8vw, 58px)">Our programs start before the debt&nbsp;does.</h2>
+        <div class="show" id="mindset">
+          <img src="images/home/classroom.jpg" alt="Students at their desks during a FinMango class, with their teacher at the front and the city outside the window" width="1600" height="1000" loading="lazy">
+          <div>
+            <h3 class="prog">Millionaire Mindset</h3>
+            <p class="say">A free, five-day class in high schools. Most students have no loans and no card balance yet, so it’s the best time to learn. More than 100,000 have taken it.</p>
+            <div class="acts"><a href="education.html" class="btn">See the class</a><a href="education.html#program" class="link">Read what students say</a></div>
           </div>
-          <div class="solution-num">Prove</div>
-          <h3 class="solution-title">Research</h3>
-          <p class="solution-text">We find the barriers blocking economic mobility: housing, healthcare, debt, predatory lending. Our work with Google Health and university partners builds the evidence base decision-makers rely on.</p>
-          <a href="research.html" class="solution-link">Read the research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </div>
-        <div class="solution-card">
-          <div class="solution-icon" aria-hidden="true">
-            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path class="draw-in" d="M40 22 L14 34 C13 34.5, 13 35.5, 14 36 L40 48 L66 36 C67 35.5, 67 34.5, 66 34 Z" stroke="#0A0A0A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path class="draw-in-delay-1" d="M40 22 L40 24 L66 35" stroke="#F25A27" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-              <g class="tassel"><path d="M50 34 L50 52 C50 53, 52 56, 50 58" stroke="#F25A27" stroke-width="1.3" stroke-linecap="round"/><circle cx="50" cy="59" r="2.5" fill="#F25A27" opacity="0.8"/></g>
-              <path class="draw-in-delay-1" d="M26 37 L26 52 C26 54, 32 58, 40 58 C48 58, 54 54, 54 52 L54 37" stroke="#0A0A0A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-              <g class="float-element"><path d="M30 66 C34 64, 38 64, 40 66 C42 64, 46 64, 50 66" stroke="#F25A27" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/><path d="M40 66 L40 62" stroke="#F25A27" stroke-width="1" stroke-linecap="round" opacity="0.4"/></g>
-            </svg>
-          </div>
-          <div class="solution-num">Equip</div>
-          <h3 class="solution-title">Education</h3>
-          <p class="solution-text">We reach students before the student loans and before the first credit card. Our programs run from suburban districts to inner-city schools.</p>
-          <a href="education.html" class="solution-link">Explore the programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </div>
-        <div class="solution-card">
-          <div class="solution-icon" aria-hidden="true">
-            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="40" cy="38" r="24" stroke="#0A0A0A" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-              <path class="globe-line" d="M40 14 C30 22, 28 32, 30 38 C28 44, 30 52, 40 62" stroke="#F25A27" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.6"/>
-              <path class="globe-line" d="M40 14 C50 22, 52 32, 50 38 C52 44, 50 52, 40 62" stroke="#F25A27" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.6" style="animation-delay: -2s"/>
-              <path d="M18 30 C24 28, 34 27, 40 28 C46 27, 56 28, 62 30" stroke="#0A0A0A" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.35"/>
-              <path d="M17 44 C24 46, 34 47, 40 46 C46 47, 56 46, 63 44" stroke="#0A0A0A" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.35"/>
-              <path d="M16 38 C24 36, 34 35.5, 40 36 C46 35.5, 56 36, 64 38" stroke="#F25A27" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.5"/>
-              <circle class="pulse-dot" cx="28" cy="34" r="2" fill="#F25A27" opacity="0.7"/>
-              <circle class="pulse-dot" cx="52" cy="40" r="2" fill="#F25A27" opacity="0.7" style="animation-delay: 0.6s"/>
-              <circle class="pulse-dot" cx="40" cy="50" r="2" fill="#F25A27" opacity="0.7" style="animation-delay: 1.2s"/>
-              <path d="M29 35 C36 32, 44 34, 51 39" stroke="#0A0A0A" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.3"/>
-              <path d="M52 41 C48 46, 44 49, 41 50" stroke="#0A0A0A" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.3"/>
-              <g class="float-element"><path d="M58 62 L66 58 L68 66 Z" stroke="#F25A27" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/><path d="M66 58 L72 56" stroke="#F25A27" stroke-width="1" stroke-linecap="round" opacity="0.4"/><path d="M68 66 L72 68" stroke="#F25A27" stroke-width="1" stroke-linecap="round" opacity="0.4"/></g>
-            </svg>
-          </div>
-          <div class="solution-num">Inform</div>
-          <h3 class="solution-title">Ambassadors</h3>
-          <p class="solution-text">Our global ambassador network carries what we measure to the schools, universities, and agencies that can act on it — and reports back what financial health looks like where they live.</p>
-          <a href="ambassadors.html" class="solution-link">Meet the ambassadors <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="two">
+        <div class="pic mango" id="breakers">
+          <img src="images/home/barrier-breakers.jpg" alt="Students at Barrier Breakers 2026 holding FinMango flags" width="1600" height="1067" loading="lazy" style="object-position: 50% 60%">
+          <div>
+            <h3 class="prog">Barrier Breakers</h3>
+            <p class="say">High school students find a cost that holds families back, build a fix, and pitch it in 60 seconds. In 2026, 250 students competed for more than $20,000. Next up: <span class="nw">March 8, 2027.</span></p>
+            <div class="acts"><a href="barrier-breakers.html" class="btn">See the competition</a></div>
+          </div>
+        </div>
+        <div class="pic black" id="ambassadors">
+          <img src="images/home/ambassadors.jpg" alt="Portraits of 15 FinMango ambassadors" width="1500" height="900" loading="lazy" style="object-position: 50% 0">
+          <div>
+            <h3 class="prog">Ambassadors</h3>
+            <p class="say">43 young leaders in more than 15 countries, each working on financial health where they live. “It’s having enough to cover my essential needs and some wiggle room for unexpected costs,” says Meaza, from Ethiopia.</p>
+            <div class="acts"><a href="ambassadors.html" class="btn">Meet the ambassadors</a><a href="ambassadors.html#apply" class="link hot">Apply</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- ======================= FROM THE FIELD ======================= -->
-  <section class="moments" aria-label="Photos from FinMango programs">
-    <div class="moments-container">
-      <div class="moments-head">
-        <div class="moments-head-text">
-          <span class="eyebrow">From the field</span>
-          <h2>What the work looks like.</h2>
-        </div>
-        <a href="education.html" class="moments-link">
-          See the programs
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <div class="moments-grid">
-        <figure class="moment moment-1">
-          <img src="images/barrier-breakers-2026/IMG_3792.JPG" alt="The Barrier Breakers 2026 cohort seated on a grand staircase" width="2304" height="1536" loading="lazy" decoding="async">
-          <figcaption><span>Barrier Breakers · 2026</span><em>01</em></figcaption>
-        </figure>
-        <figure class="moment moment-2">
-          <img src="images/education/classroom-bull-bear-1200.webp" alt="Bob Gillingham teaching a Millionaire Mindset class on bull and bear markets, students at laptops, the Cleveland skyline through the windows" width="1200" height="675" loading="lazy" decoding="async">
-          <figcaption><span>Education</span><em>02</em></figcaption>
-        </figure>
-        <figure class="moment moment-3">
-          <img src="images/barrier-breakers-2026/IMG_9143-1200.jpg" alt="Barrier Breakers students presenting their poster on unemployment in the event atrium" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption><span>Student pitches</span><em>03</em></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+    <section class="partners" aria-label="Partners" style="border-top: 0">
+      <span>Our partners</span>
+      <img src="google1.png" alt="Google" width="138" height="25" loading="lazy">
+      <img src="seed.png" alt="SEED Consulting" width="92" height="52" loading="lazy">
+      <img src="iprofile.png" alt="iProfile Foundation" width="126" height="34" loading="lazy">
+      <img src="raz.png" alt="Raz Capital" width="92" height="52" loading="lazy">
+      <img src="financial.png" alt="Financial Inclusion Forum Africa" width="108" height="35" loading="lazy">
+    </section>
+    <p class="quiet">We also keep a library of free lessons and calculators, from first paycheck to Roth IRA. <a href="resources.html">See them all</a></p>
 
-  <!-- ======================= FEATURED RESEARCH ======================= -->
-  <section class="featured">
-    <div class="featured-container">
-      <article class="featured-card">
-        <aside class="featured-aside">
-          <div class="featured-lockup">
-            <img src="google.png" alt="FinMango and Google Health partnership" width="1080" height="1080" loading="lazy" decoding="async">
-          </div>
-          <div class="featured-journals">
-            <div class="featured-journals-label">Published in</div>
-            <div class="featured-journal">
-              <span class="featured-journal-name">Nature</span>
-              <span class="featured-journal-note">Scientific Data</span>
-            </div>
-            <div class="featured-journal">
-              <span class="featured-journal-name">American Journal of Health Education</span>
-            </div>
-          </div>
-        </aside>
-        <div class="featured-content">
-          <div class="featured-badge">Peer-reviewed</div>
-          <h2>Published in Nature. Built by volunteers.</h2>
-          <p class="featured-text">From 2020 to 2022 our volunteers helped Google Health build the COVID-19 Open Data project: 22,000+ locations across 190+ countries, published in Nature Scientific Data and used by the WHO, World Bank and IMF. Google wrote to thank them. The data is still free on GitHub.</p>
-          <a href="covid-19-open-data-project.html" class="featured-link">Read the story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </div>
-      </article>
-    </div>
-  </section>
+    <section id="give" class="mango sec">
+      <h2 style="margin-left: -.03em; max-width: 1300px; font-size: clamp(50px, 8.6vw, 130px); line-height: .92">Financial health should be a&nbsp;right.</h2>
+      <div class="acts" style="margin-top: clamp(30px, 3.6vw, 52px)"><a href="donate.html" class="btn">Donate</a><a href="volunteer-apply.html" class="link">Volunteer</a><a href="get-involved.html" class="link">More ways to help</a></div>
+    </section>
 
   </main>
 
-  <!-- ======================= FOOTER ======================= -->
   <!-- chrome:footer -->
   <footer id="foot">
     <div class="cols">
@@ -1537,123 +399,9 @@
   <!-- /chrome:script -->
 
   <script src="data/dashboard-data.js?v=20261223"></script>
-  <script src="scripts/us-map-content.js"></script>
-  <script>
-    // Barometer instrument
-    document.addEventListener('DOMContentLoaded', async function () {
-      const preview = document.getElementById('barometer-preview');
-      if (!preview) return;
-      let currentIndicator = 'financial_anxiety';
-      const mapEl = document.getElementById('home-barometer-map');
-
-      // Keep in sync with .barometer-legend-color in the stylesheet.
-      function getColor(v) { return v < 90 ? '#14B8A6' : v < 120 ? '#FDE68A' : v < 150 ? '#FB923C' : '#DC2626'; }
-      function fmtChange(v) { if (v == null) return 'no change data'; if (Math.abs(v) < 0.05) return '— 0.0 PTS'; return `${v > 0 ? '↑' : '↓'} ${Math.abs(v).toFixed(1)} PTS`; }
-      // Tone must agree with the text: null is "no data", not a rise.
-      function changeTone(v) { if (v == null) return 'none'; if (Math.abs(v) < 0.05) return 'flat'; return v > 0 ? 'up' : 'down'; }
-
-      async function loadMap() {
-        let svg = typeof MAP_SVG_CONTENT !== 'undefined' ? MAP_SVG_CONTENT : '';
-        if (!svg) { try { const r = await fetch('us-map-v2.svg'); if (r.ok) svg = await r.text(); } catch (e) {} }
-        if (svg) {
-          try {
-            const doc = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('svg');
-            if (doc) {
-              mapEl.innerHTML = doc.innerHTML;
-              mapEl.querySelectorAll('path[data-id]').forEach(p => {
-                const id = p.getAttribute('data-id');
-                if (id && id.length === 2) p.id = 'US-' + id.toUpperCase();
-              });
-              updateMapColors(currentIndicator);
-            }
-          } catch (e) {}
-        }
-      }
-
-      function updateMapColors(ind) {
-        if (typeof DASHBOARD_DATA === 'undefined') return;
-        mapEl.querySelectorAll('path').forEach(p => {
-          const d = DASHBOARD_DATA.states[p.id];
-          p.style.fill = d && d[ind] ? getColor(d[ind].value) : 'rgba(250,250,247,.12)';
-        });
-      }
-
-      function updateIndicators() {
-        if (typeof DASHBOARD_DATA === 'undefined') return;
-        const n = DASHBOARD_DATA.national;
-        [['anxiety', 'financial_anxiety'], ['food', 'food_insecurity'], ['housing', 'housing_stress'], ['afford', 'affordability']].forEach(([k, ind]) => {
-          const d = n[ind];
-          document.getElementById('home-val-' + k).textContent = d.value.toFixed(0);
-          const el = document.getElementById('home-change-' + k);
-          el.textContent = fmtChange(d.change);
-          el.className = 'barometer-indicator-change ' + changeTone(d.change);
-        });
-
-        // Headline stat
-        const a = n.financial_anxiety;
-        const valEl = document.getElementById('headline-stat-value');
-        const changeEl = document.getElementById('headline-stat-change');
-        if (valEl) valEl.textContent = a.value.toFixed(0);
-        if (changeEl) {
-          if (a.change == null) {
-            changeEl.textContent = 'Tracking now';
-            changeEl.className = 'stat-change-pill flat';
-          } else if (a.change > 0.05) {
-            changeEl.textContent = `↑ ${Math.abs(a.change).toFixed(1)} pts year over year`;
-            changeEl.className = 'stat-change-pill up';
-          } else if (a.change < -0.05) {
-            changeEl.textContent = `↓ ${Math.abs(a.change).toFixed(1)} pts year over year`;
-            changeEl.className = 'stat-change-pill down';
-          } else {
-            changeEl.textContent = 'Steady year over year';
-            changeEl.className = 'stat-change-pill flat';
-          }
-        }
-
-        // As-of date in the live eyebrow
-        const eyebrowEl = document.querySelector('.barometer-eyebrow-text');
-        if (eyebrowEl && DASHBOARD_DATA.as_of) {
-          const [y, m, d] = DASHBOARD_DATA.as_of.split('-').map(Number);
-          if (y && m && d) {
-            const formatted = new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-            eyebrowEl.textContent = `Financial Health Barometer · reading from ${formatted}`;
-          }
-        }
-      }
-
-      function selectIndicator(card) {
-        document.querySelectorAll('.barometer-indicator').forEach(c => {
-          c.classList.remove('active');
-          c.setAttribute('aria-pressed', 'false');
-        });
-        card.classList.add('active');
-        card.setAttribute('aria-pressed', 'true');
-        currentIndicator = card.dataset.indicator;
-        updateMapColors(currentIndicator);
-      }
-
-      document.querySelectorAll('.barometer-indicator').forEach(card => {
-        card.addEventListener('click', () => selectIndicator(card));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectIndicator(card); }
-        });
-      });
-
-      mapEl.addEventListener('click', (e) => { if (e.target.tagName === 'path') window.location.href = 'barometer.html'; });
-      await loadMap();
-      updateIndicators();
-    });
-  </script>
-
-  <script>
-    (function () {
-      var btn = document.getElementById('notesBarClose');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        document.documentElement.classList.add('notes-dismissed');
-        try { localStorage.setItem('fm-bb-bar-v2', 'dismissed'); } catch (e) {}
-      });
-    })();
-  </script>
+  <script src="js/fm-scores.js"></script>
+  <script src="js/map3d.js"></script>
+  <script src="js/home.js"></script>
 </body>
+
 </html>

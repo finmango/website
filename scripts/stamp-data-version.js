@@ -21,6 +21,8 @@ const PAGES = [
     'barometer.html',
     'barometer-embed.html',
     'index.html',
+    'financial-health-check.html',
+    'affordability-lab.html',
     'research.html',
     'housing-policy-lab.html',
     'judges/index.html'
