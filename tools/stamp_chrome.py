@@ -216,6 +216,21 @@ for fname in sorted(os.listdir(ROOT)):
                 f.write(content)
             changed.append(fname)
 
+# Barrier Breakers has its own header and footer but shares css/pages.css.
+for fname in sorted(os.listdir(os.path.join(ROOT, 'barrier-breakers'))):
+    fname = f'barrier-breakers/{fname}'
+    if not fname.endswith('.html'):
+        continue
+    original = read(fname)
+    content = re.sub(r'css/pages\.css(\?v=[^"]*)?"',
+                     f'css/pages.css?v={STYLES["css/pages.css"]}"', original)
+    if content != original:
+        would_change.append(fname)
+        if not MODE_CHECK:
+            with open(fname, 'w', encoding='utf-8') as f:
+                f.write(content)
+            changed.append(fname)
+
 if MODE_CHECK:
     if would_change:
         print('STALE CHROME (run tools/stamp_chrome.py):',
