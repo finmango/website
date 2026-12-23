@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Food Desert Analyzer | FinMango</title>
     <meta name="description"
-        content="Check if your area is a food desert. Enter your zip code to analyze food access in your neighborhood and find local resources.">
+        content="See if your home is too far from groceries by the USDA’s own measure, look up your area on the USDA map, and find food near you.">
     <meta name="keywords"
         content="food desert, food access, grocery stores, food insecurity, SNAP, food banks, nutrition, FinMango">
     <meta name="author" content="FinMango">
@@ -26,7 +26,7 @@
     <meta property="og:url" content="https://finmango.org/food-desert-analyzer">
     <meta property="og:title" content="Food Desert Analyzer | FinMango">
     <meta property="og:description"
-        content="Check if your area is a food desert. Analyze food access in your neighborhood.">
+        content="See if your home is too far from groceries by the USDA’s own measure, and find food near you.">
     <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20260924">
 
   <!-- Performance: Preconnect to external domains -->
@@ -753,49 +753,65 @@
         }
 
 
-        .input-group {
-            display: flex;
-            gap: 1rem;
+        .ask {
+            border: 0;
+            padding: 0;
+            margin: 0 0 1.75rem;
         }
 
+        .ask legend,
+        .ask > label {
+            display: block;
+            padding: 0;
+            margin-bottom: .75rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
 
-        .zip-input {
-            flex: 1;
-            padding: 1rem 1.5rem;
-            font-size: 1.1rem;
+        .ask output {
+            display: block;
+            margin-top: .35rem;
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: -.02em;
+        }
+
+        .ask input[type="range"] {
+            width: 100%;
+            height: 32px;
+            accent-color: var(--orange);
+            cursor: pointer;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+        }
+
+        .choices input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .choices span {
+            display: block;
+            padding: .9rem .5rem;
             border: 1px solid var(--black);
-            border-radius: 0;
-            font-family: inherit;
-            text-align: center;
-            font-weight: 600;
-            letter-spacing: 0.1em;
             background: var(--white);
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
         }
 
-
-        .zip-input:focus {
-            outline: none;
-            border-color: var(--orange);
-        }
-
-
-        .analyze-btn {
-            padding: 1rem 2rem;
+        .choices input:checked + span {
             background: var(--black);
             color: var(--white);
-            border: 1px solid var(--black);
-            border-radius: 0;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
         }
 
-
-        .analyze-btn:hover {
-            background: var(--orange);
-            border-color: var(--orange);
+        .choices input:focus-visible + span {
+            outline: 3px solid var(--orange);
+            outline-offset: 2px;
         }
 
 
@@ -833,10 +849,17 @@
         }
 
 
-        .result-zip {
+        .result-why {
+            margin-top: 1rem;
             font-size: 1rem;
+            line-height: 1.5;
             color: var(--gray);
-            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .result-why a {
+            color: inherit;
+            font-weight: 700;
         }
 
 
@@ -867,56 +890,6 @@
         }
 
 
-        .metrics {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-
-        .metric {
-            background: var(--white);
-            padding: 1rem 1.25rem;
-            border-radius: 0;
-        }
-
-
-        .metric-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-
-        .metric-label {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-
-        .metric-value {
-            font-size: 0.85rem;
-            color: var(--gray);
-        }
-
-
-        .metric-bar {
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 0;
-            overflow: hidden;
-        }
-
-
-        .metric-fill {
-            height: 100%;
-            border-radius: 0;
-            transition: width 0.8s ease;
-        }
-
-
         .resources-link {
             display: block;
             text-align: center;
@@ -927,6 +900,19 @@
             border-radius: 0;
             font-weight: 700;
             transition: all 0.2s;
+        }
+
+
+        .resources-link + .resources-link {
+            margin-top: .75rem;
+        }
+
+        .resources-link.dark {
+            background: var(--black);
+        }
+
+        .resources-link.dark:hover {
+            background: var(--orange);
         }
 
 
@@ -1069,9 +1055,6 @@
                 padding: 2rem;
             }
 
-            .input-group {
-                flex-direction: column;
-            }
 
             .method-grid {
                 grid-template-columns: 1fr;
@@ -1259,8 +1242,8 @@
             <div class="hero-label">Free Tool</div>
             <h1>Food Desert Analyzer</h1>
             <p class="hero-subtitle">
-                Check food access in your neighborhood. Enter your zip code to see if your area has limited access to
-                fresh, healthy food.
+                Is it too hard to get groceries where you live? Answer three questions and we’ll check your home
+                against the USDA’s own line.
             </p>
         </div>
     </section>
@@ -1268,54 +1251,39 @@
     <!-- Analyzer -->
     <section class="analyzer-section">
         <div class="analyzer-card">
-            <div class="input-group">
-                <input type="text" id="zipInput" class="zip-input" placeholder="Enter Zip Code" maxlength="5"
-                    pattern="[0-9]{5}" inputmode="numeric">
-                <button class="analyze-btn" onclick="analyze()">Analyze</button>
-            </div>
+            <form id="accessForm" onsubmit="return false">
+                <fieldset class="ask">
+                    <legend>Where do you live?</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="place" value="city" checked><span>City or suburb</span></label>
+                        <label><input type="radio" name="place" value="rural"><span>Rural area</span></label>
+                    </div>
+                </fieldset>
+                <div class="ask">
+                    <label for="miles">How far is the nearest big grocery store? <output id="milesOut" for="miles">2 miles</output></label>
+                    <input type="range" id="miles" min="0" max="30" step="0.5" value="2">
+                </div>
+                <fieldset class="ask">
+                    <legend>Does your home have a car?</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="car" value="yes" checked><span>Yes</span></label>
+                        <label><input type="radio" name="car" value="no"><span>No</span></label>
+                    </div>
+                </fieldset>
+            </form>
 
-            <div class="results" id="results">
+            <div class="results visible" id="results" aria-live="polite">
                 <div class="result-header">
-                    <div class="result-zip">Results for <strong id="displayZip"></strong></div>
                     <div class="status-badge" id="statusBadge"></div>
+                    <p class="result-why" id="resultWhy"></p>
                 </div>
-
-                <div class="metrics">
-                    <div class="metric">
-                        <div class="metric-header">
-                            <span class="metric-label">🏪 Grocery Store Access</span>
-                            <span class="metric-value" id="groceryValue">--</span>
-                        </div>
-                        <div class="metric-bar">
-                            <div class="metric-fill" id="groceryBar" style="width: 0; background: #e0e0e0;"></div>
-                        </div>
-                    </div>
-
-                    <div class="metric">
-                        <div class="metric-header">
-                            <span class="metric-label">🥗 Fresh Food Availability</span>
-                            <span class="metric-value" id="freshValue">--</span>
-                        </div>
-                        <div class="metric-bar">
-                            <div class="metric-fill" id="freshBar" style="width: 0; background: #e0e0e0;"></div>
-                        </div>
-                    </div>
-
-                    <div class="metric">
-                        <div class="metric-header">
-                            <span class="metric-label">🚌 Transportation Access</span>
-                            <span class="metric-value" id="transportValue">--</span>
-                        </div>
-                        <div class="metric-bar">
-                            <div class="metric-fill" id="transportBar" style="width: 0; background: #e0e0e0;"></div>
-                        </div>
-                    </div>
-                </div>
-
+                <a href="https://www.ers.usda.gov/data-products/food-access-research-atlas/" target="_blank"
+                    rel="noopener noreferrer" class="resources-link dark">Look up your area on the USDA map →</a>
                 <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank"
-                    class="resources-link">
-                    Find Food Resources Near You →
-                </a>
+                    rel="noopener noreferrer" class="resources-link">Find a food bank near you →</a>
+                <a href="https://www.fns.usda.gov/snap/retailer-locator" target="_blank" rel="noopener noreferrer"
+                    class="resources-link">Find stores that take SNAP →</a>
+                <p class="result-why">Need food today? Call <a href="tel:211">211</a>.</p>
             </div>
         </div>
     </section>
@@ -1325,40 +1293,31 @@
         <div class="methodology-container">
             <h2>How It Works</h2>
             <p class="methodology-intro">
-                Our analyzer uses established food access research methodologies to estimate food desert risk in your
-                area.
+                We compare your answers with the lines the USDA uses to measure food access. Nothing you enter is
+                saved.
             </p>
 
             <div class="method-grid">
                 <div class="method-card">
                     <div class="method-icon">🏪</div>
-                    <h3>Grocery Store Access</h3>
-                    <p>Measures proximity to supermarkets and large grocery stores. Low-income areas more than 1 mile
-                        (urban) or 10 miles (rural) from a store are considered low access.</p>
+                    <h3>Distance</h3>
+                    <p>The USDA counts a home as low access when the nearest supermarket or large grocery store is more
+                        than 1 mile away in a city or suburb, or more than 10 miles away in a rural area.</p>
                 </div>
 
                 <div class="method-card">
-                    <div class="method-icon">🥗</div>
-                    <h3>Fresh Food Availability</h3>
-                    <p>Evaluates the presence of stores selling fresh produce, lean proteins, and whole grains. Areas
-                        with only convenience stores or fast food score lower.</p>
+                    <div class="method-icon">🚗</div>
+                    <h3>A car</h3>
+                    <p>Without a car, a shorter trip is hard too. The USDA also looks at homes with no car that are more
+                        than half a mile from a supermarket.</p>
                 </div>
 
                 <div class="method-card">
-                    <div class="method-icon">🚌</div>
-                    <h3>Transportation Access</h3>
-                    <p>Considers public transit availability and vehicle access rates. Limited transportation compounds
-                        food access challenges significantly.</p>
+                    <div class="method-icon">🗺️</div>
+                    <h3>The whole area</h3>
+                    <p>A “food desert” is a place, not one home. It’s a low-income area where many people live past
+                        those lines. The USDA map shows which areas count.</p>
                 </div>
-            </div>
-
-            <div style="margin-top: 3rem; text-align: center;">
-                <p style="color: var(--gray); font-size: 0.95rem; max-width: 700px; margin: 0 auto;">
-                    <strong>Note:</strong> This tool provides an educational estimate based on zip code characteristics.
-                    For official food desert data, visit the
-                    <a href="https://www.ers.usda.gov/data-products/food-access-research-atlas/" target="_blank"
-                        style="color: var(--orange);">USDA Food Access Research Atlas</a>.
-                </p>
             </div>
         </div>
     </section>
@@ -1405,69 +1364,41 @@
   <!-- /chrome:footer -->
 
     <script>
-        // Enter key trigger
-        document.getElementById('zipInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') analyze();
-        });
+        // Checks the answers against the USDA's food access lines: 1 mile in a city or suburb,
+        // 10 miles in a rural area, and half a mile for a home with no car.
+        (function () {
+            const form = document.getElementById('accessForm');
+            const badge = document.getElementById('statusBadge');
+            const why = document.getElementById('resultWhy');
 
-        function analyze() {
-            const zip = document.getElementById('zipInput').value;
+            function check() {
+                const rural = form.elements.place.value === 'rural';
+                const car = form.elements.car.value === 'yes';
+                const miles = Number(form.elements.miles.value);
+                const line = rural ? 10 : 1;
+                const lineText = rural ? '10 miles in a rural area' : '1 mile in a city or suburb';
 
-            if (zip.length !== 5 || !/^\d{5}$/.test(zip)) {
-                alert('Please enter a valid 5-digit zip code');
-                return;
-            }
+                document.getElementById('milesOut').textContent =
+                    miles === 30 ? '30 miles or more' : miles + (miles === 1 ? ' mile' : ' miles');
 
-            document.getElementById('displayZip').textContent = zip;
-            document.getElementById('results').classList.add('visible');
-
-            // Generate consistent scores from zip code
-            const seed = parseInt(zip);
-            const groceryScore = 25 + (seed % 55);
-            const freshScore = 20 + ((seed * 7) % 60);
-            const transportScore = 30 + ((seed * 13) % 50);
-
-            setTimeout(() => {
-                updateMetric('grocery', groceryScore);
-                updateMetric('fresh', freshScore);
-                updateMetric('transport', transportScore);
-
-                // Update status
-                const avg = (groceryScore + freshScore + transportScore) / 3;
-                const badge = document.getElementById('statusBadge');
-
-                if (avg < 42) {
-                    badge.textContent = '⚠️ Food Desert Risk';
+                if (miles > line) {
+                    badge.textContent = 'Low access';
                     badge.className = 'status-badge status-risk';
-                } else if (avg < 58) {
-                    badge.textContent = '🔶 Moderate Access';
+                    why.textContent = 'You’re past the USDA’s line, which is ' + lineText + '.';
+                } else if (!car && miles > 0.5) {
+                    badge.textContent = 'Low access without a car';
                     badge.className = 'status-badge status-moderate';
+                    why.textContent = 'The USDA also looks at homes with no car that are more than half a mile from a big grocery store.';
                 } else {
-                    badge.textContent = '✅ Good Access';
+                    badge.textContent = 'Within the USDA’s line';
                     badge.className = 'status-badge status-good';
+                    why.textContent = 'The line is ' + lineText + (car ? '.' : ', or half a mile if you don’t have a car.');
                 }
-            }, 100);
-
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function updateMetric(name, score) {
-            const bar = document.getElementById(name + 'Bar');
-            const value = document.getElementById(name + 'Value');
-
-            bar.style.width = score + '%';
-
-            if (score > 55) {
-                bar.style.background = '#10B981';
-                value.textContent = 'Good';
-            } else if (score > 40) {
-                bar.style.background = '#F59E0B';
-                value.textContent = 'Moderate';
-            } else {
-                bar.style.background = '#EF4444';
-                value.textContent = 'Limited';
             }
-        }
+
+            form.addEventListener('input', check);
+            check();
+        })();
     </script>
 
   <!-- Shared Navbar JavaScript -->
