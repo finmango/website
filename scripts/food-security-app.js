@@ -96,10 +96,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (indexVal !== undefined) {
                 // Barometer thresholds adjusted: <90 Green, 90-119 Yellow, 120-144 Orange, >=145 Red
                 // (Lowered red threshold to include WV, AR, KY which have documented food challenges)
-                if (indexVal < 90) return '#79BF1F';  // Green (Low)
-                if (indexVal < 120) return '#FFD596'; // Yellow (Moderate)
-                if (indexVal < 145) return '#FF9000'; // Orange (Elevated)
-                return '#8E2A00'; // Red (High)
+                if (indexVal < 90) return '#7FB58A';  // Green (Low)
+                if (indexVal < 120) return '#FADCAF'; // Yellow (Moderate)
+                if (indexVal < 145) return '#F39B3C'; // Orange (Elevated)
+                return '#A3441A'; // Red (High)
             }
         }
 
@@ -116,15 +116,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         const inverted = indicator === 'snap_benefit' || indicator === 'grocery_access';
 
         if (inverted) {
-            if (value >= t.low) return '#79BF1F';
-            if (value >= t.moderate) return '#FFD596';
-            if (value >= t.elevated) return '#FF9000';
-            return '#8E2A00';
+            if (value >= t.low) return '#7FB58A';
+            if (value >= t.moderate) return '#FADCAF';
+            if (value >= t.elevated) return '#F39B3C';
+            return '#A3441A';
         } else {
-            if (value <= t.low) return '#79BF1F';
-            if (value <= t.moderate) return '#FFD596';
-            if (value <= t.elevated) return '#FF9000';
-            return '#8E2A00';
+            if (value <= t.low) return '#7FB58A';
+            if (value <= t.moderate) return '#FADCAF';
+            if (value <= t.elevated) return '#F39B3C';
+            return '#A3441A';
         }
     }
 
@@ -258,7 +258,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 datasets: [{
                     label: 'Food Insecurity Rate (%)',
                     data: [10.5, 13.5, 12.8, 13.3, 13.5],
-                    borderColor: '#000000',
+                    borderColor: '#1E1B16',
                     backgroundColor: 'rgba(59, 130, 246, 0.1)',
                     fill: true,
                     tension: 0.4

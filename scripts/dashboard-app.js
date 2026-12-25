@@ -86,10 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Used for the bars on the downloadable image. Keep in sync with .lvl in
     // css/pages.css, js/fm-scores.js and barometer-embed.html.
     function getColorForValue(value) {
-        if (value < 90) return '#79BF1F';
-        if (value < 120) return '#FFD596';
-        if (value < 150) return '#FF9000';
-        return '#8E2A00';
+        if (value < 90) return '#7FB58A';
+        if (value < 120) return '#FADCAF';
+        if (value < 150) return '#F39B3C';
+        return '#A3441A';
     }
 
     // --- Provenance: what this reading actually used ---
@@ -599,10 +599,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#FF9000';
+        ctx.fillStyle = '#F39B3C';
         ctx.fillRect(0, 0, w, 18);
 
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = '#1E1B16';
         ctx.textBaseline = 'alphabetic';
         ctx.font = `700 26px ${face}`;
         ctx.fillText('Financial Health Barometer', pad, pad + 34);
@@ -627,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const x = pad + (i % 2) * colW;
             const y = rowTop + Math.floor(i / 2) * rowH;
 
-            ctx.fillStyle = '#000000';
+            ctx.fillStyle = '#1E1B16';
             ctx.font = `600 23px ${face}`;
             ctx.fillText(ind.label, x, y);
             ctx.font = `900 62px ${face}`;
@@ -646,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Footer rule
         const footY = h - pad - 42;
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = '#1E1B16';
         ctx.fillRect(pad, footY - 26, w - pad * 2, 2);
 
         // Wordmark
@@ -656,13 +656,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const logoW = (logo.width / logo.height) * logoH;
             ctx.drawImage(logo, pad, footY - 6, logoW, logoH);
         } else {
-            ctx.fillStyle = '#000000';
+            ctx.fillStyle = '#1E1B16';
             ctx.font = `900 34px ${face}`;
             ctx.fillText('FinMango', pad, footY + 26);
         }
 
         // Source line
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = '#1E1B16';
         ctx.font = `500 19px ${face}`;
         ctx.textAlign = 'right';
         ctx.fillText(`finmango.org/barometer, updated ${formatAsOfDate(DASHBOARD_DATA.as_of)}`,

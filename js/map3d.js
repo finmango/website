@@ -123,7 +123,7 @@ if(vK>.5){vec2 q=min(gl_FragCoord.xy,uRes-gl_FragCoord.xy)/(uRes.x*.045);float a
 vec3 n=normalize(vN);float d=max(dot(n,uSun),0.)/uSun.z;float top=step(.98,n.z),bev=step(.5,n.z)*(1.-top);
 float wall=.16+.62*min(d,1.)*s+.16*max(-n.x*.5-n.y*.5,0.);wall*=mix(.62,1.,smoothstep(-6.,70.,vZ));
 float lit=mix(wall,mix(.34,1.,s),max(top,bev));
-vec3 deep=vC*vC*vec3(.80,.66,.70);vec3 c=mix(deep,vC,clamp(lit,0.,1.));
+vec3 deep=mix(vC*vC*vec3(.80,.66,.70),vC*vec3(.86,.76,.74),.72);vec3 c=mix(deep,vC,clamp(lit,0.,1.));
 c=mix(c,vec3(1.),bev*.42*s);
 c=mix(c,uRim,vOn*bev);
 o=vec4(c,1.);}`);
@@ -144,7 +144,7 @@ o=vec4(c,1.);}`);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(pM); gl.uniformMatrix4fv(u(pM, 'uM'), false, c.m); gl.uniformMatrix4fv(u(pM, 'uL'), false, LM);
       gl.uniform1fv(u(pM, 'uH'), H); gl.uniform3fv(u(pM, 'uC'), C); gl.uniform1f(u(pM, 'uSel'), sel); gl.uniform3fv(u(pM, 'uSun'), sun);
-      gl.uniform3fv(u(pM, 'uShade'), opt.shade || [0.16, 0.05, 0.1]); gl.uniform3fv(u(pM, 'uRim'), opt.rim || [0.11, 0.04, 0.08]); gl.uniform2f(u(pM, 'uRes'), cv.width, cv.height); gl.uniform1f(u(pM, 'uGround'), opt.ground ?? 0.2);
+      gl.uniform3fv(u(pM, 'uShade'), opt.shade || [0.24, 0.2, 0.15]); gl.uniform3fv(u(pM, 'uRim'), opt.rim || [0.12, 0.1, 0.08]); gl.uniform2f(u(pM, 'uRes'), cv.width, cv.height); gl.uniform1f(u(pM, 'uGround'), opt.ground ?? 0.15);
       gl.drawArrays(gl.TRIANGLES, 0, nState + 6);
     };
   } else {
@@ -158,7 +158,7 @@ o=vec4(c,1.);}`);
         const h = Math.max(1.6, H[s]), n = Math.ceil(h / 2);
         g.fillStyle = css(s, 0.62); g.strokeStyle = css(s, 0.62); g.lineWidth = 0.6;
         for (let i = 0; i < n; i++) { trace(r, h * i / n); g.fill(); }
-        trace(r, h); g.fillStyle = css(s, 1); g.fill(); g.strokeStyle = s === sel ? '#000000' : 'rgba(255,255,255,.75)'; g.lineWidth = s === sel ? 2.4 : 0.8; g.stroke();
+        trace(r, h); g.fillStyle = css(s, 1); g.fill(); g.strokeStyle = s === sel ? '#1E1B16' : 'rgba(255,255,255,.75)'; g.lineWidth = s === sel ? 2.4 : 0.8; g.stroke();
       });
     };
   }
@@ -214,9 +214,8 @@ function mount(host, opt) {
   };
   try { map = makeMap(cv, GEO, { onTag: place }); } catch (e) { host.hidden = true; return { update() {}, ok: false }; }
   const sync = () => {
-    const on = over || d.sel, t = d.tags[on] || ['', ''], c = d.colors[on] || [255, 200, 80];
+    const on = over || d.sel, t = d.tags[on] || ['', ''];
     name.textContent = t[0]; val.textContent = t[1];
-    val.style.color = css(c.map((v) => v + (255 - v) * 0.35));
     map.set(d.heights, d.colors, on, { zoom: d.zoom || 1, shiftX: 0, shiftY: 0, pitch: d.pitch || 0.84 });
   };
   const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };

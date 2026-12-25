@@ -2,7 +2,7 @@
 (function () {
   const host = document.getElementById('lab-map'), $ = (id) => document.getElementById(id);
   if (!host || typeof YOUNG_ADULT_DATA === 'undefined' || !window.FMMap) return;
-  const D = YOUNG_ADULT_DATA, HEAT = [[0, '#FFE3BF'], [0.35, '#FFC06A'], [0.6, '#FF9000'], [0.82, '#C94A00'], [1, '#5A1700']].map(FMMap.rgb);
+  const D = YOUNG_ADULT_DATA, HEAT = [[0, '#FCEBD2'], [0.35, '#F9CC90'], [0.6, '#F2A450'], [0.82, '#CF6F2B'], [1, '#8A3A16']].map(FMMap.rgb);
   const states = Object.entries(D.states).map(([k, s]) => ({ a: s.abbr || k.replace('US-', ''), s })).sort((x, y) => x.s.name.localeCompare(y.s.name));
   const LIST = {
     student_debt: { as: (v) => '$' + v.toLocaleString('en-US'), say: 'is what the average graduate with loans owes', src: 'Student debt at graduation, class of 2023, from TICAS.' },

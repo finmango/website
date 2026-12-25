@@ -22,7 +22,7 @@
     <meta property="og:title" content="Financial Health Barometer | US Economic Stress by State">
     <meta property="og:description"
         content="Track financial anxiety, food insecurity, housing stress, and affordability across all 50 US states and DC. Built from official BLS, Census, FRED and HUD data, updated daily.">
-    <meta property="og:image" content="https://www.finmango.org/og-barometer.png?v=20261223">
+    <meta property="og:image" content="https://www.finmango.org/og-barometer.png?v=20261225">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="FinMango">
@@ -34,7 +34,7 @@
     <meta name="twitter:title" content="Financial Health Barometer | US Economic Stress by State">
     <meta name="twitter:description"
         content="Track financial anxiety, food insecurity, housing stress, and affordability across all 50 US states and DC, from official government data.">
-    <meta name="twitter:image" content="https://www.finmango.org/og-barometer.png?v=20261223">
+    <meta name="twitter:image" content="https://www.finmango.org/og-barometer.png?v=20261225">
     <meta name="twitter:site" content="@finmango">
 
     <!-- Structured Data / JSON-LD -->
@@ -85,8 +85,8 @@
 
     <!-- Chart.js (pinned version for reliability) -->
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=610b6182">
-  <link rel="stylesheet" href="css/pages.css?v=86674944">
+  <link rel="stylesheet" href="css/site.css?v=b899aea5">
+  <link rel="stylesheet" href="css/pages.css?v=97ca3a1c">
 </head>
 
 <body>
@@ -161,7 +161,7 @@
         <a href="posts.html">Ambassador Notes</a>
         <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
       </div></details>
-      <div class="ends"><a href="donate.html" style="background:#FF9000;color:#000">Donate</a></div>
+      <div class="ends"><a href="donate.html">Donate</a></div>
     </div>
   </nav>
   <!-- /chrome:nav -->
@@ -183,16 +183,16 @@
       <div class="map-row">
         <div class="map-col">
           <div id="state-map"></div>
-          <div class="key pad"><span><i style="background: #79BF1F"></i>Low, under 90</span><span><i style="background: #FFD596"></i>Moderate, 90 to 119</span><span><i style="background: #FF9000"></i>Elevated, 120 to 149</span><span><i style="background: #8E2A00"></i>High, 150 and up</span><em>Drag the map to turn it. Tap a state.</em></div>
+          <div class="key"><span><i style="background: var(--low)"></i>Low, under 90</span><span><i style="background: var(--moderate)"></i>Moderate, 90 to 119</span><span><i style="background: var(--elevated)"></i>Elevated, 120 to 149</span><span><i style="background: var(--high)"></i>High, 150 and up</span><em>Drag the map to turn it. Tap a state.</em></div>
         </div>
         <div class="state-col" id="state">
-          <label for="where" style="display: block; font-weight: 700; font-size: 20px">How is your state doing?</label>
+          <label for="where" class="h4">How is your state doing?</label>
           <div class="pick"><select id="where"></select></div>
           <div aria-live="polite">
-            <p id="st-name" style="margin-top: 20px; font-weight: 700; font-size: 20px; line-height: 1.2"></p>
+            <p id="st-name" class="st-name"></p>
             <p class="st-big"><b id="st-value">--</b><span class="lvl" id="st-level"></span></p>
-            <p id="st-place" style="margin-top: 10px; font-size: 18px; line-height: 1.4"></p>
-            <p id="st-why" style="margin-top: 12px; font-weight: 600; font-size: 20px; line-height: 1.32"></p>
+            <p id="st-place" class="st-place"></p>
+            <p id="st-why" class="st-why"></p>
           </div>
           <div class="st-rest" id="st-rest"></div>
           <div class="st-share"><span>Share this state</span><button type="button" id="share-copy-link">Copy link</button><button type="button" id="share-download-card">Download image</button><a id="share-x" href="https://x.com" target="_blank" rel="noopener noreferrer">X</a><a id="share-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
@@ -219,12 +219,12 @@
       <button type="button" class="btn line" id="rank-more" style="margin-top: 26px">Show all 50 states and D.C.</button>
     </section>
 
-    <section class="leaf sec" id="method">
+    <section class="wash sec" id="method">
       <div class="row" style="align-items: flex-start; gap: 32px clamp(40px, 6vw, 96px)">
         <div style="flex: 1 1 360px">
           <h2 class="h2">How we build the scores.</h2>
           <p class="lede" style="max-width: 440px">Higher means more stress. Compare states on the same score, not one score against another.</p>
-          <a href="#methodology" class="btn" style="margin-top: 26px">Read the full method</a>
+          <a href="#methodology" class="btn line" style="margin-top: 26px">Read the full method</a>
         </div>
         <dl class="how">
           <dt>Financial Anxiety</dt><dd>Starts with unemployment, from the Bureau of Labor Statistics.</dd>
@@ -237,9 +237,9 @@
       </div>
     </section>
 
-    <section class="black sec" id="use">
+    <section class="sec" id="use" style="padding-bottom: 0">
       <h2 class="h2">Use it in your own work.</h2>
-      <div class="acts" style="gap: 6px clamp(24px, 3vw, 44px)"><button type="button" class="link hot" id="download-csv">Download CSV</button><button type="button" class="link hot" id="download-json">Download JSON</button><button type="button" class="link hot" id="copy-citation">Copy citation</button><a class="link hot" href="https://github.com/finmango/research/blob/main/WHITEPAPER_2025.md" target="_blank" rel="noopener noreferrer">Read the whitepaper</a><button type="button" class="link hot" id="embed-widget">Embed it on your site</button><a class="link hot" href="barometer-validation.html">How we check it</a></div>
+      <div class="acts" style="gap: 6px clamp(24px, 3vw, 44px)"><button type="button" class="link" id="download-csv">Download CSV</button><button type="button" class="link" id="download-json">Download JSON</button><button type="button" class="link" id="copy-citation">Copy citation</button><a class="link" href="https://github.com/finmango/research/blob/main/WHITEPAPER_2025.md" target="_blank" rel="noopener noreferrer">Read the whitepaper</a><button type="button" class="link" id="embed-widget">Embed it on your site</button><a class="link" href="barometer-validation.html">How we check it</a></div>
     </section>
 
     <section class="sec" id="methodology">

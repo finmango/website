@@ -26,9 +26,9 @@
     // tuned for the ink ground, which is why .map-plate in research.html is
     // ink. Keep in sync with .map-legend-color there.
     function getColorForValue(val) {
-        if (val < 90) return '#79BF1F';  // leaf
-        if (val < 120) return '#FFD596'; // pale mango
-        if (val < 150) return '#FF9000'; // mango
+        if (val < 90) return '#7FB58A';  // leaf
+        if (val < 120) return '#FADCAF'; // pale mango
+        if (val < 150) return '#F39B3C'; // mango
         return '#C23A00';                // rust
     }
 

@@ -27,7 +27,7 @@
     text('fit-v', Math.round(share * 100) + '%');
     text('most-v', about(Math.floor(most / 1000) * 1000)); text('cash-v', about(price * (down + CLOSING)));
     text('cash-p', usd(price * down) + ' down, plus about ' + usd(price * CLOSING) + ' in closing costs.');
-    const parts = [['The loan', pi, '#FF9000', usd(loan) + ' over ' + years + ' years at ' + num('rate').toFixed(2) + '%'], ['Property tax', tax, '#79BF1F', 'About 1.2% of the price a year. It varies a lot by county.'], ['Home insurance', ins, '#FFD596', ''], ['Mortgage insurance', pmi, '#8E2A00', 'You pay this until you own 20%.'], ['HOA dues', t.hoa, '#FFFFFF', '']].filter((p) => p[1] > 0);
+    const parts = [['The loan', pi, '#F39B3C', usd(loan) + ' over ' + years + ' years at ' + num('rate').toFixed(2) + '%'], ['Property tax', tax, '#7FB58A', 'About 1.2% of the price a year. It varies a lot by county.'], ['Home insurance', ins, '#FADCAF', ''], ['Mortgage insurance', pmi, '#A3441A', 'You pay this until you own 20%.'], ['HOA dues', t.hoa, '#D9D4C8', '']].filter((p) => p[1] > 0);
     $('parts').innerHTML = parts.map((p) => '<i style="flex:' + p[1] + ';background:' + p[2] + '"></i>').join('');
     $('bill').innerHTML = parts.map((p) => '<tr><th scope="row"><i class="sw" style="background:' + p[2] + '"></i>' + p[0] + (p[3] ? '<br><span class="small">' + p[3] + '</span>' : '') + '</th><td>' + usd(p[1]) + '</td></tr>').join('') + '<tr class="sum"><th scope="row">Every month</th><td>' + usd(total) + '</td></tr>';
     const r = num('rate'), at = (x) => usd(loanCost(loan, x / 100, years) + total - pi), low = Math.max(0.5, r - 1);

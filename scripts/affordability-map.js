@@ -91,16 +91,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         if (higherIsBad) {
-            if (value < t.low) return '#79BF1F'; // Green
-            if (value < t.moderate) return '#FFD596'; // Yellow
-            if (value < t.elevated) return '#FF9000'; // Orange
-            return '#8E2A00'; // Red
+            if (value < t.low) return '#7FB58A'; // Green
+            if (value < t.moderate) return '#FADCAF'; // Yellow
+            if (value < t.elevated) return '#F39B3C'; // Orange
+            return '#A3441A'; // Red
         } else {
             // For income, higher is better
-            if (value > t.low) return '#79BF1F';
-            if (value > t.moderate) return '#FFD596';
-            if (value > t.elevated) return '#FF9000';
-            return '#8E2A00';
+            if (value > t.low) return '#7FB58A';
+            if (value > t.moderate) return '#FADCAF';
+            if (value > t.elevated) return '#F39B3C';
+            return '#A3441A';
         }
     }
 

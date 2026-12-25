@@ -14,7 +14,7 @@
   /* Map of the four scores */
   const host = $('score-map'), S = window.FMScores;
   if (host && S && window.FMMap && typeof DASHBOARD_DATA !== 'undefined') {
-    const HEAT = [[55, '#5C9A10'], [89.99, '#8CCB35'], [90, '#FFE3BF'], [119.99, '#FFC06A'], [120, '#FFA51F'], [149.99, '#F06400'], [150, '#B53A00'], [200, '#160500']].map(FMMap.rgb);
+    const HEAT = [[55, '#5E9A6E'], [89.99, '#9CC9A4'], [90, '#FCEBD2'], [119.99, '#F9CC90'], [120, '#F5AF62'], [149.99, '#DF8233'], [150, '#C2602A'], [200, '#8A3A18']].map(FMMap.rgb);
     const states = Object.values(DASHBOARD_DATA.states).filter((s) => s.abbr);
     let key = 'financial_anxiety', sel = 'OH';
     const map = FMMap.mount(host, { onPick: (a) => { sel = a; draw(); } });

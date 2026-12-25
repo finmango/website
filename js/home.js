@@ -2,7 +2,7 @@
 (function () {
   if (typeof DASHBOARD_DATA === 'undefined' || !window.FMMap) { const m = document.getElementById('map'); if (m) m.hidden = true; return; }
   const $ = (id) => document.getElementById(id), S = window.FMScores;
-  const RENT = [[0.1, '#5C9A10'], [0.3, '#8CCB35'], [0.3001, '#FFD596'], [0.42, '#FFB54A'], [0.58, '#FF9000'], [0.7, '#F06400'], [0.8, '#B53A00'], [0.9, '#3A0D00'], [1.05, '#0D0300']].map(FMMap.rgb);
+  const RENT = [[0.1, '#5E9A6E'], [0.3, '#9CC9A4'], [0.3001, '#FBE3C0'], [0.42, '#F9CC90'], [0.58, '#F2A450'], [0.7, '#E38938'], [0.8, '#C76A2B'], [0.9, '#A04C20'], [1.05, '#7E3616']].map(FMMap.rgb);
 
   // The four national scores
   S.LIST.forEach((s) => {

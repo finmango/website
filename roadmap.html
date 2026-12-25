@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.finmango.org/roadmap.html">
   <meta property="og:title" content="Roadmap — FinMango">
   <meta property="og:description" content="What we're working on now, what's next, and what we've shipped.">
-  <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20261223">
+  <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20261225">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="favicon.png">
   <script>
@@ -21,27 +21,15 @@
   </script>
 
   <style>
-    :root {
---ink: #000000;--orange-deep: #E07F00;
---ink-faint: rgba(0, 0, 0,.58);
---ink-line-soft: rgba(0, 0, 0,.06);
---gutter: 2rem;
-    }
+    :root { --ink-faint: var(--ink-2); --ink-line-soft: var(--line); --max-width: none; --gutter: var(--edge); }
     body { font-family: var(--font-body); background: var(--paper); color: var(--ink); line-height: 1.55; font-size: 17px;
       -webkit-font-smoothing: antialiased; font-feature-settings: "ss01" on, "cv11" on; }
     a { color: var(--accent-text); }
-    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; }
-    /* the mark PNG carries built-in transparent padding, so render it larger
-       with negative margins to keep the nav height unchanged */
-    .logo .mark { width: 40px; height: 40px; margin: -6px -8px -6px -7px; display: grid; place-items: center; }
-    .logo .mark img { width: 100%; height: 100%; object-fit: contain; }
-    nav .back { font-size: 1.02rem; font-weight: 600; text-decoration: none; color: var(--ink-dim); }
-    nav .back:hover { color: var(--ink); }
+    .wrap { max-width: none; margin: 0; padding: 0 var(--edge); }
 
     /* hero */
-    header.hero { padding: 3.5rem 0 2.2rem; }
-    h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -.042em; line-height: .98; margin: .8rem 0 .9rem; }
+    .hero { padding: calc(var(--nav-h) + clamp(24px, 3vw, 52px)) 0 1.6rem; }
+    h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -.042em; line-height: 1.06; margin: .8rem 0 .9rem; }
     .hero p { color: var(--ink-dim); max-width: 560px; }
     .updated {  font-size: 0.95rem; color: var(--ink-faint); margin-top: 1rem;   }
 
@@ -53,17 +41,15 @@
     .h-head .count {  font-size: 0.95rem; color: var(--ink-faint); }
     .h-blurb { font-size: 1rem; color: var(--ink-faint); margin: -0.6rem 0 1rem; }
     .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; }
-    .item { background: #fff; border: 1px solid var(--ink-line-soft); border-radius: 10px; padding: 1rem 1.1rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0,.04); --accent-text: #000;
-    }
-    .item h3 { font-size: .98rem; letter-spacing: -.01em; line-height: 1.35; }
-    .item p { font-size: 1rem; color: var(--ink-dim); margin-top: .4rem; }
-    .item .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
+    .items .item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+    .items .item h3 { font-size: .98rem; letter-spacing: -.01em; line-height: 1.35; }
+    .items .item p { font-size: 1rem; color: var(--ink-dim); margin-top: .4rem; }
+    .items .item .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
     .tag { font-size: 0.95rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; background: var(--ink-line-soft); color: var(--ink-dim); }
 
     /* public pages / field notes */
     section.notes { padding: 2.2rem 0; }
-    .note { background: #fff; border: 1px solid var(--ink-line-soft); border-radius: 12px; padding: 1.3rem 1.5rem; margin-bottom: 1rem; --accent-text: #000; }
+    .note { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.5rem; margin-bottom: 1rem; --accent-text: var(--ink); }
     .note summary { cursor: pointer; font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em; list-style: none; display: flex; gap: .5rem; align-items: center; }
     .note summary::-webkit-details-marker { display: none; }
     .note summary::after { content: '+'; margin-left: auto; color: var(--ink-faint); font-weight: 400; font-size: 1.2rem; }
@@ -76,7 +62,7 @@
     .md ul, .md ol { margin: .45rem 0 .45rem 1.3rem; }
     .md blockquote { border-left: 3px solid var(--orange); padding-left: .9rem; margin: .7rem 0; color: var(--ink-dim); }
     .md code {  font-size: .8em; background: var(--ink-line-soft); padding: .06rem .3rem; border-radius: 4px; }
-    .md pre { background: #14140F; color: #FFFFFF; padding: .8rem 1rem; border-radius: 8px; overflow-x: auto; margin: .7rem 0; }
+    .md pre { background: var(--wash); color: var(--ink); padding: .8rem 1rem; border-radius: 8px; overflow-x: auto; margin: .7rem 0; }
     .md pre code { background: none; padding: 0; }
     .md hr { border: none; border-top: 1px solid var(--ink-line); margin: 1.1rem 0; }
     .md li.task { list-style: none; margin-left: -1.25rem; }
@@ -92,23 +78,90 @@
     .state { padding: 4rem 0; text-align: center; color: var(--ink-faint); }
     .state .big { font-size: 2.2rem; }
     .state p { margin-top: .6rem; }
-    footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    footer p { font-size: 1rem; color: var(--ink-faint); }
-    footer a { font-size: 1rem; font-weight: 600; }
+    .live-note { font-size: 1rem; color: var(--ink-2); padding-top: 1rem; padding-bottom: clamp(56px, 7vw, 104px); }
 
     @media (max-width: 560px) { .items { grid-template-columns: 1fr; } }
   </style>
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=b899aea5">
 </head>
 
 <body>
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="index.html"><span class="mark"><img src="favicon.png" alt=""></span>FinMango</a>
-      <a class="back" href="get-involved.html">Get involved →</a>
+  <!-- chrome:nav active="about.html" -->
+  <nav id="nav" aria-label="Main">
+    <div class="bar">
+      <a href="index.html" class="home"><img src="images/brand/finmango.svg" alt="FinMango" width="186" height="73"></a>
+      <div class="desk">
+        <div class="item"><a href="research.html" class="lead" data-section="research">Research</a><div class="drop">
+          <a href="barometer.html">Financial Health Barometer</a>
+          <a href="covid-19-open-data-project.html">COVID-19 Open Data</a>
+          <a href="research-publications.html">Publications</a>
+          <a href="research-reports.html">Case studies and briefs</a>
+          <a href="affordability-lab.html">Affordability Lab</a>
+        </div></div>
+        <div class="item"><a href="index.html#programs" class="lead" data-section="programs">Programs</a><div class="drop">
+          <a href="education.html">Millionaire Mindset</a>
+          <a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers</a>
+          <a href="ambassadors.html">Ambassadors</a>
+        </div></div>
+        <div class="item"><a href="resources.html" class="lead" data-section="help">Get help</a><div class="drop">
+          <a href="food-assistance-calculator.html">Paying for food</a>
+          <a href="food-desert-analyzer.html">Finding food near you</a>
+          <a href="disaster-desk.html">After a disaster</a>
+          <a href="housing-calculator.html">The real cost of a home</a>
+          <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="financial-health-check.html">Check your financial health</a>
+          <a href="resources.html" class="more">All lessons and tools</a>
+        </div></div>
+        <div class="item end"><a href="about.html" class="lead" data-section="about" aria-current="true">About</a><div class="drop">
+          <a href="about.html" aria-current="page">About FinMango</a>
+          <a href="history.html">Our history</a>
+          <a href="approach.html">Our approach</a>
+          <a href="posts.html">Ambassador Notes</a>
+          <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
+        </div></div>
+      </div>
+      <a href="donate.html" class="fund">Donate</a>
+      <a href="get-involved.html" class="give">Get involved</a>
+      <button type="button" class="burger" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="lines" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 6h24M3 15h24M3 24h24"/></svg>
+        <svg class="x" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l18 18M24 6L6 24"/></svg>
+      </button>
+    </div>
+    <div class="phone" id="mobileMenu">
+      <details name="menu" data-section="research"><summary>Research<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="research.html">All our research</a>
+        <a href="barometer.html">Financial Health Barometer</a>
+        <a href="covid-19-open-data-project.html">COVID-19 Open Data</a>
+        <a href="research-publications.html">Publications</a>
+        <a href="research-reports.html">Case studies and briefs</a>
+        <a href="affordability-lab.html">Affordability Lab</a>
+      </div></details>
+      <details name="menu" data-section="programs"><summary>Programs<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="education.html">Millionaire Mindset</a>
+        <a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers</a>
+        <a href="ambassadors.html">Ambassadors</a>
+      </div></details>
+      <details name="menu" data-section="help"><summary>Get help<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="food-assistance-calculator.html">Paying for food</a>
+        <a href="food-desert-analyzer.html">Finding food near you</a>
+        <a href="disaster-desk.html">After a disaster</a>
+        <a href="housing-calculator.html">The real cost of a home</a>
+        <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="financial-health-check.html">Check your financial health</a>
+        <a href="resources.html">All lessons and tools</a>
+      </div></details>
+      <details name="menu" data-section="about" open><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="about.html" aria-current="page">About FinMango</a>
+        <a href="history.html">Our history</a>
+        <a href="approach.html">Our approach</a>
+        <a href="posts.html">Ambassador Notes</a>
+        <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
+      </div></details>
+      <div class="ends"><a href="donate.html">Donate</a></div>
     </div>
   </nav>
+  <!-- /chrome:nav -->
 
   <header class="hero">
     <div class="wrap">
@@ -123,12 +176,26 @@
     <div class="state" id="loadingState"><span class="big">🥭</span><p>Loading the roadmap…</p></div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p>This page is generated live from our internal team workspace — only items the team marks public appear here.</p>
-      <a href="index.html">finmango.org</a>
+  <p class="wrap live-note">This page is generated live from our internal team workspace — only items the team marks public appear here.</p>
+
+  <!-- chrome:footer -->
+  <footer id="foot">
+    <div class="cols">
+      <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a></div>
+      <div class="map">
+        <div><p>Research</p><a href="barometer.html">Barometer</a><a href="covid-19-open-data-project.html">COVID-19 Open Data</a><a href="research-publications.html">Publications</a><a href="research-reports.html">Case studies</a><a href="affordability-lab.html">Affordability Lab</a><a href="https://github.com/finmango/research" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div><p>Programs</p><a href="education.html">Millionaire Mindset</a><a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers</a><a href="ambassadors.html">Ambassadors</a></div>
+        <div><p>Get help</p><a href="food-assistance-calculator.html">Paying for food</a><a href="food-desert-analyzer.html">Food near you</a><a href="disaster-desk.html">After a disaster</a><a href="housing-calculator.html">Cost of a home</a><a href="rent-vs-buy.html">Rent or buy</a><a href="resources.html">All lessons and tools</a></div>
+        <div><p>FinMango</p><a href="about.html">About</a><a href="history.html">Our history</a><a href="approach.html">Our approach</a><a href="posts.html">Ambassador Notes</a><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a><a href="get-involved.html">Volunteer</a><a href="mailto:hello@finmango.org?subject=Partnership%20Inquiry">Partner with us</a><a href="donate.html">Donate</a></div>
+      </div>
+    </div>
+    <div class="base">
+      <div class="social"><a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer" aria-label="FinMango on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.instagram.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="FinMango on Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://x.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="FinMango on X"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="mailto:hello@finmango.org" aria-label="Email FinMango"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg></a></div>
+      <p>FinMango is a 501(c)(3) nonprofit. <span>EIN 81-2543425.</span></p>
+      <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
   </footer>
+  <!-- /chrome:footer -->
 
   <script>
     (function () {
@@ -295,6 +362,49 @@
         });
     })();
   </script>
+  <!-- chrome:script -->
+  <script>
+    // Header: line under it once the page scrolls (null-safe: embeds may strip the header)
+    (function () {
+      const nav = document.getElementById('nav');
+      if (!nav) return;
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Desktop: Escape closes an open dropdown
+      nav.querySelectorAll('.item').forEach(item => {
+        item.addEventListener('keydown', e => { if (e.key === 'Escape') { item.classList.add('shut'); item.querySelector('.lead').focus(); } });
+        item.addEventListener('mouseenter', () => item.classList.remove('shut'));
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) item.classList.remove('shut'); });
+      });
+
+      // Phone menu
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      const show = open => {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      btn.addEventListener('click', () => show(!nav.classList.contains('open')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) show(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { show(false); btn.focus(); } });
+      window.matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) show(false); });
+    })();
+
+    // Smooth scroll for links within the page
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const id = this.getAttribute('href');
+        const target = id.length > 1 && document.querySelector(id);
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+  <!-- /chrome:script -->
 </body>
 
 </html>

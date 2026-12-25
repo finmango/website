@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof DASHBOARD_DATA === 'undefined') return;
   const $ = (id) => document.getElementById(id), S = window.FMScores, api = window.FMBarometer;
   const D = DASHBOARD_DATA, US = D.national, states = Object.values(D.states).map((s) => Object.assign({ n: S.stateName(s) }, s)).sort((a, b) => a.n.localeCompare(b.n));
-  const HEAT = [[55, '#5C9A10'], [89.99, '#8CCB35'], [90, '#FFE3BF'], [119.99, '#FFC06A'], [120, '#FFA51F'], [149.99, '#F06400'], [150, '#B53A00'], [200, '#160500']].map(FMMap.rgb);
+  const HEAT = [[55, '#5E9A6E'], [89.99, '#9CC9A4'], [90, '#FCEBD2'], [119.99, '#F9CC90'], [120, '#F5AF62'], [149.99, '#DF8233'], [150, '#C2602A'], [200, '#8A3A18']].map(FMMap.rgb);
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const real = (v) => typeof v === 'number' && isFinite(v), show = (v) => (real(v) ? (v % 1 ? v.toFixed(1) : String(v)) : '--');
   const val = (st, k) => (st[k] || {}).value, nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let g = 0; g <= top; g += step) grid += '<div class="g" style="top:' + Y(g).toFixed(2) + '%"><span>' + g + '</span></div>';
     const ticks = pts.map((p, i) => { const [y, m] = p.date.split('-').map(Number); return years === 1 ? (i % 3 === 0 && [i, MONTHS[m - 1].slice(0, 3)]) : (m === 1 && (years === 5 || y % 2 === 1) && [i, y]); }).filter(Boolean).filter((t) => X(t[0]) < 97);
     const spot = at === null ? null : Math.max(0, Math.min(n - 1, at)), last = vals[n - 1];
-    chart.innerHTML = grid + '<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L' + line + 'L100 100Z" fill="#FFE3BF"/><path d="M' + line + '" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+    chart.innerHTML = grid + '<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L' + line + 'L100 100Z" fill="#FEF3E4"/><path d="M' + line + '" fill="none" stroke="#1E1B16" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
       + '<i class="end" style="top:' + Y(last) + '%"></i><b class="endv" style="top:' + Y(last) + '%">' + last + '</b>'
       + (spot === null && peak !== n - 1 ? '<span class="peak" style="left:' + X(peak) + '%;top:' + Y(high) + '%;transform:' + side(X(peak)) + '">' + high + ' in ' + when(peak) + '</span>' : '')
       + (spot !== null ? '<i class="bar" style="left:' + X(spot) + '%"></i><i class="dot" style="left:' + X(spot) + '%;top:' + Y(vals[spot]) + '%"></i><span class="tip" style="left:' + X(spot) + '%;transform:' + side(X(spot)) + '"><b>' + vals[spot] + '</b>' + when(spot) + '</span>' : '')
