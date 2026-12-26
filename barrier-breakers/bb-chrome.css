@@ -1,42 +1,60 @@
-/* Barrier Breakers header and footer. Self-contained so any page can use it. */
-.bb-nav, .bb-foot { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+/* Barrier Breakers header and footer, in the FinMango type and colours.
+   Self-contained so any page can use it. It also sets the variables that
+   css/pages.css needs, because these pages don't load css/site.css. */
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/schibsted-grotesk-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/schibsted-grotesk-latin.woff2') format('woff2'); }
+:root {
+  --mango: #FF9000; --mango-soft: #FFA938; --leaf: #79BF1F; --mango-tint: #FFF3E3; --leaf-tint: #F0F6E7; --wash: #F8F7F3; --paper: #FFFFFF; --ink: #1E1B16; --ink-2: #5C574C; --line: #E5E1D9; --field: #8C867A; --low: #7FB58A; --moderate: #FADCAF; --elevated: #F39B3C; --high: #A3441A;
+  --edge: max(clamp(20px, 4.5vw, 64px), calc((100vw - 1312px) / 2)); --nav-h: 0px;
+  --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+.bb-nav, .bb-foot { font-family: var(--font-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 .bb-nav, .bb-foot { margin: 0; padding: 0; border: 0; width: auto; height: auto; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .bb-nav *, .bb-foot * { box-sizing: border-box; margin: 0; padding: 0; }
-.bb-wrap { max-width: 1120px; margin: 0 auto; padding: 0 2.5rem; }
+.bb-wrap { padding: 0 var(--edge); }
 
-.bb-nav { position: sticky; top: 0; z-index: 50; background: #0B0B0C; color: #FAFAF7; }
-.bb-nav .bb-wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+/* The wrapper is what sticks: a sticky nav inside a wrapper its own height would scroll away. */
+#bb-header { position: sticky; top: 0; z-index: 50; }
+.bb-nav { position: relative; background: var(--ink); color: #fff; }
+.bb-nav .bb-wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 24px; }
 .bb-logo { display: inline-flex; align-items: center; flex: none; }
-.bb-logo img { height: 46px; width: auto; display: block; }
+.bb-logo img { height: 42px; width: auto; display: block; }
+.bb-by { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 48px; margin: 0 auto 0 -8px; padding: 0 4px; color: rgba(255, 255, 255, .86); font-weight: 500; font-size: 16px; text-decoration: none; }
+.bb-by img { height: 32px; width: auto; display: block; }
+.bb-by:hover span { text-decoration: underline; text-decoration-color: var(--mango); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .bb-links { display: flex; align-items: center; gap: 2px; list-style: none; }
-.bb-links a { display: block; padding: 10px 13px; color: rgba(250, 250, 247, .72); text-decoration: none; font-weight: 500; font-size: 17px; }
-.bb-links a:hover { color: #FAFAF7; }
-.bb-links a[aria-current="page"] { color: #FAFAF7; box-shadow: inset 0 -2px 0 #F25A27; }
+.bb-links a { display: block; padding: 10px 13px; color: #fff; text-decoration: none; font-weight: 500; font-size: 17px; white-space: nowrap; }
+.bb-links a:hover { text-decoration: underline; text-decoration-color: var(--mango); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.bb-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--mango); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .bb-right { display: flex; align-items: center; gap: 10px; }
-.bb-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 6px; background: #F25A27; color: #0B0B0C; font-weight: 600; font-size: 16px; text-decoration: none; }
-.bb-cta:hover { background: #FF7243; }
-.bb-burger { display: none; width: 42px; height: 42px; background: none; border: 1.5px solid rgba(250, 250, 247, .16); border-radius: 6px; color: #FAFAF7; cursor: pointer; align-items: center; justify-content: center; }
+.bb-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: var(--mango); color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.bb-cta:hover { background: var(--mango-soft); }
+.bb-burger { display: none; width: 48px; height: 48px; background: none; border: 1px solid rgba(255, 255, 255, .34); border-radius: 10px; color: #fff; cursor: pointer; align-items: center; justify-content: center; }
 .bb-burger svg { width: 20px; height: 20px; }
 
-.bb-foot { background: #0B0B0C; color: rgba(250, 250, 247, .72); font-size: 17px; }
+.bb-foot { background: var(--ink); color: #fff; font-size: 16px; }
 .bb-foot .bb-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; padding-top: 32px; padding-bottom: 32px; }
-.bb-foot a { color: rgba(250, 250, 247, .72); text-decoration: none; }
-.bb-foot a:hover { color: #FAFAF7; }
+.bb-foot a { color: #fff; text-decoration: none; }
+.bb-foot a:hover { text-decoration: underline; text-decoration-color: var(--mango); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .bb-foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .bb-foot .by { display: inline-flex; align-items: center; gap: 8px; }
-.bb-foot .by img { height: 18px; width: auto; }
+.bb-foot .by img { height: 34px; width: auto; }
 
-@media (max-width: 960px) {
-    .bb-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 4px 2.5rem 16px; background: #0B0B0C; }
+@media (max-width: 1270px) {
+    .bb-links { display: none; position: absolute; top: 80px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 4px var(--edge) 18px; background: var(--ink); }
     .bb-links.open { display: flex; }
-    .bb-links a { padding: 15px 0; font-size: 1.15rem; border-top: 1px solid rgba(250, 250, 247, .16); }
-    .bb-links a[aria-current="page"] { box-shadow: none; color: #F25A27; }
+    .bb-links a { padding: 15px 0; font-size: 19px; border-top: 1px solid rgba(255, 255, 255, .14); }
+    .bb-links a[aria-current="page"] { color: var(--mango); text-decoration: none; }
     .bb-burger { display: inline-flex; }
 }
 @media (max-width: 640px) {
-    .bb-wrap { padding: 0 1.15rem; }
-    .bb-links { padding: 4px 1.15rem 16px; }
+    .bb-links { padding: 4px var(--edge) 16px; }
     .bb-cta { display: none; }
-    .bb-logo img { height: 36px; }
+    .bb-nav .bb-wrap { gap: 18px; }
+    .bb-logo img { height: 31px; }
+    .bb-by { gap: 6px; font-size: 15px; }
+    .bb-by img { height: 27px; }
     .bb-foot .bb-wrap { flex-direction: column; align-items: flex-start; }
 }
+@media (max-width: 380px) { .bb-nav .bb-wrap { gap: 13px; } .bb-logo img { height: 28px; } .bb-by { gap: 5px; padding: 0 2px; font-size: 14px; } .bb-by img { height: 24px; } }
+@media (max-width: 340px) { .bb-logo img { height: 23px; } .bb-by img { height: 21px; } }

@@ -25,7 +25,8 @@
   if (head) {
     head.innerHTML =
       '<nav class="bb-nav" aria-label="Barrier Breakers"><div class="bb-wrap">' +
-        '<a class="bb-logo" href="index.html"><img src="img/logo-line-white.png?v=2" alt="Barrier Breakers" width="500" height="96"></a>' +
+        '<a class="bb-logo" href="index.html"><img src="img/logo-line-white-mango.png?v=1" alt="Barrier Breakers" width="500" height="96"></a>' +
+        '<a class="bb-by" href="../index.html" aria-label="by FinMango: go to the main site"><span>by</span><img src="../images/brand/finmango-light.svg" alt="" width="500" height="196"></a>' +
         '<ul class="bb-links" id="bbLinks">' +
           LINKS.map(function (l) {
             return '<li><a href="' + l[1] + '"' + (l[0] === here ? ' aria-current="page"' : '') + '>' + l[2] + '</a></li>';
@@ -67,9 +68,11 @@
     if (c) {
       var now = new Date();
       var days = Math.round((Date.UTC(2027, 2, 8) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-      if (days > 1) c.textContent = days + ' days away. ';
-      else if (days === 1) c.textContent = 'Tomorrow. ';
-      else if (days === 0) c.textContent = 'Today. ';
+      if (days >= 0) {
+        c.firstElementChild.textContent = days > 0 ? days : 'Today';
+        c.lastElementChild.textContent = days > 1 ? 'days to go' : days === 1 ? 'day to go' : '';
+        c.hidden = false;
+      }
     }
 
     /* ---------- "Get notified" form (same backend as the current page) ---------- */

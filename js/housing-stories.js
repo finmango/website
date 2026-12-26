@@ -208,6 +208,8 @@ function initializeStories() {
     card.className = 'module-card';
     card.setAttribute('data-lesson', lessonNum);
     card.onclick = () => openStory(story);
+    card.tabIndex = 0; card.setAttribute('role', 'button');
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStory(story); } };
 
     card.innerHTML = `
       <div class="card-top-row">

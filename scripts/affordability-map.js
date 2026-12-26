@@ -91,16 +91,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         if (higherIsBad) {
-            if (value < t.low) return '#10B981'; // Green
-            if (value < t.moderate) return '#F59E0B'; // Yellow
-            if (value < t.elevated) return '#F97316'; // Orange
-            return '#EF4444'; // Red
+            if (value < t.low) return '#7FB58A'; // Green
+            if (value < t.moderate) return '#FADCAF'; // Yellow
+            if (value < t.elevated) return '#F39B3C'; // Orange
+            return '#A3441A'; // Red
         } else {
             // For income, higher is better
-            if (value > t.low) return '#10B981';
-            if (value > t.moderate) return '#F59E0B';
-            if (value > t.elevated) return '#F97316';
-            return '#EF4444';
+            if (value > t.low) return '#7FB58A';
+            if (value > t.moderate) return '#FADCAF';
+            if (value > t.elevated) return '#F39B3C';
+            return '#A3441A';
         }
     }
 
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             div.innerHTML = `
                 <div class="panel-indicator-label">${ind.label}</div>
                 <div class="panel-indicator-row">
-                    <div class="panel-indicator-value" style="color: ${getColorForValue(indData.value, ind.key)}">${formatValue(indData.value, ind.key)}</div>
+                    <div class="panel-indicator-value">${formatValue(indData.value, ind.key)}</div>
                     <div class="panel-indicator-meta">
                         <div class="panel-rank">Rank #${indData.rank}</div>
                         <div class="panel-change">${formatChange(indData.change, higherIsBad)}</div>

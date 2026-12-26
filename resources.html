@@ -4,19 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resources - FinMango | Free financial tools</title>
+  <title>Get Help | FinMango</title>
   <meta name="description"
-    content="Free calculators, simulators and guides for real money decisions: your paycheck, a home, a car, retirement, family and small business. No sign-up.">
+    content="Free help paying for food, finding food near you, recovering from a disaster and working out what a home really costs. Plus our library of money lessons.">
 
   <link rel="icon" type="image/png" href="favicon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,900;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" as="style"
-    onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,900;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap">
-  </noscript>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DW5HBYS9JW"></script>
@@ -26,1081 +18,186 @@
     gtag('js', new Date());
     gtag('config', 'G-DW5HBYS9JW');
   </script>
-
-  <style>
-    /* ==========================================================
-       FINMANGO — EDITORIAL SYSTEM
-       One paper, one ink, one orange. Mono for data, Sans for voice.
-       ========================================================== */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      /* Palette — the whole page runs on these five */
-      --paper: #FAFAF7;
-      --ink: #0A0A0A;
-      --orange: #F25A27;
-      --orange-ink: #C2410C;
-      --orange-deep: #E5511B;
-      --signal-good: #34D399;   /* used only on ink */
-      --signal-bad: #F87171;    /* used only on ink */
-
-      /* Derived ink opacities */
-      --ink-dim: rgba(10, 10, 10, .70);
-      --ink-faint: rgba(10, 10, 10, .58);
-      --ink-line: rgba(10, 10, 10, .1);
-      --ink-line-soft: rgba(10, 10, 10, .06);
-
-      /* Derived paper opacities (for ink sections) */
-      --paper-dim: rgba(250, 250, 247, .64);
-      --paper-faint: rgba(250, 250, 247, .55);
-      --paper-line: rgba(250, 250, 247, .12);
-
-      /* Type */
-      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-
-      /* Layout */
-      --max-width: 1280px;
-      --hero-max: 1440px;
-      --gutter: 2.5rem;
-    }
-
-    html { scroll-behavior: smooth; }
-    section[id] { scroll-margin-top: 84px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.5;
-      font-size: 17px;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    ::selection { background: var(--orange-ink); color: #fff; }
-
-    :focus-visible {
-      outline: 2px solid var(--orange-ink);
-      outline-offset: 3px;
-    }
-
-    /* ----------------------------------------------------------
-       SHARED PRIMITIVES
-       ---------------------------------------------------------- */
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      display: inline-flex;
-      align-items: center;
-      gap: .75rem;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: var(--orange);
-      flex-shrink: 0;
-    }
-
-    /* ----------------------------------------------------------
-       NAVIGATION
-       ---------------------------------------------------------- */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(250, 250, 247, .92);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      z-index: 1050;
-      padding: 1.4rem 0;
-      transition: padding .3s ease, border-color .3s ease;
-      border-bottom: 1px solid transparent;
-    }
-    nav.scrolled {
-      padding: .9rem 0;
-      border-bottom-color: var(--ink-line-soft);
-    }
-
-    .nav-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .logo { display: flex; align-items: center; text-decoration: none; }
-    .logo img { height: 56px; transition: height .3s ease; display: block; }
-    nav.scrolled .logo img { height: 44px; }
-    @media (max-width: 968px) { .logo img { height: 40px; } nav.scrolled .logo img { height: 34px; } }
-
-    .nav-right { display: flex; gap: 2rem; align-items: center; }
-
-    .nav-right > a,
-    .nav-right .dropdown-trigger {
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: .92rem;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      position: relative;
-      transition: color .2s ease;
-    }
-    .nav-right > a:not(.btn-donate):not(.btn-get-involved)::after,
-    .nav-right .dropdown-trigger::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 1.5px;
-      background: var(--orange);
-      transition: width .25s ease;
-    }
-    .nav-right > a:not(.btn-donate):not(.btn-get-involved):hover::after,
-    .dropdown:hover .dropdown-trigger::after,
-    .dropdown:focus-within .dropdown-trigger::after { width: 100%; }
-    /* Nav dropdowns open centred under their trigger, so each fits at every
-       desktop width; the active section's trigger and the current page's
-       entry carry the marker */
-    .dropdown-trigger[aria-current="page"]::after { width: 100%; }
-    .nav-right > a[aria-current="page"]:not(.btn-donate):not(.btn-get-involved)::after { width: 100%; }
-    .nav-right .dropdown-content { left: 50%; right: auto; transform: translate(-50%, 8px); }
-    .nav-right .dropdown:hover .dropdown-content, .nav-right .dropdown:focus-within .dropdown-content { transform: translate(-50%, 0); }
-    .dropdown-item[aria-current="page"] .dropdown-item-name { color: var(--orange); }
-    .mobile-card[aria-current="page"] .mobile-card-name { color: var(--orange); }
-
-    .btn-get-involved {
-      display: inline-flex;
-      align-items: center;
-      padding: .55rem 1rem !important;
-      border: 1px solid var(--ink-line);
-      color: var(--ink) !important;
-      text-decoration: none !important;
-      font-size: .82rem !important;
-      font-weight: 600 !important;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      transition: border-color .25s ease !important;
-    }
-    .btn-get-involved::after { display: none !important; }
-    .btn-get-involved:hover { border-color: var(--ink); }
-
-    .btn-donate {
-      display: inline-flex;
-      align-items: center;
-      padding: .55rem 1.15rem !important;
-      background: var(--orange-ink);
-      color: #fff !important;
-      text-decoration: none !important;
-      font-size: .82rem !important;
-      font-weight: 600 !important;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      transition: background .25s ease !important;
-    }
-    .btn-donate::after { display: none !important; }
-    .btn-donate:hover { background: var(--ink); }
-
-    /* Dropdown — keyboard accessible via focus-within */
-    .dropdown { position: relative; }
-    .dropdown-trigger {
-      background: none;
-      border: none;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      padding: 0;
-    }
-    .dropdown-trigger .chev {
-      font-size: .6rem;
-      transition: transform .25s ease;
-      color: var(--ink-faint);
-    }
-    .dropdown:hover .chev, .dropdown:focus-within .chev { transform: rotate(180deg); color: var(--orange); }
-
-    .dropdown-content {
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(8px);
-      position: absolute;
-      top: calc(100% + 14px);
-      right: -1rem;
-      background: var(--paper);
-      min-width: 600px;
-      border: 1px solid var(--ink-line);
-      box-shadow: 0 24px 60px -24px rgba(10, 10, 10, .18);
-      z-index: 1001;
-      transition: opacity .2s ease, transform .2s ease, visibility .2s;
-    }
-    .dropdown::after {
-      content: '';
-      position: absolute;
-      top: 100%;
-      left: -1rem;
-      right: -1rem;
-      height: 16px;
-    }
-    .dropdown:hover .dropdown-content,
-    .dropdown:focus-within .dropdown-content {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .dropdown-mega-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .dropdown-mega-col { padding: .85rem 0; }
-    .dropdown-mega-col:first-child { border-right: 1px solid var(--ink-line-soft); }
-    .dropdown-mega-col-label {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      padding: .5rem 1.4rem .45rem;
-    }
-    .dropdown-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
-      padding: .62rem 1.4rem;
-      text-decoration: none;
-      transition: background .15s ease;
-    }
-    .dropdown-item:hover, .dropdown-item:focus-visible { background: rgba(242, 90, 39, .06); }
-    .dropdown-item-text { display: flex; flex-direction: column; gap: .12rem; }
-    .dropdown-item-name {
-      font-size: .88rem;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -.01em;
-      transition: color .15s ease;
-    }
-    .dropdown-item:hover .dropdown-item-name { color: var(--orange); }
-    .dropdown-item-desc { font-size: .7rem; font-weight: 400; color: var(--ink-dim); letter-spacing: .005em; }
-    .dropdown-external { font-size: .8rem; color: var(--ink-faint); transition: all .15s ease; flex-shrink: 0; }
-    .dropdown-item:hover .dropdown-external { color: var(--orange); transform: translate(2px, -2px); }
-
-    .mobile-controls { display: none; gap: 1rem; align-items: center; }
-
-    /* ----------------------------------------------------------
-       HERO — a headline, one sentence, and the sections below
-       ---------------------------------------------------------- */
-    .hero { padding: 9rem var(--gutter) 0; }
-    .hero-inner { max-width: var(--max-width); margin: 0 auto; }
-    .hero h1 {
-      font-size: clamp(2.6rem, 5.6vw, 5rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.045em;
-      max-width: 16ch;
-    }
-    .hero-sub {
-      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-      line-height: 1.5;
-      color: var(--ink-dim);
-      max-width: 44ch;
-      letter-spacing: -.015em;
-      margin-top: 1.5rem;
-    }
-    .jump {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .35rem 1.75rem;
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--ink-line);
-    }
-    .jump a {
-      font-size: .92rem;
-      font-weight: 600;
-      letter-spacing: -.01em;
-      color: var(--ink);
-      text-decoration: none;
-      padding: .35rem 0;
-      border-bottom: 1.5px solid transparent;
-      transition: border-color .2s ease, color .2s ease;
-    }
-    .jump a:hover { border-bottom-color: var(--orange); }
-
-    /* ----------------------------------------------------------
-       LESSONS — the one thing to start with, and the page's one button
-       ---------------------------------------------------------- */
-    .lead { padding: 3rem var(--gutter) 0; }
-    .lead-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 2rem 4rem;
-      padding-bottom: 3.5rem;
-      border-bottom: 1px solid var(--ink-line);
-    }
-    .lead h2 {
-      font-size: clamp(2rem, 3.4vw, 3rem);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1;
-      margin-top: 1rem;
-    }
-    .lead-copy p {
-      font-size: 1.05rem;
-      line-height: 1.5;
-      color: var(--ink-dim);
-      max-width: 44ch;
-      margin-top: 1rem;
-      letter-spacing: -.01em;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 1.75rem;
-      padding: .9rem 1.4rem;
-      background: var(--orange-ink);
-      color: #fff;
-      font-size: .92rem;
-      font-weight: 600;
-      letter-spacing: -.01em;
-      text-decoration: none;
-      transition: background .25s ease;
-    }
-    .btn-primary:hover { background: var(--ink); }
-    .lead-list {
-      list-style: none;
-      columns: 2;
-      column-gap: 2.5rem;
-      align-self: end;
-      border-top: 1px solid var(--ink-line-soft);
-    }
-    .lead-list li { break-inside: avoid; border-bottom: 1px solid var(--ink-line-soft); }
-    .lead-list a {
-      display: block;
-      padding: .65rem 0;
-      font-size: .98rem;
-      font-weight: 600;
-      letter-spacing: -.01em;
-      color: var(--ink);
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-    .lead-list a:hover { color: var(--orange-ink); }
-
-    /* ----------------------------------------------------------
-       TOOLS — groups, each a heading beside a ruled list
-       ---------------------------------------------------------- */
-    .tools { max-width: var(--max-width); margin: 0 auto; padding: 3.5rem var(--gutter) 6rem; }
-    .group {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-      gap: 1.5rem 4rem;
-      padding: 3rem 0;
-      border-top: 1px solid var(--ink-line);
-    }
-    .group:first-child { border-top: none; padding-top: 0; }
-    .group-head h2 {
-      font-size: 1.5rem;
-      font-weight: 900;
-      letter-spacing: -.03em;
-      line-height: 1.05;
-    }
-    .group-head p {
-      font-size: .95rem;
-      color: var(--ink-dim);
-      line-height: 1.5;
-      max-width: 28ch;
-      margin-top: .5rem;
-      letter-spacing: -.005em;
-    }
-    .tool-list { list-style: none; border-top: 1px solid var(--ink-line-soft); }
-    .tool-list li { border-bottom: 1px solid var(--ink-line-soft); }
-    .tool-list a {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "name arrow" "desc arrow";
-      align-items: center;
-      column-gap: 1.5rem;
-      padding: 1.1rem 0;
-      color: inherit;
-      text-decoration: none;
-    }
-    .tool-name {
-      grid-area: name;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -.015em;
-      line-height: 1.3;
-      transition: color .2s ease;
-    }
-    .tool-desc {
-      grid-area: desc;
-      font-size: .9rem;
-      color: var(--ink-dim);
-      line-height: 1.5;
-      margin-top: .2rem;
-      letter-spacing: -.005em;
-    }
-    .tool-list a::after {
-      content: '→';
-      grid-area: arrow;
-      font-size: 1.1rem;
-      color: var(--ink-faint);
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1), color .2s ease;
-    }
-    .tool-list a:hover .tool-name { color: var(--orange-ink); }
-    .tool-list a:hover::after { color: var(--orange); transform: translateX(4px); }
-
-    .missing {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--ink-line);
-      font-size: 1.05rem;
-      line-height: 1.5;
-      color: var(--ink-dim);
-      max-width: 60ch;
-      letter-spacing: -.01em;
-    }
-    .missing a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--orange); }
-    .missing a:hover { color: var(--orange-ink); }
-    /* ----------------------------------------------------------
-       FOOTER — ink, separated by hairline
-       ---------------------------------------------------------- */
-    footer {
-      background: var(--ink);
-      color: var(--paper);
-      border-top: 1px solid var(--ink-line);
-    }
-    .footer-newsletter { padding: 2.25rem var(--gutter); border-bottom: 1px solid var(--paper-line); }
-    .footer-newsletter-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .footer-newsletter h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .2rem; }
-    .footer-newsletter p { font-size: .88rem; color: var(--paper-dim); font-weight: 400; }
-    .footer-newsletter-btn {
-      display: inline-block;
-      padding: .8rem 1.6rem;
-      font-size: .88rem;
-      font-weight: 600;
-      background: var(--orange-ink);
-      color: #fff;
-      text-decoration: none;
-      transition: background .25s ease, color .25s ease;
-      white-space: nowrap;
-    }
-    .footer-newsletter-btn:hover { background: var(--paper); color: var(--ink); }
-
-    .footer-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 4rem var(--gutter) 3rem;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-    }
-    .footer-brand-col { display: flex; flex-direction: column; gap: 1.1rem; }
-    .footer-brand img { height: 30px; filter: brightness(0) invert(1); opacity: .95; }
-    .footer-tagline { color: var(--paper-dim); line-height: 1.6; font-size: .92rem; font-weight: 400; max-width: 34ch; }
-    .footer-ein { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; color: var(--paper-faint); }
-    .footer-social { display: flex; gap: .65rem; margin-top: .25rem; }
-    .footer-social a {
-      display: flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px;
-      border: 1px solid var(--paper-line);
-      color: var(--paper);
-      text-decoration: none;
-      transition: border-color .2s ease, color .2s ease;
-    }
-    .footer-social a:hover { border-color: var(--orange); color: var(--orange); }
-    .footer-social a svg { width: 15px; height: 15px; fill: currentColor; }
-    .footer-section h4 {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.35rem;
-      color: var(--paper-faint);
-    }
-    .footer-section a {
-      display: block;
-      color: var(--paper-dim);
-      text-decoration: none;
-      margin-bottom: .65rem;
-      transition: color .2s ease;
-      font-size: .92rem;
-      font-weight: 400;
-    }
-    .footer-section a:hover { color: var(--orange); }
-    .footer-bottom {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 1.75rem var(--gutter);
-      border-top: 1px solid var(--paper-line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .06em;
-      color: var(--paper-faint);
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .footer-bottom a { color: var(--paper-dim); text-decoration: none; transition: color .2s ease; margin-left: 1.25rem; }
-    .footer-bottom a:hover { color: var(--orange); }
-
-    /* ----------------------------------------------------------
-       MOBILE MENU
-       ---------------------------------------------------------- */
-    .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: .25rem 0; }
-    .mobile-get-involved { display: none; }
-    .mobile-menu-btn span { display: block; width: 26px; height: 2px; background: var(--ink); margin: 6px 0; transition: all .3s ease; }
-    .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
-    .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      inset: 0;
-      height: 100dvh;
-      background: var(--paper);
-      z-index: 1040;
-      padding: 6rem 1.75rem 2rem;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex-direction: column;
-    }
-    .mobile-menu.active { display: flex; }
-    .mobile-menu-nav > a {
-      display: block;
-      padding: 1rem 0;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -.03em;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-line-soft);
-      opacity: 0;
-      transform: translateY(12px);
-      animation: mobileSlideIn .35s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-    .mobile-menu.active .mobile-menu-nav > a:nth-child(1) { animation-delay: .04s; }
-    .mobile-menu.active .mobile-menu-nav > a:nth-child(2) { animation-delay: .08s; }
-    .mobile-menu.active .mobile-menu-nav > a:nth-child(3) { animation-delay: .12s; }
-    .mobile-menu.active .mobile-dropdown { opacity: 0; transform: translateY(12px); animation: mobileSlideIn .35s cubic-bezier(.16, 1, .3, 1) .16s forwards; }
-    @keyframes mobileSlideIn { to { opacity: 1; transform: translateY(0); } }
-
-    .mobile-dropdown-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--ink-line-soft);
-      padding: 1rem 0;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -.03em;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-    }
-    .mobile-dropdown-toggle .arrow {
-      font-size: .85rem;
-      width: 30px; height: 30px;
-      display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--ink-line);
-      border-radius: 50%;
-      transition: transform .3s ease, background .3s ease, color .3s ease, border-color .3s ease;
-    }
-    .mobile-dropdown-toggle.active .arrow { transform: rotate(180deg); background: var(--orange-ink); color: #fff; border-color: var(--orange); }
-
-    .mobile-dropdown-content { max-height: 0; overflow: hidden; transition: max-height .4s ease-out; }
-    .mobile-dropdown-content.open { max-height: 1200px; padding: .85rem 0; }
-    .mobile-cards-label {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-faint);
-      padding: .7rem 0 .4rem;
-    }
-    .mobile-card {
-      display: flex;
-      flex-direction: column;
-      gap: .1rem;
-      padding: .7rem 0;
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-line-soft);
-    }
-    .mobile-card:last-child { border-bottom: none; }
-    .mobile-card-name { font-size: .98rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: .35rem; letter-spacing: -.01em; }
-    .mobile-card-desc { font-size: .74rem; font-weight: 300; color: var(--ink-dim); line-height: 1.35; }
-    .mobile-card-external { font-size: .78rem; color: var(--ink-faint); }
-    .mobile-card:active .mobile-card-name { color: var(--orange); }
-
-    .mobile-menu-footer {
-      padding-top: 1.25rem;
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: .9rem;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: mobileSlideIn .35s ease .25s forwards;
-    }
-    .mobile-menu-footer .btn-mobile-cta {
-      display: block;
-      text-align: center;
-      padding: 1rem 1.5rem;
-      font-size: .95rem;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--orange-ink);
-      color: #fff;
-      transition: background .2s ease;
-    }
-    .mobile-menu-footer .btn-mobile-cta:active { background: var(--orange-deep); }
-    .mobile-menu-footer-links { display: flex; justify-content: center; gap: 1.75rem; padding-top: .25rem; }
-    .mobile-menu-footer-links a {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      text-decoration: none;
-    }
-
-    /* ----------------------------------------------------------
-       RESPONSIVE
-       ---------------------------------------------------------- */
-    @media (max-width: 1080px) {
-      .nav-right { gap: 1.5rem; }
-      .dropdown-content { min-width: 540px; }
-      .group { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 2.5rem; }
-    }
-
-    @media (max-width: 968px) {
-      :root { --gutter: 1.5rem; --nav-h: 64px; }
-      body { font-size: 16px; }
-
-      .nav-right { display: none; }
-      .mobile-controls { display: flex; }
-      .mobile-menu-btn { display: block; }
-      .mobile-get-involved {
-        display: inline-block;
-        padding: .45rem .85rem !important;
-        font-size: .74rem !important;
-      }
-
-      .hero { padding: 6.5rem var(--gutter) 0; }
-      .hero h1 { font-size: clamp(2.2rem, 9.5vw, 3.2rem); letter-spacing: -.04em; }
-      .hero-sub { margin-top: 1rem; }
-      .jump { margin-top: 2rem; gap: 0 1.25rem; }
-      .jump a { font-size: .88rem; }
-
-      .lead { padding: 2.25rem var(--gutter) 0; }
-      .lead-inner { grid-template-columns: 1fr; gap: 1.75rem; padding-bottom: 2.5rem; }
-      .lead-list { column-gap: 1.5rem; }
-      .tools { padding: 2.5rem var(--gutter) 4rem; }
-      .group { grid-template-columns: 1fr; gap: 1rem; padding: 2.25rem 0; }
-      .group-head p { max-width: none; margin-top: .3rem; }
-      .tool-list a { padding: .95rem 0; column-gap: 1rem; }
-      .missing { margin-top: 3rem; }
-
-      .footer-container { grid-template-columns: 1fr 1fr; gap: 2.25rem; padding: 3rem var(--gutter) 2.5rem; }
-      .footer-brand-col { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; text-align: center; }
-      .footer-bottom a { margin: 0 .6rem; }
-    }
-
-    /* Tablet tier (iPads in portrait, small landscape) — scale the hero up
-       from phone sizing so it uses the wider canvas */
-    @media (min-width: 600px) and (max-width: 968px) {
-      .hero h1 { font-size: clamp(3rem, 7.5vw, 4.4rem); }
-    }
-  
-    /* chrome:nav-simple — one column, names only; Get involved is the one button */
-    .dropdown-content.dropdown-simple { min-width: 240px; padding: .5rem 0; }
-    .dropdown-simple .dropdown-item { padding: .55rem 1.25rem; }
-    .nav-right .btn-get-involved { background: var(--orange-ink); border-color: var(--orange-ink); color: #fff !important; padding: .55rem 1.15rem !important; transition: background .25s ease, border-color .25s ease !important; }
-    .nav-right .btn-get-involved:hover { background: var(--ink); border-color: var(--ink); }
-  </style>
   <!-- Social share card (iMessage, Slack, LinkedIn, X) -->
-  <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20260924">
+  <meta property="og:image" content="https://www.finmango.org/og-image.png?v=20261225">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="FinMango — Financial health should be a right.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.finmango.org/og-image.png?v=20260924">
+  <meta name="twitter:image" content="https://www.finmango.org/og-image.png?v=20261225">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=b899aea5">
+  <link rel="stylesheet" href="css/pages.css?v=8451b6fd">
 </head>
 
 <body>
-
   <!-- chrome:nav active="resources.html" -->
-  <nav id="nav">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <img src="finmango.png" alt="FinMango">
-      </a>
-
-      <div class="nav-right">
-        <div class="dropdown dropdown-about">
-          <a href="about.html" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">About <span class="chev">▾</span></a>
-          <div class="dropdown-content dropdown-simple">
-            <a href="about.html" class="dropdown-item"><span class="dropdown-item-name">About FinMango</span></a>
-            <a href="history.html" class="dropdown-item"><span class="dropdown-item-name">Our history</span></a>
-            <a href="approach.html" class="dropdown-item"><span class="dropdown-item-name">Our approach</span></a>
-            <a href="posts.html" class="dropdown-item"><span class="dropdown-item-name">Ambassador Notes</span></a>
-            <a href="https://blogs.finmango.org/" class="dropdown-item" target="_blank" rel="noopener noreferrer"><span class="dropdown-item-name">Blog</span><span class="dropdown-external">↗</span></a>
-          </div>
-        </div>
-        <div class="dropdown dropdown-research">
-          <a href="research.html" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">Research <span class="chev">▾</span></a>
-          <div class="dropdown-content dropdown-simple">
-            <a href="research.html" class="dropdown-item"><span class="dropdown-item-name">Overview</span></a>
-            <a href="barometer.html" class="dropdown-item"><span class="dropdown-item-name">Financial Health Barometer</span></a>
-            <a href="covid-19-open-data-project.html" class="dropdown-item"><span class="dropdown-item-name">COVID-19 Open Data</span></a>
-            <a href="research-reports.html" class="dropdown-item"><span class="dropdown-item-name">Case studies &amp; briefs</span></a>
-            <a href="research-publications.html" class="dropdown-item"><span class="dropdown-item-name">Publications</span></a>
-            <a href="https://github.com/finmango/research" class="dropdown-item" target="_blank" rel="noopener noreferrer"><span class="dropdown-item-name">GitHub</span><span class="dropdown-external">↗</span></a>
-          </div>
-        </div>
-        <div class="dropdown dropdown-programs">
-          <button class="dropdown-trigger" data-section="programs" aria-current="page" aria-haspopup="true" aria-expanded="false">Programs <span class="chev">▾</span></button>
-          <div class="dropdown-content dropdown-simple">
-            <a href="education.html" class="dropdown-item"><span class="dropdown-item-name">Millionaire Mindset</span></a>
-            <a href="barrier-breakers.html" class="dropdown-item"><span class="dropdown-item-name">Barrier Breakers</span></a>
-            <a href="ambassadors.html" class="dropdown-item"><span class="dropdown-item-name">Ambassadors</span></a>
-            <a href="resources.html" class="dropdown-item" aria-current="page"><span class="dropdown-item-name">Resources</span></a>
-          </div>
-        </div>
-        <a href="donate.html">Donate</a>
-
-        <a href="get-involved.html" class="btn-get-involved">Get involved</a>
+  <nav id="nav" aria-label="Main">
+    <div class="bar">
+      <a href="index.html" class="home"><img src="images/brand/finmango.svg" alt="FinMango" width="186" height="73"></a>
+      <div class="desk">
+        <div class="item"><a href="research.html" class="lead" data-section="research">Research</a><div class="drop">
+          <a href="barometer.html">Financial Health Barometer</a>
+          <a href="covid-19-open-data-project.html">COVID-19 Open Data</a>
+          <a href="research-publications.html">Publications</a>
+          <a href="research-reports.html">Case studies and briefs</a>
+          <a href="affordability-lab.html">Affordability Lab</a>
+        </div></div>
+        <div class="item"><a href="index.html#programs" class="lead" data-section="programs">Programs</a><div class="drop">
+          <a href="education.html">Millionaire Mindset</a>
+          <a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers</a>
+          <a href="ambassadors.html">Ambassadors</a>
+        </div></div>
+        <div class="item"><a href="resources.html" class="lead" data-section="help" aria-current="true">Get help</a><div class="drop">
+          <a href="food-assistance-calculator.html">Paying for food</a>
+          <a href="food-desert-analyzer.html">Finding food near you</a>
+          <a href="disaster-desk.html">After a disaster</a>
+          <a href="housing-calculator.html">The real cost of a home</a>
+          <a href="rent-vs-buy.html">Rent or buy</a>
+          <a href="financial-health-check.html">Check your financial health</a>
+          <a href="resources.html" aria-current="page" class="more">All lessons and tools</a>
+        </div></div>
+        <div class="item end"><a href="about.html" class="lead" data-section="about">About</a><div class="drop">
+          <a href="about.html">About FinMango</a>
+          <a href="history.html">Our history</a>
+          <a href="approach.html">Our approach</a>
+          <a href="posts.html">Ambassador Notes</a>
+          <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
+        </div></div>
       </div>
-
-      <div class="mobile-controls">
-        <a href="get-involved.html" class="btn-get-involved mobile-get-involved">Get involved</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a href="donate.html" class="fund">Donate</a>
+      <a href="get-involved.html" class="give">Get involved</a>
+      <button type="button" class="burger" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="lines" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 6h24M3 15h24M3 24h24"/></svg>
+        <svg class="x" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l18 18M24 6L6 24"/></svg>
+      </button>
+    </div>
+    <div class="phone" id="mobileMenu">
+      <details name="menu" data-section="research"><summary>Research<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="research.html">All our research</a>
+        <a href="barometer.html">Financial Health Barometer</a>
+        <a href="covid-19-open-data-project.html">COVID-19 Open Data</a>
+        <a href="research-publications.html">Publications</a>
+        <a href="research-reports.html">Case studies and briefs</a>
+        <a href="affordability-lab.html">Affordability Lab</a>
+      </div></details>
+      <details name="menu" data-section="programs"><summary>Programs<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="education.html">Millionaire Mindset</a>
+        <a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers</a>
+        <a href="ambassadors.html">Ambassadors</a>
+      </div></details>
+      <details name="menu" data-section="help" open><summary>Get help<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="food-assistance-calculator.html">Paying for food</a>
+        <a href="food-desert-analyzer.html">Finding food near you</a>
+        <a href="disaster-desk.html">After a disaster</a>
+        <a href="housing-calculator.html">The real cost of a home</a>
+        <a href="rent-vs-buy.html">Rent or buy</a>
+        <a href="financial-health-check.html">Check your financial health</a>
+        <a href="resources.html" aria-current="page">All lessons and tools</a>
+      </div></details>
+      <details name="menu" data-section="about"><summary>About<svg aria-hidden="true" width="20" height="13" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 2l9 9 9-9"/></svg></summary><div>
+        <a href="about.html">About FinMango</a>
+        <a href="history.html">Our history</a>
+        <a href="approach.html">Our approach</a>
+        <a href="posts.html">Ambassador Notes</a>
+        <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
+      </div></details>
+      <div class="ends"><a href="donate.html">Donate</a></div>
     </div>
   </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-menu-nav">
-      <div class="mobile-dropdown">
-        <button class="mobile-dropdown-toggle" aria-expanded="false">About <span class="arrow">▾</span></button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-cards-group">
-            <a href="about.html" class="mobile-card"><span class="mobile-card-name">About FinMango</span></a>
-            <a href="history.html" class="mobile-card"><span class="mobile-card-name">Our history</span></a>
-            <a href="approach.html" class="mobile-card"><span class="mobile-card-name">Our approach</span></a>
-            <a href="posts.html" class="mobile-card"><span class="mobile-card-name">Ambassador Notes</span></a>
-            <a href="https://blogs.finmango.org/" class="mobile-card" target="_blank" rel="noopener noreferrer"><span class="mobile-card-name">Blog <span class="mobile-card-external">↗</span></span></a>
-          </div>
-        </div>
-      </div>
-      <div class="mobile-dropdown">
-        <button class="mobile-dropdown-toggle" aria-expanded="false">Research <span class="arrow">▾</span></button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-cards-group">
-            <a href="research.html" class="mobile-card"><span class="mobile-card-name">Overview</span></a>
-            <a href="barometer.html" class="mobile-card"><span class="mobile-card-name">Financial Health Barometer</span></a>
-            <a href="covid-19-open-data-project.html" class="mobile-card"><span class="mobile-card-name">COVID-19 Open Data</span></a>
-            <a href="research-reports.html" class="mobile-card"><span class="mobile-card-name">Case studies &amp; briefs</span></a>
-            <a href="research-publications.html" class="mobile-card"><span class="mobile-card-name">Publications</span></a>
-            <a href="https://github.com/finmango/research" class="mobile-card" target="_blank" rel="noopener noreferrer"><span class="mobile-card-name">GitHub <span class="mobile-card-external">↗</span></span></a>
-          </div>
-        </div>
-      </div>
-      <div class="mobile-dropdown">
-        <button class="mobile-dropdown-toggle" aria-expanded="false">Programs <span class="arrow">▾</span></button>
-        <div class="mobile-dropdown-content">
-          <div class="mobile-cards-group">
-            <a href="education.html" class="mobile-card"><span class="mobile-card-name">Millionaire Mindset</span></a>
-            <a href="barrier-breakers.html" class="mobile-card"><span class="mobile-card-name">Barrier Breakers</span></a>
-            <a href="ambassadors.html" class="mobile-card"><span class="mobile-card-name">Ambassadors</span></a>
-            <a href="resources.html" class="mobile-card" aria-current="page"><span class="mobile-card-name">Resources</span></a>
-          </div>
-        </div>
-      </div>
-      <a href="donate.html">Donate</a>
-    </div>
-    <div class="mobile-menu-footer">
-      <a href="get-involved.html" class="btn-mobile-cta">Get involved</a>
-      <div class="mobile-menu-footer-links">
-        <a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a>
-        <a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="/cdn-cgi/l/email-protection#0a626f6666654a6c6364676b646d652465786d">Contact</a>
-      </div>
-    </div>
-  </div>
   <!-- /chrome:nav -->
 
-  <!-- ======================= HERO ======================= -->
-  <section class="hero">
-    <div class="hero-inner">
-      <h1>Free lessons and tools for real money decisions.</h1>
-      <p class="hero-sub">Short lessons told as stories, plus calculators, simulators and guides built on our own research. No sign-up. Open one and start.</p>
-      <div class="jump" role="navigation" aria-label="Sections on this page">
-        <a href="#lessons">Lessons</a>
-        <a href="#everyday">Everyday money</a>
-        <a href="#purchases">Big purchases</a>
-        <a href="#saving">Saving and retirement</a>
-        <a href="#family">Family</a>
-        <a href="#help">Help right now</a>
-        <a href="#business">Small business</a>
-        <a href="#games">Games</a>
+<main class="fm">
+    <div class="tool-head"><h1 class="h1">Get help.</h1><p class="lede">Free, with no signup. Nothing you type is saved.</p></div>
+    <section class="pad" id="help" style="padding-top: clamp(26px, 3vw, 44px)">
+      <div class="help six">
+        <a href="food-assistance-calculator.html"><b>Paying for food</b><span>See if you’re likely to get SNAP, and about how much.</span></a>
+        <a href="food-desert-analyzer.html"><b>Finding food near you</b><span>Food banks, and shops that take SNAP.</span></a>
+        <a href="disaster-desk.html"><b>After a disaster</b><span>What to do first, who to call, and what you can apply for.</span></a>
+        <a href="housing-calculator.html"><b>The real cost of a home</b><span>What you’d pay each month, all of it.</span></a>
+        <a href="rent-vs-buy.html"><b>Rent or buy?</b><span>Which one leaves you with more.</span></a>
+        <a href="financial-health-check.html"><b>Check your financial health</b><span>Six numbers. Two minutes. A straight answer.</span></a>
       </div>
-    </div>
-  </section>
-
-  <!-- ======================= LESSONS ======================= -->
-  <section class="lead" id="lessons">
-    <div class="lead-inner">
-      <div class="lead-copy">
-        <span class="eyebrow">Start here</span>
-        <h2>Mango Stories</h2>
-        <p>Eleven short lessons told as stories, ten to thirty minutes each. Follow someone through a real money decision and come out knowing how to make your own.</p>
-        <a class="btn-primary" href="mango-stories.html">Start a lesson</a>
-      </div>
-      <ul class="lead-list" aria-label="Lessons">
-        <li><a href="budget-lessons.html">Budgeting</a></li>
-        <li><a href="credit-lessons.html">Credit scores</a></li>
-        <li><a href="investing-lessons.html">Investing</a></li>
-        <li><a href="college-lessons.html">College and student aid</a></li>
-        <li><a href="real-estate-lessons.html">Real estate</a></li>
-        <li><a href="financial-goals-lessons.html">Financial goals</a></li>
-        <li><a href="crypto-lessons.html">Cryptocurrency</a></li>
-        <li><a href="food-insecurity-stories.html">Food insecurity</a></li>
-        <li><a href="housing-affordability-stories.html">Housing affordability</a></li>
-        <li><a href="entrepreneurial-lessons.html">Entrepreneurship</a></li>
-        <li><a href="small-business-guide-lessons.html">Small business</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ======================= TOOLS ======================= -->
-  <main class="tools">
-
-    <section class="group" id="everyday">
-      <div class="group-head">
-        <h2>Everyday money</h2>
-        <p>What you take home, and where it goes.</p>
-      </div>
-      <ul class="tool-list">
-        <li><a href="paycheck-calculator.html"><span class="tool-name">Paycheck Calculator</span><span class="tool-desc">What actually lands in your account after federal and state tax, Social Security, Medicare and your own deductions.</span></a></li>
-        <li><a href="mexico-paycheck-calculator.html"><span class="tool-name">Mexico Paycheck Calculator</span><span class="tool-desc">Your take-home pay in Mexico after ISR and IMSS. In Spanish.</span></a></li>
-        <li><a href="company-benefits-guide.html"><span class="tool-name">Company Benefits Guide</span><span class="tool-desc">How to read a benefits package: 401(k), health insurance, HSA and FSA, stock options, time off, and what is worth negotiating.</span></a></li>
-        <li><a href="whats-money.html"><span class="tool-name">What's Money Calculator</span><span class="tool-desc">Add up the small habitual spending and see what the same money would be worth invested.</span></a></li>
-        <li><a href="minimum-payment-trap.html"><span class="tool-name">The Minimum Payment Trap</span><span class="tool-desc">How long paying only the minimum keeps you paying, and what one fixed payment of your own changes.</span></a></li>
-        <li><a href="student-loan-simulator.html"><span class="tool-name">Student Loan Simulator</span><span class="tool-desc">What paying a little extra each month does to your payoff date and your interest.</span></a></li>
-      </ul>
     </section>
-
-    <section class="group" id="purchases">
-      <div class="group-head">
-        <h2>Big purchases</h2>
-        <p>A home or a car, counted all the way through.</p>
+    <section class="sec" id="library">
+      <h2 class="h2">Lessons and calculators</h2>
+      <p class="lede" style="margin-bottom: clamp(30px, 3.4vw, 50px)">Our library of short lessons and simple calculators, from your first paycheck to retirement.</p>
+      <div class="shelf">
+        <div id="lessons"><h3>Lessons</h3><a href="mango-stories.html">Start here: Mango Stories</a><a href="budget-lessons.html">Budgeting</a><a href="credit-lessons.html">Credit scores</a><a href="investing-lessons.html">Investing</a><a href="college-lessons.html">College and student aid</a><a href="real-estate-lessons.html">Real estate</a><a href="financial-goals-lessons.html">Financial goals</a><a href="crypto-lessons.html">Cryptocurrency</a><a href="food-insecurity-stories.html">Food insecurity</a><a href="housing-affordability-stories.html">Why housing costs so much</a><a href="entrepreneurial-lessons.html">Starting something</a><a href="small-business-guide-lessons.html">Small business</a></div>
+        <div id="everyday"><h3>Pay and spending</h3><a href="paycheck-calculator.html">Paycheck calculator</a><a href="mexico-paycheck-calculator.html">Paycheck calculator for Mexico</a><a href="company-benefits-guide.html">Reading a benefits package</a><a href="whats-money.html">What small habits add up to</a><a href="new-vs-used-car-calculator.html">New car or used?</a><a href="cost-of-living.html">Cost of living</a></div>
+        <div id="debt"><h3>Debt</h3><a href="debt-destroyer.html">Pay off debt faster</a><a href="minimum-payment-trap.html">What minimum payments cost</a><a href="student-loan-simulator.html">Student loans</a></div>
+        <div id="saving"><h3>Saving and retirement</h3><a href="compound-interest.html">Compound interest</a><a href="rule-of-72.html">How fast money doubles</a><a href="roth-ira.html">Roth IRA</a><a href="ira-battle.html">Which IRA?</a><a href="fire-calculator.html">Retiring early</a><a href="portfolio-simulator.html">Stocks and bonds</a><a href="inflation-time-machine.html">What inflation does</a></div>
+        <div id="family"><h3>Family and business</h3><a href="family-planning.html">Planning for a family</a><a href="startup-calculator.html">What a business costs to start</a><a href="small-business-guide.html">Taking a small business online</a></div>
+        <div id="games"><h3>Games</h3><a href="table-banking-game.html">Run a savings group</a><a href="sports-betting.html">Why sports betting costs you</a></div>
       </div>
-      <ul class="tool-list">
-        <li><a href="housing-calculator.html"><span class="tool-name">Housing Calculator</span><span class="tool-desc">What a home would cost you each month, and how long the down payment would take at your pace.</span></a></li>
-        <li><a href="rent-vs-buy.html"><span class="tool-name">Rent vs. Buy Calculator</span><span class="tool-desc">Put in a home price and a comparable rent. We count the costs the mortgage payment leaves out and say which leaves you ahead.</span></a></li>
-        <li><a href="new-vs-used-car-calculator.html"><span class="tool-name">New vs. Used Car Calculator</span><span class="tool-desc">What each car costs over five years: payments, fuel, insurance, upkeep and the value it loses.</span></a></li>
-      </ul>
+      <p style="margin-top: clamp(40px, 4.4vw, 64px)" class="plain">Need something that isn’t here? <a href="mailto:hello@finmango.org">Tell us what would help.</a></p>
     </section>
-
-    <section class="group" id="saving">
-      <div class="group-head">
-        <h2>Saving and retirement</h2>
-        <p>What the years do with the money you put away.</p>
-      </div>
-      <ul class="tool-list">
-        <li><a href="compound-interest.html"><span class="tool-name">Compound Interest Calculator</span><span class="tool-desc">Put in what you have and what you can add each month, and see what the years do with it.</span></a></li>
-        <li><a href="rule-of-72.html"><span class="tool-name">Rule of 72 Calculator</span><span class="tool-desc">Divide 72 by your return and you get the years it takes your money to double. Try it with your numbers.</span></a></li>
-        <li><a href="roth-ira.html"><span class="tool-name">Roth IRA Calculator</span><span class="tool-desc">What a Roth IRA would be worth at 65 if you start now, none of it taxed.</span></a></li>
-        <li><a href="ira-battle.html"><span class="tool-name">Battle of the IRAs</span><span class="tool-desc">Traditional, Roth or a plain brokerage account. See which leaves you the most after tax.</span></a></li>
-        <li><a href="fire-calculator.html"><span class="tool-name">FIRE Calculator</span><span class="tool-desc">How many years until your investments could cover your spending. Your savings rate decides it.</span></a></li>
-        <li><a href="portfolio-simulator.html"><span class="tool-name">Portfolio Simulator</span><span class="tool-desc">Mix stocks and bonds, pick a span of years, and see roughly what it would grow into.</span></a></li>
-        <li><a href="inflation-time-machine.html"><span class="tool-name">Inflation Time Machine</span><span class="tool-desc">What today's money buys in ten or thirty years, and what a dollar from the past was worth.</span></a></li>
-      </ul>
-    </section>
-
-    <section class="group" id="family">
-      <div class="group-head">
-        <h2>Family</h2>
-        <p>Planning for the people who depend on you.</p>
-      </div>
-      <ul class="tool-list">
-        <li><a href="family-planning.html"><span class="tool-name">Family Financial Planning</span><span class="tool-desc">Put in both salaries, time out of work, childcare, taxes and retirement savings, and see where a two-income family lands after 15 years.</span></a></li>
-        <li><a href="food-desert-analyzer.html"><span class="tool-name">Food Desert Analyzer</span><span class="tool-desc">How far the nearest full grocery store is from where you live, and what that does to a food budget.</span></a></li>
-      </ul>
-    </section>
-
-    <section class="group" id="help">
-      <div class="group-head">
-        <h2>Help right now</h2>
-        <p>When something has gone wrong.</p>
-      </div>
-      <ul class="tool-list">
-        <li><a href="food-assistance-calculator.html"><span class="tool-name">Food Assistance Calculator</span><span class="tool-desc">A rough idea in three steps of whether SNAP is likely for your household, and where to apply.</span></a></li>
-        <li><a href="disaster-desk.html"><span class="tool-name">Disaster Desk</span><span class="tool-desc">After a disaster, the aid you can get: FEMA, housing, food, medical and utility help, in three steps.</span></a></li>
-      </ul>
-    </section>
-
-    <section class="group" id="business">
-      <div class="group-head">
-        <h2>Small business</h2>
-        <p>Starting one, and running it.</p>
-      </div>
-      <ul class="tool-list">
-        <li><a href="startup-calculator.html"><span class="tool-name">Startup Calculator</span><span class="tool-desc">What it costs to open the doors, keep them open each month, and last until the business pays for itself.</span></a></li>
-        <li><a href="small-business-guide.html"><span class="tool-name">Small Business Digital Guide</span><span class="tool-desc">How to take a small business online, step by step: accounts, a website, ads, social media and analytics.</span></a></li>
-      </ul>
-    </section>
-
-    <section class="group" id="games">
-      <div class="group-head">
-        <h2>Games</h2>
-        <p>Learn by playing a few rounds.</p>
-      </div>
-      <ul class="tool-list">
-        <li><a href="table-banking-game.html"><span class="tool-name">Table Banking Game</span><span class="tool-desc">Run a year inside a community savings group: chama, tanda, susu, stokvel. Vote on loans, weather an emergency, share out the box. Five languages, your local currency.</span></a></li>
-        <li><a href="sports-betting.html"><span class="tool-name">Sports Betting Simulator</span><span class="tool-desc">Place bets at the odds a real sportsbook posts and watch what a session does to your balance, your time and your sleep.</span></a></li>
-      </ul>
-    </section>
-
-    <p class="missing">Missing something? <a href="/cdn-cgi/l/email-protection#6109040d0d0e2107080f0c000f060e4f0e1306">Tell us what would help.</a> Every tool here started as someone's question.</p>
-
   </main>
-  <!-- ======================= FOOTER ======================= -->
+
   <!-- chrome:footer -->
-  <footer>
-    <div class="footer-newsletter">
-      <div class="footer-newsletter-container">
-        <div>
-          <h3>Stay updated</h3>
-          <p>Research and education updates. No spam.</p>
-        </div>
-        <a href="https://blogs.finmango.org/" class="footer-newsletter-btn" target="_blank" rel="noopener noreferrer">Subscribe</a>
+  <footer id="foot">
+    <div class="cols">
+      <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a></div>
+      <div class="map">
+        <div><p>Research</p><a href="barometer.html">Barometer</a><a href="covid-19-open-data-project.html">COVID-19 Open Data</a><a href="research-publications.html">Publications</a><a href="research-reports.html">Case studies</a><a href="affordability-lab.html">Affordability Lab</a><a href="https://github.com/finmango/research" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div><p>Programs</p><a href="education.html">Millionaire Mindset</a><a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers</a><a href="ambassadors.html">Ambassadors</a></div>
+        <div><p>Get help</p><a href="food-assistance-calculator.html">Paying for food</a><a href="food-desert-analyzer.html">Food near you</a><a href="disaster-desk.html">After a disaster</a><a href="housing-calculator.html">Cost of a home</a><a href="rent-vs-buy.html">Rent or buy</a><a href="resources.html">All lessons and tools</a></div>
+        <div><p>FinMango</p><a href="about.html">About</a><a href="history.html">Our history</a><a href="approach.html">Our approach</a><a href="posts.html">Ambassador Notes</a><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a><a href="get-involved.html">Volunteer</a><a href="mailto:hello@finmango.org?subject=Partnership%20Inquiry">Partner with us</a><a href="donate.html">Donate</a></div>
       </div>
     </div>
-    <div class="footer-container">
-      <div class="footer-brand-col">
-        <div class="footer-brand"><img src="finmango.png" alt="FinMango" loading="lazy"></div>
-        <p class="footer-tagline">A 501(c)(3) non-profit solving complex problems that endanger the financial health of young adults.</p>
-        <p class="footer-ein">EIN 81-2543425</p>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://x.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.instagram.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="mailto:hello@finmango.org" aria-label="Email"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg></a>
-        </div>
-      </div>
-      <div class="footer-section"><h4>Our Work</h4><a href="research.html">Research</a><a href="education.html">Education</a><a href="barometer.html">Financial Health Barometer</a><a href="covid-19-open-data-project.html">COVID-19 Open Data</a><a href="resources.html">Resources</a><a href="https://github.com/finmango/research" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="footer-section"><h4>Programs</h4><a href="barrier-breakers.html">Barrier Breakers</a><a href="ambassadors.html">Ambassadors</a><a href="posts.html">Ambassador Notes</a><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Blog</a></div>
-      <div class="footer-section"><h4>Get Involved</h4><a href="donate.html">Donate</a><a href="volunteer-apply.html">Volunteer</a><a href="write.html">Write a Note</a><a href="mailto:hello@finmango.org?subject=Partnership%20Inquiry">Partner With Us</a></div>
+    <div class="base">
+      <div class="social"><a href="https://www.linkedin.com/company/finmango/" target="_blank" rel="noopener noreferrer" aria-label="FinMango on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.instagram.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="FinMango on Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://x.com/finmango" target="_blank" rel="noopener noreferrer" aria-label="FinMango on X"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="mailto:hello@finmango.org" aria-label="Email FinMango"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg></a></div>
+      <p>FinMango is a 501(c)(3) nonprofit. <span>EIN 81-2543425.</span></p>
+      <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
-    <div class="footer-bottom"><div>&copy; 2026 FinMango. All rights reserved.</div><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
   </footer>
   <!-- /chrome:footer -->
 
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <!-- chrome:script -->
   <script>
-    // Navigation scroll effect (null-safe: embed views may strip the chrome)
-    const nav = document.getElementById('nav');
-    if (nav) {
-      window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 50);
-      }, { passive: true });
-    }
+    // Header: line under it once the page scrolls (null-safe: embeds may strip the header)
+    (function () {
+      const nav = document.getElementById('nav');
+      if (!nav) return;
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
+      // Desktop: Escape closes an open dropdown
+      nav.querySelectorAll('.item').forEach(item => {
+        item.addEventListener('keydown', e => { if (e.key === 'Escape') { item.classList.add('shut'); item.querySelector('.lead').focus(); } });
+        item.addEventListener('mouseenter', () => item.classList.remove('shut'));
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) item.classList.remove('shut'); });
+      });
 
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const open = mobileMenu.classList.toggle('active');
-        mobileMenuBtn.classList.toggle('active', open);
-        mobileMenuBtn.setAttribute('aria-expanded', open);
+      // Phone menu
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      const show = open => {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         document.body.style.overflow = open ? 'hidden' : '';
-      });
+      };
+      btn.addEventListener('click', () => show(!nav.classList.contains('open')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) show(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { show(false); btn.focus(); } });
+      window.matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) show(false); });
+    })();
 
-      document.querySelectorAll('.mobile-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('active');
-          mobileMenuBtn.classList.remove('active');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-      });
-    }
-
-    // Mobile accordion
-    document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
-      toggle.addEventListener('click', function () {
-        const open = this.classList.toggle('active');
-        this.setAttribute('aria-expanded', open);
-        this.nextElementSibling.classList.toggle('open', open);
-      });
-    });
-
-    // Desktop dropdown: keep aria-expanded in sync (open/close handled by CSS :hover/:focus-within)
-    document.querySelectorAll('.dropdown').forEach(dd => {
-      const trigger = dd.querySelector('.dropdown-trigger');
-      const sync = (v) => trigger.setAttribute('aria-expanded', v);
-      dd.addEventListener('mouseenter', () => sync('true'));
-      dd.addEventListener('mouseleave', () => sync('false'));
-      dd.addEventListener('focusin', () => sync('true'));
-      dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) sync('false'); });
-    });
-
-    // Smooth anchor scroll (offset under fixed nav handled by scroll-margin)
+    // Smooth scroll for links within the page
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
-        const target = document.querySelector(this.getAttribute('href'));
+        const id = this.getAttribute('href');
+        const target = id.length > 1 && document.querySelector(id);
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });
   </script>
   <!-- /chrome:script -->
+
 </body>
 
 </html>
