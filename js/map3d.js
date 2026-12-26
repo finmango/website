@@ -250,7 +250,7 @@ function mount(host, opt) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => map.paint());
   };
   if (window.IntersectionObserver) {
-    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); start(); } }, { rootMargin: '700px 0px' });
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); start(); } }, { rootMargin: '300px 0px' });
     near.observe(host);
     window.addEventListener('beforeprint', start);
   } else start();

@@ -89,7 +89,7 @@
   </script>
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=d3f4c571">
-  <link rel="stylesheet" href="css/pages.css?v=6ae840a7">
+  <link rel="stylesheet" href="css/pages.css?v=b75ab86e">
 </head>
 
 <body>
@@ -173,9 +173,10 @@
 
     <section id="top" class="stage">
       <div class="say">
-        <h1 class="h0">Financial health comes first.</h1>
+        <h1 class="h0">Financial health comes <span class="brushed">first.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8C50 3 110 10 160 6S260 4 296 7"/></svg></span></h1>
         <p>FinMango is a nonprofit. We study why it’s so hard for young people to get by, and run programs that help.</p>
         <div class="acts"><a href="#research" class="btn">Our research</a><a href="#programs" class="btn line">Our programs</a></div>
+        <p class="next" data-until="2027-03-09T05:00Z">Next up: <a href="barrier-breakers.html" target="_blank" rel="noopener">Barrier Breakers, March&nbsp;8</a></p>
       </div>
       <img src="images/home/team-1050.webp" srcset="images/home/team-700.webp 700w, images/home/team-1050.webp 1050w, images/home/team-1350.webp 1350w" sizes="(max-width: 900px) calc(100vw - 40px), 681px" alt="The FinMango team holding the FinMango flag under autumn leaves" width="1350" height="900" fetchpriority="high">
     </section>
@@ -190,6 +191,49 @@
           <li style="--m: 27.5%; --w: 124px"><img src="images/partners/i-profile-foundation.webp" alt="I Profile Foundation" width="497" height="130" style="--d: 142px"></li>
           <li style="--m: 26%; --w: 116px"><img src="images/partners/financial-inclusion-forum-africa.webp" alt="Financial Inclusion Forum Africa" width="493" height="155" style="--d: 132px"></li>
         </ul>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="pad row">
+        <div class="wide">
+          <h2 class="h1">Try to budget your way&nbsp;out.</h2>
+          <p class="lede">The taller a state, the more of your pay goes to rent.</p>
+        </div>
+        <div class="rent-side">
+          <label for="pay" class="ask">If you earn <output id="pay-out" for="pay">$15 an hour</output></label>
+          <input id="pay" class="slide" type="range" min="8" max="50" step="1" value="15">
+          <div class="pair" role="group" aria-label="Who pays the rent">
+            <button type="button" class="tog" id="alone" aria-pressed="true">On your own</button>
+            <button type="button" class="tog" id="shared" aria-pressed="false">With a roommate</button>
+          </div>
+        </div>
+      </div>
+      <div id="rent-map" class="map3d"></div>
+      <div class="pad row" style="padding-bottom: clamp(64px, 7.6vw, 112px)">
+        <div class="wide" style="max-width: 700px">
+          <p class="result" id="result" aria-live="polite">At $15 an hour on your own, you can’t afford a two&#8209;bedroom in any state.</p>
+          <p class="in-line">In <span class="pick"><label for="home-state" class="vh">Your state</label><select id="home-state"></select></span> it would take <span id="mine">45% of your pay</span>.</p>
+        </div>
+        <div class="rent-side">
+          <div class="key"><span><i style="background: #7FB58A"></i>30% or less</span><span><i style="background: #F9CC90"></i>30 to 50%</span><span><i style="background: #EE953C"></i>50 to 75%</span><span><i style="background: #984719"></i>Over 75%</span></div>
+          <p class="small" style="margin-top: 12px">Two-bedroom rent as a share of full-time pay, before taxes. 2025 rents: HUD, National Low Income Housing Coalition.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution" aria-label="Why we do both" style="padding-bottom: clamp(56px, 7vw, 104px)">
+      <div class="two">
+        <div class="half mango">
+          <h2 class="h2">The system is broken.</h2>
+          <p>No budget fixes an unexpected medical&nbsp;bill.</p>
+          <a href="#research" class="link" style="margin-top: 16px">See our research</a>
+        </div>
+        <div class="half leaf">
+          <h2 class="h2">Your choices still matter.</h2>
+          <p>A roommate. A used car. Community college first.</p>
+          <a href="#programs" class="link" style="margin-top: 16px">See our programs</a>
+        </div>
       </div>
     </section>
 
@@ -213,71 +257,28 @@
       </div>
     </section>
 
-    <section id="solution" aria-label="Why we do both">
-      <div class="two">
-        <div class="half mango">
-          <h2 class="h2">The system is broken.</h2>
-          <p>No state has a modest <span class="nw">two-bedroom</span> that one <span class="nw">$15-an-hour</span> job can cover.</p>
-          <a href="#research" class="link" style="margin-top: 16px">See our research</a>
-        </div>
-        <div class="half leaf">
-          <h2 class="h2">Your choices still matter.</h2>
-          <p>A roommate. A used car. Community college first.</p>
-          <a href="#programs" class="link" style="margin-top: 16px">See our programs</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" style="padding-top: clamp(72px, 8.6vw, 128px)">
-      <div id="map">
-        <div class="pad row">
-          <div class="wide">
-            <h2 class="h1">Try to budget your way&nbsp;out.</h2>
-            <p class="lede">The taller a state, the more of your pay goes to rent.</p>
-          </div>
-          <div class="rent-side">
-            <label for="pay" class="ask">If you earn <output id="pay-out" for="pay">$15 an hour</output></label>
-            <input id="pay" class="slide" type="range" min="8" max="50" step="1" value="15">
-            <div class="pair" role="group" aria-label="Who pays the rent">
-              <button type="button" class="tog" id="alone" aria-pressed="true">On your own</button>
-              <button type="button" class="tog" id="shared" aria-pressed="false">With a roommate</button>
-            </div>
-          </div>
-        </div>
-        <div id="rent-map" class="map3d"></div>
-        <div class="pad row" style="padding-bottom: clamp(64px, 7.6vw, 112px)">
-          <div class="wide" style="max-width: 700px">
-            <p class="result" id="result" aria-live="polite">At $15 an hour on your own, you can’t afford a two&#8209;bedroom in any state.</p>
-            <p class="in-line">In <span class="pick"><label for="home-state" class="vh">Your state</label><select id="home-state"></select></span> it would take <span id="mine">45% of your pay</span>.</p>
-          </div>
-          <div class="rent-side">
-            <div class="key"><span><i style="background: #7FB58A"></i>30% or less</span><span><i style="background: #F9CC90"></i>30 to 50%</span><span><i style="background: #EE953C"></i>50 to 75%</span><span><i style="background: #984719"></i>Over 75%</span></div>
-            <p class="small" style="margin-top: 12px">Rent for a two-bedroom as a share of full-time pay, before taxes. 2025 rents from HUD and the National Low Income Housing Coalition.</p>
-          </div>
-        </div>
-      </div>
-
+    <section id="research">
       <div id="scores" class="wash sec link-last">
         <div class="row">
           <div class="wide">
-            <h3 class="h2">Financial Health Barometer</h3>
+            <h2 class="h2">Financial Health Barometer</h2>
           </div>
           <a href="barometer.html" class="btn">Open the Barometer</a>
         </div>
         <!-- Static values are refreshed nightly by scripts/sync-home-fallbacks.js -->
         <div class="cards" style="margin-top: clamp(22px, 2.2vw, 32px)">
-          <a class="card" href="barometer.html"><span class="n">Financial Anxiety</span><span class="v" data-score="financial_anxiety">135.5</span><span class="lvl elevated" data-band="financial_anxiety">Elevated</span></a>
-          <a class="card" href="barometer.html?score=food"><span class="n">Food Insecurity</span><span class="v" data-score="food_insecurity">107.5</span><span class="lvl moderate" data-band="food_insecurity">Moderate</span></a>
+          <a class="card" href="barometer.html"><span class="n">Financial Anxiety</span><span class="v" data-score="financial_anxiety">135.7</span><span class="lvl elevated" data-band="financial_anxiety">Elevated</span></a>
+          <a class="card" href="barometer.html?score=food"><span class="n">Food Insecurity</span><span class="v" data-score="food_insecurity">106.9</span><span class="lvl moderate" data-band="food_insecurity">Moderate</span></a>
           <a class="card" href="barometer.html?score=housing"><span class="n">Housing Stress</span><span class="v" data-score="housing_stress">149.6</span><span class="lvl elevated" data-band="housing_stress">Elevated</span></a>
-          <a class="card" href="barometer.html?score=afford"><span class="n">Affordability</span><span class="v" data-score="affordability">138.9</span><span class="lvl elevated" data-band="affordability">Elevated</span></a>
+          <a class="card" href="barometer.html?score=afford"><span class="n">Affordability</span><span class="v" data-score="affordability">139.0</span><span class="lvl elevated" data-band="affordability">Elevated</span></a>
         </div>
-        <p class="small" style="margin-top: 16px">U.S. averages, <span data-asof>December 23, 2026</span>. Higher means more stress.</p>
+        <p class="small" style="margin-top: 16px">U.S. averages, <span data-asof>December 26, 2026</span>. Higher means more stress.</p>
       </div>
 
       <div id="covid" class="sec row" style="align-items: center; gap: 40px clamp(40px, 6vw, 96px)">
         <div style="flex: 1.35 1 440px; min-width: 0">
           <img class="lockup" src="images/finmango-google-health.png" alt="FinMango and Google Health" width="694" height="121" loading="lazy" decoding="async">
-          <h3 class="h2">Open Data Project with Google</h3>
+          <h2 class="h2">Open Data Project with Google</h2>
           <p class="lede" style="max-width: 560px">Our volunteers helped Google build <span class="nw">COVID-19</span> Open Data, one free dataset covering more than 190 countries. The WHO, the World Bank and the IMF used it.</p>
           <a href="covid-19-open-data-project.html" class="link" style="margin-top: 14px">Read the story</a>
         </div>
@@ -291,7 +292,7 @@
       </div>
 
       <div class="sec" style="padding-top: 0">
-        <h3 class="h2" style="margin-bottom: clamp(20px, 2vw, 28px)">Read our research.</h3>
+        <h2 class="h2" style="margin-bottom: clamp(20px, 2vw, 28px)">Read our research.</h2>
         <a class="paper" href="research-publications.html"><span>Now</span><span><span class="t">Can Google searches show an eviction coming?</span></span><span class="by">Working paper</span></a>
         <a class="paper" href="research-reports.html"><span>2026</span><span><span class="t">Analyzing the American Housing Affordability Crisis</span></span><span class="by">SEED Consulting, University of Virginia</span></a>
         <a class="paper" href="research-reports.html"><span>2025</span><span><span class="t">Food Insecurity &amp; SNAP Access Across the United States</span></span><span class="by">SEED Consulting, University of Virginia</span></a>
@@ -307,7 +308,8 @@
         <div>
           <h3 class="prog">Millionaire Mindset</h3>
           <p class="say">A free, five-day class in high schools. More than 100,000 students have taken it.</p>
-          <div class="acts"><a href="education.html" class="btn">See the class</a></div>
+          <figure class="heard"><blockquote>“I was glad I saw this, I was worried that I would never learn about this and no-one would teach me”</blockquote><figcaption>A student, 2024</figcaption></figure>
+          <div class="acts"><a href="education.html" class="btn">See the class</a><a href="education.html#student-reviews" class="link">Read 17,000+ reviews</a></div>
         </div>
       </div>
       <div class="two" style="margin-top: clamp(48px, 5.6vw, 84px)">
@@ -315,7 +317,7 @@
           <img src="images/home/barrier-breakers.jpg" alt="Students at Barrier Breakers 2026 holding FinMango flags" width="1600" height="1067" loading="lazy" style="object-position: 50% 60%">
           <div>
             <h3 class="prog">Barrier Breakers</h3>
-            <p class="say">High school students pitch ideas that cut costs for families. Next one: <span class="nw">March 8, 2027.</span></p>
+            <p class="say">High school students pitch ideas that cut costs for families. <span class="nw" data-until="2027-03-09T05:00Z">Next one: March 8, 2027.</span></p>
             <div class="acts"><a href="barrier-breakers.html" target="_blank" rel="noopener" class="btn line">See the competition</a></div>
           </div>
         </div>
@@ -341,7 +343,7 @@
   <footer id="foot">
     <div class="cols">
       <div class="mark"><a href="index.html"><img src="images/brand/finmango.svg" alt="FinMango" width="430" height="169" loading="lazy"></a>
-        <div class="foot-news"><p>Stay updated</p><p>Research and education updates. No&nbsp;spam.</p><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Subscribe</a></div>
+        <div class="foot-news"><p>Stay updated</p><p>Join over 2,000 readers. No&nbsp;spam.</p><a href="https://blogs.finmango.org/" target="_blank" rel="noopener noreferrer">Subscribe</a></div>
       </div>
       <div class="map">
         <div><p>Research</p><a href="barometer.html">Barometer</a><a href="covid-19-open-data-project.html">COVID-19 Open Data</a><a href="research-publications.html">Publications</a><a href="research-reports.html">Case studies</a><a href="affordability-lab.html">Affordability Lab</a><a href="https://github.com/finmango/research" target="_blank" rel="noopener noreferrer">GitHub</a></div>

@@ -1,5 +1,8 @@
 /* Homepage: the rent map and the four live scores. */
 (function () {
+  // Notes about an event remove themselves once it is over
+  document.querySelectorAll('[data-until]').forEach((el) => { if (Date.now() > Date.parse(el.dataset.until)) el.remove(); });
+
   if (typeof DASHBOARD_DATA === 'undefined' || !window.FMMap) { const m = document.getElementById('map'); if (m) m.hidden = true; return; }
   const $ = (id) => document.getElementById(id), S = window.FMScores;
   const RENT = [[0.1, '#5E9A6E'], [0.3, '#9CC9A4'], [0.3001, '#FBE3C0'], [0.42, '#F9CC90'], [0.58, '#F2A450'], [0.7, '#E38938'], [0.8, '#C76A2B'], [0.9, '#A04C20'], [1.05, '#7E3616']].map(FMMap.rgb);
