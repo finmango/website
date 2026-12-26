@@ -63,6 +63,11 @@
         '</div>';
     }
 
+    /* ---------- The line that breaks, from the logo ---------- */
+    var SNAP = '<svg class="lines" viewBox="0 0 1000 40" preserveAspectRatio="none"><path class="l" d="M2 35Q220 22 462 32"/><path class="r" d="M490 23L998 6"/></svg>' +
+      '<svg class="spark" viewBox="0 0 26 34"><path d="M15 3L9 13M12 23l9 8"/></svg>';
+    [].forEach.call(document.querySelectorAll('.bb-snap'), function (el) { el.innerHTML = SNAP; });
+
     /* ---------- Days to go ---------- */
     var c = document.getElementById('daysToGo');
     if (c) {
@@ -75,6 +80,66 @@
       }
     }
 
+    /* ---------- Pick a barrier: on a laptop one is always open, on a phone each opens and closes by itself ---------- */
+    var picker = document.querySelector('.picker');
+    if (picker) {
+      var ideas = [].slice.call(picker.querySelectorAll('.idea')), wide = window.matchMedia('(min-width: 961px)');
+      var show = function (d) { ideas.forEach(function (o) { o.open = o === d; }); };
+      ideas.forEach(function (d) {
+        d.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) { e.preventDefault(); show(d); } });
+      });
+      wide.addEventListener('change', function () { if (wide.matches) show(ideas.filter(function (o) { return o.open; })[0] || ideas[0]); });
+      // fetch the other photos as the section comes near, so picking one shows it at once
+      new IntersectionObserver(function (seen, io) {
+        if (!seen[0].isIntersecting) return;
+        io.disconnect();
+        ideas.forEach(function (d) { d.querySelector('img').loading = 'eager'; });
+      }, { rootMargin: '600px' }).observe(picker);
+    }
+
+    /* ---------- The 60-second practice clock ---------- */
+    var clockBtn = document.getElementById('clockBtn');
+    if (clockBtn) {
+      var left = document.getElementById('clockLeft'), fuse = document.getElementById('fuse'), say = document.getElementById('clockSay');
+      var cueList = document.getElementById('cues'), cues = cueList.children, ENDS = [20, 50, 60];
+      var from = 0, frame = 0, part = -1, awake = null;
+      var stop = function () {
+        cancelAnimationFrame(frame); from = 0;
+        cueList.classList.remove('on');
+        if (awake) { awake.release(); awake = null; }
+      };
+      var tick = function () {
+        var gone = Math.min(60, (performance.now() - from) / 1000), now = gone < ENDS[0] ? 0 : gone < ENDS[1] ? 1 : 2;
+        left.textContent = Math.ceil(60 - gone);
+        fuse.style.setProperty('--gone', gone / 60);
+        if (now !== part) {
+          part = now;
+          [].forEach.call(cues, function (c, i) { c.classList.toggle('now', i === now); });
+          say.textContent = cues[now].querySelector('h3').textContent + '. ' + cues[now].querySelector('p').textContent;
+        }
+        if (gone < 60) { frame = requestAnimationFrame(tick); return; }
+        stop();
+        fuse.classList.add('out');
+        fuse.insertAdjacentHTML('beforeend', '<div class="bb-snap">' + SNAP + '</div>');
+        say.textContent = 'Time.';
+        clockBtn.textContent = 'Go again';
+      };
+      clockBtn.addEventListener('click', function () {
+        var running = from > 0;
+        stop();
+        left.textContent = 60; part = -1;
+        fuse.style.setProperty('--gone', 0); fuse.classList.remove('out');
+        if (fuse.querySelector('.bb-snap')) fuse.querySelector('.bb-snap').remove();
+        clockBtn.textContent = running ? 'Start the clock' : 'Stop';
+        if (running) { say.textContent = 'Stopped.'; return; }
+        // a phone would dim before the minute is up
+        if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (from) awake = l; else l.release(); }, function () {});
+        from = performance.now();
+        cueList.classList.add('on');
+        tick();
+      });
+    }
+
     /* ---------- "Get notified" form (same backend as the current page) ---------- */
     var NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbwAqIzAGz8YH_xzaTPWhTGTKI5jBRtunrCf7IlWPkkvSjBT9Mae_jOgqbaz_ps76fciSQ/exec';
     var form = document.getElementById('notify');
@@ -82,7 +147,7 @@
       var startedAt = performance.now();
       var email = document.getElementById('notifyEmail'), role = document.getElementById('notifyRole');
       var btn = document.getElementById('notifyBtn'), msg = document.getElementById('notifyMsg'), done = document.getElementById('notifyDone');
-      var FALLBACK = 'Email <a href="mailto:competition@finmango.org?subject=Barrier Breakers 2027 Interest">competition@finmango.org</a> and we\'ll add you by hand.';
+      var FALLBACK = 'email <a href="mailto:competition@finmango.org?subject=Barrier Breakers 2027 Interest">competition@finmango.org</a> and we\'ll add you by hand.';
       var showDone = function () { form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); };
       var fail = function (text) { btn.disabled = false; btn.firstChild.textContent = 'Get notified for 2027 '; msg.innerHTML = text + ' ' + FALLBACK; msg.hidden = false; };
       form.addEventListener('submit', function (e) {
