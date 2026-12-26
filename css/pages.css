@@ -133,6 +133,7 @@
 .fm .card[aria-pressed=true] { background: var(--mango-tint); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .fm .card .n { font-weight: 500; font-size: 17px; line-height: 1.3; color: var(--ink-2); }
 .fm .card .v { margin: 6px 0 8px; font-weight: 600; font-size: clamp(34px, 3.1vw, 45px); line-height: 1.1; letter-spacing: -.035em; }
+.fm #scores .card .v { margin-top: auto; padding-top: 6px; }
 .fm .card .w { margin-top: 6px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
 .fm .lvl { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 16px; line-height: 1.3; }
 .fm .lvl::before { content: ''; flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 1px solid rgba(30, 27, 22, .28); border-radius: 50%; background: #fff; }
@@ -150,6 +151,14 @@
 .fm .paper .d { display: block; margin-top: 6px; max-width: 600px; font-size: 17px; line-height: 1.5; }
 .fm .paper .by { font-size: 16px; line-height: 1.45; }
 .fm .end { border-top: 1px solid var(--line); }
+/* On phones a "see all" link comes after the list it belongs to */
+@media (max-width: 900px) {
+  .fm .link-last { display: flex; flex-direction: column; align-items: stretch; }
+  .fm .link-last > .row { display: contents; }
+  .fm .link-last > .row > * { flex: none; }
+  .fm .link-last > .row > .link, .fm .link-last > .row > .btn { order: 1; align-self: flex-start; margin-top: 24px; }
+  .fm .link-last > .row + * { margin-top: 22px; }
+}
 @media (max-width: 760px) { .fm .paper, .fm .paper.duo { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 17px 0 18px; } }
 
 /* Programs: a photo beside its words, or two photos side by side */

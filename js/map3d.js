@@ -203,48 +203,58 @@ o=vec4(c,1.);}`);
 function mount(host, opt) {
   opt = opt || {};
   host.classList.add('map3d');
-  host.innerHTML = '<canvas role="img"></canvas><div class="tag" aria-hidden="true"><i></i><div><span></span><b></b></div></div>';
+  host.innerHTML = '<canvas role="img"></canvas><div class="tag" aria-hidden="true" style="visibility: hidden"><i></i><div><span></span><b></b></div></div>';
   const cv = host.firstChild, tag = host.lastChild, name = tag.querySelector('span'), val = tag.querySelector('b');
-  let d = { heights: {}, colors: {}, tags: {}, sel: null }, over = null, drag = null, map;
+  let d = { heights: {}, colors: {}, tags: {}, sel: null }, over = null, drag = null, map = null, ready = false;
   const place = (q, c) => {
     if (!q) { tag.style.visibility = 'hidden'; return; }
     tag.style.visibility = 'visible';
     const half = Math.min(110, tag.lastChild.offsetWidth / 2 + 6);
     tag.style.transform = 'translate(' + Math.max(half, Math.min(c.w - half, q[0])).toFixed(1) + 'px,' + Math.max(90, q[1]).toFixed(1) + 'px)';
   };
-  try { map = makeMap(cv, GEO, { onTag: place }); } catch (e) { host.hidden = true; return { update() {}, ok: false }; }
   const sync = () => {
     const on = over || d.sel, t = d.tags[on] || ['', ''];
     name.textContent = t[0]; val.textContent = t[1];
     map.set(d.heights, d.colors, on, { zoom: d.zoom || 1, shiftX: 0, shiftY: 0, pitch: d.pitch || 0.84 });
   };
-  const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const hover = (a) => { if (a !== over) { over = a; sync(); } };
-  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, far: 0 }; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => {
-    if (drag) {
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
-      if (drag.far > 6) { cv.style.cursor = 'grabbing'; map.turn(dx, dy); }
-      return;
+  /* Building the map is the heaviest thing on the page, so it waits until the reader is close. */
+  const start = () => {
+    if (map || host.hidden) return;
+    try { map = makeMap(cv, GEO, { onTag: place }); } catch (e) { host.hidden = true; return; }
+    if (ready) sync();
+    const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const hover = (a) => { if (a !== over) { over = a; sync(); } };
+    cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, far: 0 }; if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => {
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
+        if (drag.far > 6) { cv.style.cursor = 'grabbing'; map.turn(dx, dy); }
+        return;
+      }
+      if (e.pointerType !== 'mouse') return;
+      const p = at(e); map.lean((p[0] / cv.clientWidth - 0.5) * -0.14);
+      const a = map.pick(p[0], p[1]); cv.style.cursor = a ? 'pointer' : 'grab'; hover(a);
+    });
+    cv.addEventListener('pointerup', (e) => {
+      const was = drag; drag = null; cv.style.cursor = 'grab';
+      if (!was || was.far > 6) return;
+      const p = at(e), a = map.pick(p[0], p[1]); if (a && opt.onPick) opt.onPick(a);
+    });
+    const leave = () => { drag = null; map.lean(0); hover(null); };
+    cv.addEventListener('pointerleave', leave); cv.addEventListener('pointercancel', leave);
+    if (window.ResizeObserver) new ResizeObserver(() => map.paint()).observe(cv);
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); map.rise(); } }, { threshold: 0.35 });
+      io.observe(cv);
     }
-    if (e.pointerType !== 'mouse') return;
-    const p = at(e); map.lean((p[0] / cv.clientWidth - 0.5) * -0.14);
-    const a = map.pick(p[0], p[1]); cv.style.cursor = a ? 'pointer' : 'grab'; hover(a);
-  });
-  cv.addEventListener('pointerup', (e) => {
-    const was = drag; drag = null; cv.style.cursor = 'grab';
-    if (!was || was.far > 6) return;
-    const p = at(e), a = map.pick(p[0], p[1]); if (a && opt.onPick) opt.onPick(a);
-  });
-  const leave = () => { drag = null; map.lean(0); hover(null); };
-  cv.addEventListener('pointerleave', leave); cv.addEventListener('pointercancel', leave);
-  if (window.ResizeObserver) new ResizeObserver(() => map.paint()).observe(cv);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => map.paint());
+  };
   if (window.IntersectionObserver) {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); map.rise(); } }, { threshold: 0.35 });
-    io.observe(cv);
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => map.paint());
-  return { ok: true, is3d: map.is3d, update(next) { Object.assign(d, next); if (next.label) cv.setAttribute('aria-label', next.label); sync(); } };
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); start(); } }, { rootMargin: '700px 0px' });
+    near.observe(host);
+    window.addEventListener('beforeprint', start);
+  } else start();
+  return { update(next) { Object.assign(d, next); ready = true; if (next.label) cv.setAttribute('aria-label', next.label); if (map) sync(); } };
 }
 return { mount, mix, rgb, css };
 })();
