@@ -1,192 +1,87 @@
 /* ============================================================
-   RESEARCH CARDS — the one renderer for report and publication
-   markup. Three pages consume it:
+   RESEARCH CARDS: the one renderer for report and publication
+   markup. Three pages use it:
 
-     research.html               featured report teaser + 3 publications
-     research-reports.html       full library, filtered
-     research-publications.html  full bibliography + working papers + team
+     research.html               the two featured studies
+     research-reports.html       every case study and brief
+     research-publications.html  papers, working papers, team
 
-   Data comes from data/reports.js and data/publications.js. Keep the
-   markup here and nowhere else, so a class change lands on every page
-   at once. Plain ES5 — these pages ship no build step.
+   Data comes from data/reports.js and data/publications.js. Styles
+   are in css/pages.css. Plain ES5, no build step.
    ============================================================ */
 window.FinMangoResearchCards = (function () {
 
-  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+  function out(url) {
+    return 'href="' + esc(url) + '"' + (/^https?:|\.(pdf|pptx)$/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '');
+  }
+  function sentence(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
   /* ---------------------------------------------------------- REPORTS */
 
-  function authorsHtml(authors) {
-    return (authors || []).map(function (a) {
-      return esc(a.name) + '<span class="aff"> (' + esc(a.affiliation) + ')</span>';
-    }).join(', ');
+  // "Atlanta, GA — Case Study" reads better as "Atlanta, GA (PDF)".
+  function fileName(d) {
+    var name = d.label.replace(/\s+—\s+Case Study$/, '').replace(/\s+—\s+SEED.*$/, '').replace(/\s+—\s+FinMango.*$/, '');
+    var kind = { PPTX: 'slides', PDF: 'PDF', FOLDER: 'folder' }[d.kind] || d.kind;
+    return esc(name) + (kind === 'folder' ? '' : ' (' + esc(kind) + ')');
   }
-
-  function metaHtml(r) {
-    return [r.partner, r.term].filter(Boolean).map(function (m) {
-      return '<span>' + esc(m) + '</span>';
-    }).join('');
-  }
-
-  function tagsHtml(r) {
-    if (!r.tags || !r.tags.length) return '';
-    return '<div class="report-tags">' + r.tags.map(function (t) {
-      return '<span class="report-tag">' + esc(t) + '</span>';
+  function filesHtml(docs) {
+    return '<div class="files">' + (docs || []).map(function (d) {
+      return '<a ' + out(d.url) + '>' + fileName(d) + '</a>';
     }).join('') + '</div>';
   }
 
-  function docsHtml(docs) {
-    return (docs || []).map(function (d) {
-      return '<a class="report-doc" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="kind">' + esc(d.kind) + '</span> ' + esc(d.label) + '</a>';
-    }).join('');
-  }
-
-  function upLinkHtml(r) {
-    if (!r.publicationUrl) return '';
-    var doi = r.doi ? ' &middot; ' + esc(r.doi) : '';
-    return '<a class="report-link" href="' + esc(r.publicationUrl) + '" target="_blank" rel="noopener noreferrer">' +
-      '<span class="dir up" aria-hidden="true">&uarr;</span> Peer-reviewed paper' + doi + '</a>';
-  }
-
-  // Two-column treatment: summary + source docs on the left, key findings
-  // and the tools this research informed on the right.
-  function reportFeaturedHtml(r, types) {
-    var t = (types && types[r.type]) || { label: r.type };
-    var findings = (r.keyFindings || []).map(function (f) {
-      return '<li>' + esc(f) + '</li>';
-    }).join('');
-    var tools = (r.relatedTools || []).map(function (tool) {
-      return '<a class="report-link" href="' + esc(tool.url) + '">' +
-        '<span class="dir down" aria-hidden="true">&darr;</span> ' + esc(tool.label) + '</a>';
-    }).join('');
-    return '<article class="report-featured" id="' + esc(r.id) + '" data-type="' + esc(r.type) +
-      '" data-tags="' + esc((r.tags || []).join(' ')) + '">' +
-      '<div class="rf-main">' +
-        '<span class="report-type">' + esc(t.label) + '</span>' +
-        '<h3 class="report-title">' + esc(r.title) + '</h3>' +
-        '<div class="report-meta">' + metaHtml(r) + '</div>' +
-        '<p class="report-authors">' + authorsHtml(r.authors) + '</p>' +
-        '<p class="report-summary">' + esc(r.plainLanguageSummary) + '</p>' +
-        tagsHtml(r) +
-        '<div class="report-docs">' + docsHtml(r.documents) + upLinkHtml(r) + '</div>' +
-      '</div>' +
-      '<div class="rf-side">' +
-        (findings ? '<div><div class="rf-block-label">Key findings</div>' +
-          '<ul class="findings-list">' + findings + '</ul></div>' : '') +
-        (tools ? '<div><div class="rf-block-label">What it informed &darr;</div>' +
-          '<div class="rf-links">' + tools + '</div></div>' : '') +
-      '</div>' +
+  // Large panel: title, one line, then the findings and files folded away.
+  function studyHtml(r, tone) {
+    var findings = (r.keyFindings || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+    var authors = (r.authors || []).map(function (a) { return esc(a.name); }).join(', ');
+    return '<article class="study ' + esc(tone || '') + '" id="' + esc(r.id) + '">' +
+      '<p class="from">' + esc([r.partner, r.term].filter(Boolean).join(', ').replace(' · ', ', ')) + '</p>' +
+      '<h3>' + esc(r.title) + '</h3>' +
+      (r.oneLine ? '<p class="find">' + esc(r.oneLine) + '</p>' : '') +
+      '<details class="more"><summary>What it found</summary><div>' +
+        (findings ? '<ul>' + findings + '</ul>' : '') +
+        '<p>' + esc(r.plainLanguageSummary) + '</p>' +
+        (authors ? '<p>By ' + authors + '.</p>' : '') +
+      '</div></details>' +
+      filesHtml(r.documents) +
     '</article>';
   }
 
-  function reportCardHtml(r, types) {
-    var t = (types && types[r.type]) || { label: r.type };
-    return '<article class="report-card" id="' + esc(r.id) + '" data-type="' + esc(r.type) +
-      '" data-tags="' + esc((r.tags || []).join(' ')) + '">' +
-      '<span class="report-type">' + esc(t.label) + '</span>' +
-      '<h3 class="report-title">' + esc(r.title) + '</h3>' +
-      '<p class="report-summary">' + esc(r.plainLanguageSummary) + '</p>' +
-      tagsHtml(r) +
-      '<div class="report-docs">' + docsHtml(r.documents) + upLinkHtml(r) + '</div>' +
+  function briefHtml(r) {
+    return '<article class="doc-row" id="' + esc(r.id) + '">' +
+      '<span class="by">' + esc(r.term || 'Brief') + '</span>' +
+      '<div><h3>' + esc(r.title) + '</h3>' +
+        '<details class="more"><summary>What it says</summary><div><p>' + esc(r.plainLanguageSummary) + '</p></div></details></div>' +
+      filesHtml(r.documents) +
     '</article>';
   }
 
   /* ----------------------------------------------------- PUBLICATIONS */
 
-  // `authors` carries pre-escaped entities (&amp; between author names), so
-  // it is intentionally interpolated raw. Everything else goes through esc().
-  function pubHead(p) {
-    var meta = (p.featured ? '<span class="pub-tag-featured">Featured</span>' : '') +
-      (p.meta || []).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('');
-    return '<div class="pub-meta">' + meta + '</div>' +
-      '<h3 class="pub-title">' + esc(p.title) + '</h3>' +
-      '<p class="pub-authors">' + p.authors + '</p>' +
-      '<p class="pub-journal">' + esc(p.journal) + '</p>';
-  }
-
-  // Full entry: adds the expandable abstract. Call bindAbstractToggles()
-  // once the markup is in the DOM.
+  // `authors` carries pre-escaped entities (&amp; between names), so it is
+  // interpolated raw. Everything else goes through esc().
   function publicationHtml(p) {
-    var absId = 'abs-' + esc(p.id);
-    return '<div class="pub-row">' + pubHead(p) +
-      '<div class="pub-links">' +
-        '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="quiet-link">' +
-          esc(p.linkLabel) + ' ' + ARROW + '</a>' +
-        '<button class="paper-toggle" aria-expanded="false" aria-controls="' + absId + '">' +
-          '<span class="toggle-label">Read abstract</span>' +
-          '<span class="toggle-arrow">&darr;</span></button>' +
-      '</div>' +
-      '<div class="paper-abstract-wrap" id="' + absId + '">' +
-        '<p class="paper-abstract">' + esc(p.abstract) + '</p>' +
-      '</div>' +
-    '</div>';
-  }
-
-  // Teaser entry: same row, no abstract. The full bibliography page owns
-  // the abstracts.
-  function publicationTeaserHtml(p) {
-    return '<div class="pub-row">' + pubHead(p) +
-      '<div class="pub-links">' +
-        '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="quiet-link">' +
-          esc(p.linkLabel) + ' ' + ARROW + '</a>' +
-      '</div>' +
-    '</div>';
+    return '<article class="doc-row" id="' + esc(p.id) + '">' +
+      '<span class="by">' + esc(p.year) + '</span>' +
+      '<div><h3><a ' + out(p.url) + '>' + esc(p.title) + '</a></h3>' +
+        '<p class="who">' + p.authors + '</p>' +
+        '<details class="more"><summary>What it’s about</summary><div><p>' + esc(p.abstract) + '</p></div></details></div>' +
+      '<span class="by">' + esc(p.journal) + '</span>' +
+    '</article>';
   }
 
   function workingPaperHtml(w) {
-    return '<div class="pub-row">' +
-      '<div class="pub-meta"><span>' + esc(w.year) + '</span><span>' + esc(w.fields) + '</span>' +
-        '<span class="pub-tag-progress">In Progress</span></div>' +
-      '<h3 class="pub-title">' + esc(w.title) + '</h3>' +
-      '<p class="pub-authors">' + esc(w.authors) + '</p>' +
-    '</div>';
+    return '<article class="doc-row">' +
+      '<span class="by">' + esc(w.year) + '</span>' +
+      '<div><h3>' + esc(w.title) + '</h3><p class="who">' + esc(sentence(w.authors.replace(/\s+—\s+/g, ', '))) + '</p></div>' +
+      '<span class="by">In progress</span>' +
+    '</article>';
   }
 
-  function leadHtml(l) {
-    return '<div class="lead-cell"><span class="lead-mark">' + esc(l.mark) + '</span>' +
-      '<span class="lead-name">' + esc(l.name) + '</span></div>';
-  }
-
-  function collaboratorHtml(c) {
-    return '<div class="collaborator"><div class="collaborator-name">' + esc(c.name) + '</div>' +
-      '<div class="collaborator-org">' + esc(c.org) + '</div></div>';
-  }
-
-  function bindAbstractToggles(root) {
-    var scope = root || document;
-    Array.prototype.forEach.call(scope.querySelectorAll('.paper-toggle'), function (btn) {
-      if (btn.dataset.bound) return;
-      btn.dataset.bound = '1';
-      btn.addEventListener('click', function () {
-        var expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!expanded));
-        var wrap = document.getElementById(btn.getAttribute('aria-controls'));
-        if (wrap && wrap.classList.contains('paper-abstract-wrap')) wrap.classList.toggle('open');
-        var label = btn.querySelector('.toggle-label');
-        if (label) label.textContent = expanded ? 'Read abstract' : 'Hide abstract';
-      });
-    });
-  }
-
-  return {
-    ARROW: ARROW,
-    esc: esc,
-    reportFeaturedHtml: reportFeaturedHtml,
-    reportCardHtml: reportCardHtml,
-    publicationHtml: publicationHtml,
-    publicationTeaserHtml: publicationTeaserHtml,
-    workingPaperHtml: workingPaperHtml,
-    leadHtml: leadHtml,
-    collaboratorHtml: collaboratorHtml,
-    bindAbstractToggles: bindAbstractToggles,
-  };
+  return { esc: esc, studyHtml: studyHtml, briefHtml: briefHtml, publicationHtml: publicationHtml, workingPaperHtml: workingPaperHtml };
 })();

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Barrier Breakers | FinMango</title>
+    <meta name="description" content="Barrier Breakers: FinMango's one-day entrepreneurship competition for Northeast Ohio high school students: how the day works and how to sponsor it.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        html, body { margin: 0; height: 100%; overflow: hidden; }
+        /* A slide viewer: the 16:9 slide is a card on a quiet backdrop, with the controls outside it. */
+        body { background: #E8E7E2; color: #111110; }
+        /* Slides are authored on a fixed 1920x1080 canvas; the script scales and places the stage. */
+        #stage { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+            background: #111110; }
+        #stage > section { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; line-height: 1.4;
+            visibility: hidden; opacity: 0; transition: opacity .3s ease, visibility 0s linear .3s; }
+        #stage > section.on { visibility: visible; opacity: 1; transition: opacity .3s ease; }
+        #stage > section * { margin: 0; box-sizing: border-box; }
+        #stage img, #stage svg { display: block; }
+        .room svg { width: 100%; height: 100%; }
+        .ctl { position: fixed; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(17, 17, 16, .18);
+            background: #FAFAF7; color: #111110; cursor: pointer; display: grid; place-items: center;
+            box-shadow: 0 1px 3px rgba(17, 17, 16, .08); transition: background-color .15s ease, border-color .15s ease, opacity .25s ease;
+            -webkit-tap-highlight-color: transparent; }
+        .ctl svg { width: 18px; height: 18px; }
+        .ctl:hover { background: #FFFFFF; border-color: rgba(17, 17, 16, .4); }
+        .ctl:focus-visible { outline: 2px solid #F25A27; outline-offset: 3px; }
+        .ctl:disabled { opacity: .35; cursor: default; }
+        #full { width: 36px; height: 36px; }
+        #full .in, .fs #full .out { display: none; }
+        .fs #full .in { display: block; }
+        #count { position: fixed; left: 50%; transform: translateX(-50%); color: #6B6B6B; transition: opacity .25s ease;
+            font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 2px; line-height: 36px; white-space: nowrap; pointer-events: none; }
+        /* Full screen: the slide fills the display and the controls float over it, fading out when the pointer rests. */
+        .fs body { background: #000; }
+        .fs .ctl { background: rgba(17, 17, 16, .55); color: #FAFAF7; border-color: rgba(250, 250, 247, .3); box-shadow: none; }
+        .fs .ctl:hover { background: rgba(17, 17, 16, .8); border-color: rgba(250, 250, 247, .6); }
+        .fs #count { color: #FAFAF7; text-shadow: 0 0 4px rgba(0, 0, 0, .6); }
+        .fs.idle .ctl, .fs.idle #count { opacity: 0; }
+        .fs.idle { cursor: none; }
+        @media (prefers-reduced-motion: reduce) { #stage > section, #stage > section.on { transition: none; } }
+    </style>
+</head>
+
+<body>
+    <main id="stage">
+        <section id="cover" style="background:#161615;color:#FBFAF6;font-family:'DM Sans', Arial, sans-serif">
+        <img src="images/barrier-breakers-2026/recap/hero-3829.jpg" alt="Students from across Northeast Ohio at Barrier Breakers 2026" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+        <div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(22,22,21,.15) 0%,rgba(22,22,21,.35) 45%,rgba(22,22,21,.93) 100%)"></div>
+        <div style="position:absolute;left:128px;right:128px;bottom:112px;display:flex;flex-direction:column;gap:28px">
+        <h1 style="font-size:150px;font-weight:700;line-height:1.02;letter-spacing:-3px">Barrier Breakers 2027</h1>
+        <p style="font-size:42px;line-height:1.35;width:1250px;color:#ecebe4">A one-day competition where Northeast Ohio high school students pitch businesses that make life more affordable.</p>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:36px 0 0 0">
+        <p style="font-size:28px;color:#d3d2ca">Monday, March 8, 2027</p>
+        <img src="images/finmango-white.png" alt="FinMango logo" style="width:168px;height:66px;object-fit:contain">
+        </div>
+        </div>
+        </section>
+        <section id="last-year" style="background:#FBFAF6;color:#161615;font-family:'DM Sans', Arial, sans-serif">
+        <div style="position:absolute;left:128px;top:0;width:940px;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:36px;padding:0 0 60px 0">
+        <p style="font-size:26px;font-weight:600;color:#77776f">Last year</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">On March 20, 2026, about 250 students filled one room with ideas.</h2>
+        <p style="font-size:34px;line-height:1.5;color:#3d3d3a">Around 100 teams set up tables and pitched to judges all morning. Five went on to present in front of everyone. More than $20,000 went home with the winning teams and their schools.</p>
+        <div style="display:flex;gap:72px;padding:20px 0 0 0"><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:64px;font-weight:700;line-height:1.1;letter-spacing:-1px">250</p><p style="font-size:26px;color:#77776f">students</p></div><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:64px;font-weight:700;line-height:1.1;letter-spacing:-1px">100</p><p style="font-size:26px;color:#77776f">teams</p></div><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:64px;font-weight:700;line-height:1.1;letter-spacing:-1px">12</p><p style="font-size:26px;color:#77776f">judges</p></div><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:64px;font-weight:700;line-height:1.1;letter-spacing:-1px">$20K+</p><p style="font-size:26px;color:#77776f">awarded</p></div></div>
+        </div>
+        <img src="images/barrier-breakers-2026/recap/pitch-9151.jpg" alt="A student pitches to a judge at their table" style="position:absolute;left:1180px;top:0;width:740px;height:1080px;object-fit:cover;object-position:62% center">
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        </section>
+        <section id="why" style="background:#FBFAF6;color:#161615;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#77776f">Why we run it</p>
+        <h2 style="font-size:108px;font-weight:700;line-height:1.1;letter-spacing:-2.5px;width:1560px"><span style="color:#E8551F">37%</span> of American adults could not cover a $400 emergency with cash.</h2>
+        <p style="font-size:34px;line-height:1.5;color:#3d3d3a;width:1180px">Many of our students see that at home. We ask them to pick one cost that holds families back, such as transportation, housing or healthcare, and build something that lowers it.</p>
+        <p style="font-size:24px;color:#77776f">Source: Federal Reserve, Economic Well-Being of U.S. Households (SHED), fielded October 2025.</p>
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        </section>
+        <section id="how" style="background:#FBFAF6;color:#161615;font-family:'DM Sans', Arial, sans-serif">
+        <img src="images/barrier-breakers-2026/recap/demoday-3825.jpg" alt="A finalist presents on stage at Demo Day" style="position:absolute;left:0;top:0;width:760px;height:1080px;object-fit:cover;object-position:30% 100%">
+        <div style="position:absolute;left:888px;top:0;width:904px;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:36px">
+        <p style="font-size:26px;font-weight:600;color:#77776f">What students do</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Students do the work of a founder.</h2>
+        <div style="display:flex;flex-direction:column;padding:16px 0 0 0"><div style="display:flex;gap:44px;padding:34px 0;border-top:2px solid #dedcd3"><p style="font-size:36px;font-weight:700;color:#E8551F;width:30px">1</p><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:38px;font-weight:700;line-height:1.25">They find a problem worth solving.</h3><p style="font-size:30px;line-height:1.45;color:#5a5a55">Teams choose a cost and learn who it hurts and what it costs them.</p></div></div><div style="display:flex;gap:44px;padding:34px 0;border-top:2px solid #dedcd3"><p style="font-size:36px;font-weight:700;color:#E8551F;width:30px">2</p><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:38px;font-weight:700;line-height:1.25">They build an answer.</h3><p style="font-size:30px;line-height:1.45;color:#5a5a55">An app, a product, a service or a program, with a plan to keep it running.</p></div></div><div style="display:flex;gap:44px;padding:34px 0;border-top:2px solid #dedcd3;border-bottom:2px solid #dedcd3"><p style="font-size:36px;font-weight:700;color:#E8551F;width:30px">3</p><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:38px;font-weight:700;line-height:1.25">They pitch it.</h3><p style="font-size:30px;line-height:1.45;color:#5a5a55">Sixty seconds at their table, then questions from judges. Five teams present to the whole room.</p></div></div></div>
+        </div>
+        </section>
+        <section id="day" style="background:#FBFAF6;color:#161615;padding:128px 128px 160px;display:flex;flex-direction:column;gap:20px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#77776f">How the day runs</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Every team is judged. Five reach the stage.</h2>
+        <div style="position:absolute;left:1232px;top:344px;width:560px;display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:10px;border-top:4px solid #E8551F;padding:22px 0 0 0"><p style="font-size:26px;font-weight:600;color:#E8551F">Morning</p><h3 style="font-size:44px;font-weight:700;line-height:1.2">Poster Gallery</h3><p style="font-size:30px;line-height:1.45;color:#3d3d3a">Every team brings a poster. Two judges visit each table in their section for a 60-second pitch and questions, then score.</p></div><p style="font-size:30px;line-height:1.35;color:#77776f;border-top:2px solid #dedcd3;padding:22px 0 0 0">11:15 · Finalists named</p><p style="font-size:30px;line-height:1.35;color:#77776f;border-top:2px solid #dedcd3;padding:22px 0 0 0">11:25 · Demo Day</p></div>
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        <div class="room" data-phase="0" style="position:absolute;left:128px;top:344px;width:1056px;height:551px;background:#F2F1EB"><svg viewBox="0 0 900 470" role="img" aria-label="Schematic of the competition room: ten sections of team tables, a panel of two judges per section, and a Demo Day stage"></svg></div>
+        </section>
+        <section id="day-finalists" style="background:#FBFAF6;color:#161615;padding:128px 128px 160px;display:flex;flex-direction:column;gap:20px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#77776f">How the day runs</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Every team is judged. Five reach the stage.</h2>
+        <div style="position:absolute;left:1232px;top:344px;width:560px;display:flex;flex-direction:column;gap:24px"><p style="font-size:30px;line-height:1.35;color:#77776f;border-top:2px solid #dedcd3;padding:22px 0 0 0">Morning · Poster Gallery</p><div style="display:flex;flex-direction:column;gap:10px;border-top:4px solid #E8551F;padding:22px 0 0 0"><p style="font-size:26px;font-weight:600;color:#E8551F">11:15</p><h3 style="font-size:44px;font-weight:700;line-height:1.2">Finalists named</h3><p style="font-size:30px;line-height:1.45;color:#3d3d3a">Each of the ten panels names its top team. The five highest-scoring go to Demo Day. The other five are honorable mentions.</p></div><p style="font-size:30px;line-height:1.35;color:#77776f;border-top:2px solid #dedcd3;padding:22px 0 0 0">11:25 · Demo Day</p></div>
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        <div class="room" data-phase="1" style="position:absolute;left:128px;top:344px;width:1056px;height:551px;background:#F2F1EB"><svg viewBox="0 0 900 470" role="img" aria-label="Schematic of the competition room: ten sections of team tables, a panel of two judges per section, and a Demo Day stage"></svg></div>
+        </section>
+        <section id="day-demo" style="background:#FBFAF6;color:#161615;padding:128px 128px 160px;display:flex;flex-direction:column;gap:20px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#77776f">How the day runs</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Every team is judged. Five reach the stage.</h2>
+        <div style="position:absolute;left:1232px;top:344px;width:560px;display:flex;flex-direction:column;gap:24px"><p style="font-size:30px;line-height:1.35;color:#77776f;border-top:2px solid #dedcd3;padding:22px 0 0 0">Morning · Poster Gallery</p><p style="font-size:30px;line-height:1.35;color:#77776f;border-top:2px solid #dedcd3;padding:22px 0 0 0">11:15 · Finalists named</p><div style="display:flex;flex-direction:column;gap:10px;border-top:4px solid #E8551F;padding:22px 0 0 0"><p style="font-size:26px;font-weight:600;color:#E8551F">11:25</p><h3 style="font-size:44px;font-weight:700;line-height:1.2">Demo Day</h3><p style="font-size:30px;line-height:1.45;color:#3d3d3a">Five finalists pitch for three minutes each, in front of a separate panel of judges and every student in the room. Then lunch and awards.</p></div></div>
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        <div class="room" data-phase="2" style="position:absolute;left:128px;top:344px;width:1056px;height:551px;background:#F2F1EB"><svg viewBox="0 0 900 470" role="img" aria-label="Schematic of the competition room: ten sections of team tables, a panel of two judges per section, and a Demo Day stage"></svg></div>
+        </section>
+        <section id="rubric" style="background:#FBFAF6;color:#161615;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:36px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#77776f">How teams are scored</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Judges ask three questions.</h2>
+        <div style="display:flex;flex-direction:column;padding:12px 0 0 0"><div style="display:flex;gap:44px;align-items:baseline;padding:36px 0;border-top:2px solid #dedcd3"><p style="font-size:36px;font-weight:700;color:#E8551F;width:30px">1</p><h3 style="font-size:44px;font-weight:700;line-height:1.2;width:640px">Do they get the problem?</h3><p style="font-size:32px;line-height:1.4;color:#5a5a55;flex:1">Who it costs, how much, and why it is stuck.</p></div><div style="display:flex;gap:44px;align-items:baseline;padding:36px 0;border-top:2px solid #dedcd3"><p style="font-size:36px;font-weight:700;color:#E8551F;width:30px">2</p><h3 style="font-size:44px;font-weight:700;line-height:1.2;width:640px">Would it actually work?</h3><p style="font-size:32px;line-height:1.4;color:#5a5a55;flex:1">Something on the table, and a way it keeps running.</p></div><div style="display:flex;gap:44px;align-items:baseline;padding:36px 0;border-top:2px solid #dedcd3;border-bottom:2px solid #dedcd3"><p style="font-size:36px;font-weight:700;color:#E8551F;width:30px">3</p><h3 style="font-size:44px;font-weight:700;line-height:1.2;width:640px">Could they explain it?</h3><p style="font-size:32px;line-height:1.4;color:#5a5a55;flex:1">Clear in 60 seconds. Honest under questions.</p></div></div>
+        <p style="font-size:30px;line-height:1.45;color:#5a5a55">Both judges score each question from 1 to 5.</p>
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        </section>
+        <section id="reach" style="background:#161615;color:#FBFAF6;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#a9a8a0">Who it reaches</p>
+        <h2 style="font-size:92px;font-weight:700;line-height:1.16;letter-spacing:-2px;width:1620px">FinMango teaches in more than 25 high schools around Akron, Canton and Cleveland. About <span style="color:#E8551F">8,000 students</span> hear about Barrier Breakers in class each year.</h2>
+        <p style="font-size:34px;line-height:1.5;color:#d3d2ca;width:1180px">About 250 of them came to compete in 2026. For 2027 we are inviting more schools.</p>
+        <img src="images/finmango-white.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        </section>
+        <section id="this-year" style="background:#FBFAF6;color:#161615;font-family:'DM Sans', Arial, sans-serif">
+        <img src="images/barrier-breakers-2026/recap/awards-3837.jpg" alt="Handshakes on stage at the awards" style="position:absolute;left:0;top:0;width:1920px;height:430px;object-fit:cover;object-position:center 35%">
+        <div style="position:absolute;left:128px;top:510px;width:620px;display:flex;flex-direction:column;gap:24px">
+        <p style="font-size:26px;font-weight:600;color:#77776f">This year</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Monday,<br>March 8, 2027</h2>
+        <p style="font-size:24px;line-height:1.45;color:#77776f">The host campus will be announced once it is confirmed.</p>
+        </div>
+        <div style="position:absolute;left:860px;top:560px;width:932px;display:flex;flex-direction:column;gap:24px">
+        <p style="font-size:32px;line-height:1.5;color:#3d3d3a">The day keeps its shape, and we have made it simpler for students and fairer to judge.</p>
+        <p style="font-size:32px;line-height:1.5;color:#3d3d3a">Every team follows the same path and is scored on the same three questions. The room is split into ten sections with two judges each, so every team gets real time with the people scoring them. Prize money is paid as cash, straight to the teams.</p>
+        </div>
+        </section>
+        <section id="sponsor" style="background:#FBFAF6;color:#161615;padding:110px 128px 200px;display:flex;flex-direction:column;justify-content:center;gap:28px;font-family:'DM Sans', Arial, sans-serif">
+        <p style="font-size:26px;font-weight:600;color:#77776f">Sponsorship</p>
+        <h2 style="font-size:76px;font-weight:700;line-height:1.14;letter-spacing:-1.5px">Three ways to sponsor</h2>
+        <div style="display:flex;flex-direction:column;padding:12px 0 0 0"><div style="display:flex;gap:48px;align-items:baseline;padding:28px 0;border-top:2px solid #dedcd3"><h3 style="font-size:36px;font-weight:700;width:270px">Presenting</h3><p style="font-size:56px;font-weight:700;letter-spacing:-1px;line-height:1.1;width:330px;color:#E8551F">$25,000</p><p style="font-size:30px;line-height:1.45;color:#3d3d3a;flex:1">The event carries your name: “Barrier Breakers, powered by” your company. Your logo is on every banner, flyer and student handout. You speak at the awards, judge, and get first call on 2028.</p></div><div style="display:flex;gap:48px;align-items:baseline;padding:28px 0;border-top:2px solid #dedcd3"><h3 style="font-size:36px;font-weight:700;width:270px">Gold</h3><p style="font-size:56px;font-weight:700;letter-spacing:-1px;line-height:1.1;width:330px;color:#161615">$10,000</p><p style="font-size:30px;line-height:1.45;color:#3d3d3a;flex:1">You put $7,500 toward the Demo Day prizes, awarded in your name, and cover the venue, AV, printing and insurance. Your logo is on the site and banners, you sit on the judging panel, and we thank you from the stage.</p></div><div style="display:flex;gap:48px;align-items:baseline;padding:28px 0;border-top:2px solid #dedcd3;border-bottom:2px solid #dedcd3"><h3 style="font-size:36px;font-weight:700;width:270px">Silver</h3><p style="font-size:56px;font-weight:700;letter-spacing:-1px;line-height:1.1;width:330px;color:#161615">$2,500</p><p style="font-size:30px;line-height:1.45;color:#3d3d3a;flex:1">You fund a Demo Day finalist&rsquo;s prize, awarded in your name. Your logo is on the site and in the printed program, and you are invited to judge.</p></div></div>
+        <p style="font-size:28px;line-height:1.45;color:#3d3d3a;width:1664px"><b>The event costs $25,000:</b> $15,000 in prizes, $5,000 for food, materials and miscellaneous costs, $2,500 for the venue, AV, printing and insurance, and $2,500 for a University of Akron student assistant. Sponsor money pays for the day first, then prizes.</p>
+        <img src="finmango.png" alt="FinMango logo" style="position:absolute;left:128px;bottom:56px;width:132px;height:52px;object-fit:contain">
+        </section>
+        <section id="close" style="background:#161615;color:#FBFAF6;padding:128px;display:flex;flex-direction:column;justify-content:space-between;font-family:'DM Sans', Arial, sans-serif">
+        <img src="images/finmango-white.png" alt="FinMango logo" style="align-self:flex-start;width:230px;height:90px;object-fit:contain">
+        <div style="display:flex;flex-direction:column;gap:32px">
+        <h2 style="font-size:100px;font-weight:700;line-height:1.12;letter-spacing:-2px;width:1500px">We would love to have you in the room on March 8.</h2>
+        <p style="font-size:34px;line-height:1.5;color:#d3d2ca;width:1180px">We are looking for sponsors, judges and schools.</p>
+        </div>
+        <div style="display:flex;gap:120px;font-size:30px;line-height:1.5;border-top:2px solid #4a4a46;padding:36px 0 0 0">
+        <p><b>Scott Glasgow</b><br><span style="color:#a9a8a0">Founder &amp; Executive Director</span></p>
+        <p>competition@finmango.org<br><span style="color:#a9a8a0">finmango.org/barrier-breakers</span></p>
+        </div>
+        </section>
+    </main>
+    <button class="ctl" id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+    <button class="ctl" id="next" type="button" aria-label="Next slide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    <button class="ctl" id="full" type="button" aria-label="Full screen" title="Full screen (F)"><svg class="out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg><svg class="in" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5"/></svg></button>
+    <div id="count" aria-live="polite"></div>
+
+    <script>
+    (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- Room schematic (same drawing as barrier-breakers.html, one phase per slide) ---------- */
+        var NS = 'http://www.w3.org/2000/svg', MONO = "'DM Sans', Arial, sans-serif";
+        function room(host) {
+            var svg = host.querySelector('svg'), P = +host.dataset.phase, t0 = 0;
+            function el(n, a, parent, text) {
+                var e = document.createElementNS(NS, n);
+                for (var k in a) e.setAttribute(k, a[k]);
+                if (text) e.textContent = text;
+                (parent || svg).appendChild(e);
+                return e;
+            }
+            // ten sections, one winner each; `order` lists the five sections whose winners go to Demo Day,
+            // in stage order. The other five winners stay at their tables as honorable mentions.
+            var secs = [], panels = [], fins = [], pick = [2, 0, 3, 1, 2, 0, 3, 1, 2, 0], order = [3, 6, 1, 8, 4], s, t, j;
+            for (s = 0; s < 10; s++) {
+                var x = 40 + s * 83, tables = [];
+                el('rect', { x: x, y: 30, width: 73, height: 330, rx: 3, fill: 'none', stroke: 'rgba(10,10,10,.2)' });
+                el('text', { x: x + 8, y: 55, fill: 'rgba(10,10,10,.6)', 'font-family': MONO, 'font-size': 18 }, null, (s < 9 ? '0' : '') + (s + 1));
+                for (t = 0; t < 4; t++) {
+                    var ty = 74 + t * 68;
+                    tables.push({ cx: x + 28, cy: ty + 20, el: el('rect', { x: x + 8, y: ty, width: 40, height: 40, rx: 3, fill: 'rgba(10,10,10,.1)', stroke: 'rgba(10,10,10,.35)' }) });
+                }
+                secs.push(tables);
+            }
+            el('rect', { x: 40, y: 396, width: 820, height: 56, rx: 3, fill: 'none', stroke: 'rgba(10,10,10,.28)', 'stroke-dasharray': '4 4' });
+            el('text', { x: 60, y: 431, fill: 'rgba(10,10,10,.6)', 'font-family': MONO, 'font-size': 21 }, null, 'Demo Day stage');
+            for (s = 0; s < 10; s++) {
+                var g = el('g', { opacity: P === 0 ? 1 : P === 1 ? .3 : .18, transform: 'translate(0,88)' });
+                for (j = 0; j < 2; j++) el('circle', { cx: 100 + s * 83, cy: j * 12, r: 5, fill: '#0A0A0A' }, g);
+                panels.push(g);
+            }
+            for (s = 0; s < 10; s++) {
+                var home = secs[s][pick[s]], go = order.indexOf(s) !== -1;
+                if (P !== 0) { home.el.setAttribute('stroke', '#F25A27'); home.el.setAttribute('stroke-width', 2); }
+                fins.push({
+                    home: home, go: go,
+                    dot: el('circle', { cx: home.cx, cy: home.cy, r: 0, fill: go ? '#F25A27' : '#F2F2EE', stroke: '#F25A27', 'stroke-width': go ? 0 : 2 }),
+                    label: el('text', { x: home.cx, y: home.cy + 7, 'text-anchor': 'middle', fill: '#0A0A0A', 'font-family': MONO, 'font-size': 21, 'font-weight': 700, opacity: 0 }, null, String(order.indexOf(s) + 1))
+                });
+            }
+            function ease(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+            function clamp(k) { return Math.max(0, Math.min(1, k)); }
+            function draw(ms) {
+                var tt = ms / 1000;
+                if (P === 0) {
+                    panels.forEach(function (p, s) {
+                        var pos = ((tt * .18 + s * .13) % 1) * 4, ti = Math.floor(pos) % 4, k = pos - Math.floor(pos);
+                        var move = k < .75 ? 0 : ease((k - .75) / .25), a = secs[s][ti], b = secs[s][(ti + 1) % 4];
+                        p.setAttribute('transform', 'translate(0,' + (a.cy + (b.cy - a.cy) * move - 6) + ')');
+                        secs[s].forEach(function (tb, i) { tb.el.setAttribute('fill', i === ti ? 'rgba(10,10,10,.28)' : 'rgba(10,10,10,.1)'); });
+                    });
+                } else if (P === 1) {
+                    fins.forEach(function (f, i) {
+                        var k = clamp((ms - 500 - i * 180) / 450);
+                        f.dot.setAttribute('r', (f.go ? 11 : 8) * ease(k) + (k === 1 && f.go ? Math.sin(tt * 3) * 1.2 : 0));
+                    });
+                } else {
+                    var c = ms % 7000;
+                    fins.forEach(function (f, i) {
+                        if (!f.go) { f.dot.setAttribute('r', 8); return; }
+                        var slot = order.indexOf(i), k = clamp((c - 900 - slot * 140) / 850), e = ease(k);
+                        var x = f.home.cx + (330 + slot * 115 - f.home.cx) * e, y = f.home.cy + (424 - f.home.cy) * e;
+                        f.dot.setAttribute('r', 11 + 4 * e); f.dot.setAttribute('cx', x); f.dot.setAttribute('cy', y);
+                        f.label.setAttribute('x', x); f.label.setAttribute('y', y + 7); f.label.setAttribute('opacity', k > .95 ? 1 : 0);
+                    });
+                }
+            }
+            return {
+                restart: function () { t0 = 0; },
+                tick: function (ts) { if (!t0) t0 = ts; draw(reduce ? 6500 : ts - t0); }
+            };
+        }
+
+        /* ---------- Deck ---------- */
+        var stage = document.getElementById('stage'), slides = [].slice.call(stage.children), count = document.getElementById('count');
+        var rooms = slides.map(function (sl) { var h = sl.querySelector('.room'); return h ? room(h) : null; });
+        var prev = document.getElementById('prev'), next = document.getElementById('next'), full = document.getElementById('full');
+        var root = document.documentElement, cur = -1, idleTimer;
+
+        function fit() {
+            var w = window.innerWidth, h = window.innerHeight, fs = isFs(), tall = w < h * 1.2;
+            root.classList.toggle('fs', fs);
+            full.setAttribute('aria-label', fs ? 'Exit full screen' : 'Full screen');
+            /* Wide windows: arrows sit in the gutters beside the card. Tall ones: arrows go under it. Full screen: no gutters. */
+            var side = fs ? 0 : tall ? 16 : 84, top = fs ? 0 : tall ? 16 : 28, bottom = fs ? 0 : tall ? 84 : 60;
+            var k = Math.min((w - side * 2) / 1920, (h - top - bottom) / 1080);
+            var cw = 1920 * k, ch = 1080 * k, cy = top + (h - top - bottom) / 2, left = (w - cw) / 2, foot = cy + ch / 2;
+            /* Fixed and scaled from its top-left corner, so the unscaled 1920px box never widens the page on a phone. */
+            stage.style.transform = 'translate(' + left + 'px, ' + (cy - ch / 2) + 'px) scale(' + k + ')';
+            stage.style.borderRadius = fs ? '0' : 14 / k + 'px';
+            stage.style.boxShadow = fs ? 'none' : '0 ' + 10 / k + 'px ' + 40 / k + 'px rgba(17,17,16,.16), 0 0 0 ' + 1 / k + 'px rgba(17,17,16,.08)';
+            function place(el, x, y) { el.style.left = x + 'px'; el.style.top = y + 'px'; }
+            if (fs) {
+                place(prev, 20, h / 2 - 22); place(next, w - 64, h / 2 - 22);
+                place(full, w - 56, h - 56); count.style.top = h - 56 + 'px';
+            } else if (tall) {
+                place(prev, left, foot + 20); place(next, left + 56, foot + 20);
+                place(full, left + cw - 36, foot + 24); count.style.top = foot + 24 + 'px';
+            } else {
+                place(prev, left - 64, cy - 22); place(next, left + cw + 20, cy - 22);
+                place(full, left + cw - 36, foot + 12); count.style.top = foot + 12 + 'px';
+            }
+        }
+        function show(n) {
+            n = Math.max(0, Math.min(slides.length - 1, n));
+            if (n === cur) return;
+            slides.forEach(function (sl, i) { sl.classList.toggle('on', i === n); sl.setAttribute('aria-hidden', i === n ? 'false' : 'true'); });
+            cur = n;
+            if (rooms[n]) rooms[n].restart();
+            if (location.hash !== '#' + (n + 1)) history.replaceState(null, '', '#' + (n + 1));
+            count.textContent = (n + 1) + ' / ' + slides.length;
+            prev.disabled = n === 0; next.disabled = n === slides.length - 1;
+        }
+        function fromHash() { var n = parseInt(location.hash.slice(1), 10); return isNaN(n) ? 0 : n - 1; }
+
+        /* Full screen uses the browser's own mode where it exists. Where it does not (iPhone Safari,
+           in-app browsers) or the browser refuses, the slide fills the window instead. */
+        var filled = false;
+        function nativeFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
+        function isFs() { return !!nativeFs() || filled; }
+        function fill(on) { filled = on; fit(); wake(); }
+        function toggleFull() {
+            if (nativeFs()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+            if (filled) { fill(false); return; }
+            var req = root.requestFullscreen || root.webkitRequestFullscreen;
+            if (!req) { fill(true); return; }
+            try { var p = req.call(root); if (p && p.catch) p.catch(function () { fill(true); }); }
+            catch (err) { fill(true); }
+        }
+        /* In full screen the controls fade after the pointer rests, and come back when it moves. */
+        function wake() {
+            root.classList.remove('idle'); clearTimeout(idleTimer);
+            if (isFs()) idleTimer = setTimeout(function () { root.classList.add('idle'); }, 2200);
+        }
+        full.addEventListener('click', toggleFull);
+        stage.addEventListener('click', function () { if (isFs()) show(cur + 1); });
+        document.addEventListener('fullscreenchange', function () { fit(); wake(); });
+        document.addEventListener('webkitfullscreenchange', function () { fit(); wake(); });
+        document.addEventListener('mousemove', wake);
+        document.addEventListener('touchstart', wake, { passive: true });
+        prev.addEventListener('click', function () { show(cur - 1); });
+        next.addEventListener('click', function () { show(cur + 1); });
+        document.addEventListener('keydown', function (e) {
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+            else if (e.key === 'Home') show(0);
+            else if (e.key === 'End') show(slides.length - 1);
+            else if (e.key === 'f' || e.key === 'F') toggleFull();
+            else if (e.key === 'Escape' && filled) fill(false);
+        });
+        var touchX = null;
+        document.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        document.addEventListener('touchend', function (e) {
+            if (touchX === null) return;
+            var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+            if (Math.abs(dx) > 40) { e.preventDefault(); show(cur + (dx < 0 ? 1 : -1)); }
+        });
+        window.addEventListener('resize', fit);
+        window.addEventListener('hashchange', function () { show(fromHash()); });
+
+        fit();
+        show(fromHash());
+        (function loop(ts) { if (rooms[cur]) rooms[cur].tick(ts); requestAnimationFrame(loop); })(0);
+    })();
+    </script>
+</body>
+
+</html>

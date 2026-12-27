@@ -13,7 +13,8 @@
      featured              true → two-column treatment on the library page
                            and eligible for the teaser on research.html
      title                 string
-     partner, term         optional mono meta line
+     oneLine               optional, featured only: the study in one plain sentence
+     partner, term         optional line above the title
      authors[]             { name, affiliation }
      plainLanguageSummary  the whole point — no jargon
      keyFindings[]         optional, featured cards only
@@ -36,6 +37,7 @@ window.FINMANGO_REPORTS = {
       type: 'focus-note',
       featured: true,
       title: 'Analyzing the American Housing Affordability Crisis',
+      oneLine: 'The same crisis looks different in New York City, Los Angeles, Portland, McKinney and McCall.',
       partner: 'SEED Consulting · University of Virginia',
       term: 'Spring 2026',
       authors: [
@@ -69,6 +71,7 @@ window.FINMANGO_REPORTS = {
       type: 'focus-note',
       featured: true,
       title: 'Food Insecurity & SNAP Access Across the United States',
+      oneLine: 'Hunger is driven less by a shortage of food than by how hard it is to reach.',
       partner: 'SEED Consulting · University of Virginia',
       term: 'Fall 2025',
       authors: [
