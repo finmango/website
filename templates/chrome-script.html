@@ -1,57 +1,40 @@
   <script>
-    // Navigation scroll effect (null-safe: embed views may strip the chrome)
-    const nav = document.getElementById('nav');
-    if (nav) {
-      window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 50);
-      }, { passive: true });
-    }
+    // Header: line under it once the page scrolls (null-safe: embeds may strip the header)
+    (function () {
+      const nav = document.getElementById('nav');
+      if (!nav) return;
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
+      // Desktop: Escape closes an open dropdown
+      nav.querySelectorAll('.item').forEach(item => {
+        item.addEventListener('keydown', e => { if (e.key === 'Escape') { item.classList.add('shut'); item.querySelector('.lead').focus(); } });
+        item.addEventListener('mouseenter', () => item.classList.remove('shut'));
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) item.classList.remove('shut'); });
+      });
 
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const open = mobileMenu.classList.toggle('active');
-        mobileMenuBtn.classList.toggle('active', open);
-        mobileMenuBtn.setAttribute('aria-expanded', open);
+      // Phone menu
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      const show = open => {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         document.body.style.overflow = open ? 'hidden' : '';
-      });
+      };
+      btn.addEventListener('click', () => show(!nav.classList.contains('open')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) show(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { show(false); btn.focus(); } });
+      window.matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) show(false); });
+    })();
 
-      document.querySelectorAll('.mobile-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('active');
-          mobileMenuBtn.classList.remove('active');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-      });
-    }
-
-    // Mobile accordion
-    document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
-      toggle.addEventListener('click', function () {
-        const open = this.classList.toggle('active');
-        this.setAttribute('aria-expanded', open);
-        this.nextElementSibling.classList.toggle('open', open);
-      });
-    });
-
-    // Desktop dropdown: keep aria-expanded in sync (open/close handled by CSS :hover/:focus-within)
-    document.querySelectorAll('.dropdown').forEach(dd => {
-      const trigger = dd.querySelector('.dropdown-trigger');
-      const sync = (v) => trigger.setAttribute('aria-expanded', v);
-      dd.addEventListener('mouseenter', () => sync('true'));
-      dd.addEventListener('mouseleave', () => sync('false'));
-      dd.addEventListener('focusin', () => sync('true'));
-      dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) sync('false'); });
-    });
-
-    // Smooth anchor scroll (offset under fixed nav handled by scroll-margin)
+    // Smooth scroll for links within the page
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
-        const target = document.querySelector(this.getAttribute('href'));
+        const id = this.getAttribute('href');
+        const target = id.length > 1 && document.querySelector(id);
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });

@@ -6,6 +6,8 @@
 //
 // Usage: node scripts/render-og.js [template] [output]
 //   node scripts/render-og.js                       → site-wide og-image.png
+//   node scripts/render-og.js barometer             → og-barometer.png
+//   node scripts/render-og.js affordability-lab     → affordability-lab-og.png
 //   node scripts/render-og.js <path.html> <out.png> → anything else
 const path = require('path');
 const fs = require('fs');
@@ -18,6 +20,8 @@ catch { puppeteer = require('puppeteer-core'); }
 // Shorthand names keep the common renders memorable; a bare path still works.
 const TARGETS = {
   default: { template: 'og-image-template.html', output: 'og-image.png' },
+  barometer: { template: 'og/barometer.html', output: 'og-barometer.png' },
+  'affordability-lab': { template: 'og/affordability-lab.html', output: 'affordability-lab-og.png' },
 };
 
 const [nameArg, outArg] = process.argv.slice(2);
@@ -60,7 +64,7 @@ function findChrome() {
   await page.goto('file://' + TEMPLATE, { waitUntil: 'networkidle0' });
   await new Promise(r => setTimeout(r, 400));
 
-  const raw = path.join(os.tmpdir(), 'og-image-2x.png');
+  const raw = path.join(os.tmpdir(), path.basename(OUTPUT, '.png') + '-2x.png');
   const el = await page.$('#capture');
   await el.screenshot({ path: raw, type: 'png', omitBackground: false });
   await browser.close();
