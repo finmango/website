@@ -1,0 +1,228 @@
+/* Millionaire Mindset deck. Slides are laid out on a 1920 by 1080 canvas (1080 by 1780 when
+   the window is tall) and scaled to fit by js/millionaire-deck.js, so sizes here are canvas px. */
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400 900; font-display: swap; src: url('../fonts/schibsted-grotesk-latin.woff2') format('woff2'); }
+
+:root { --mango: #FF9000; --leaf: #79BF1F; --ink: #1E1B16; --ink-2: #5C574C; --line: #E5E1D9; --field: #8C867A; --bg: #143A1E; --fg: var(--ink); --fg-2: var(--ink-2); --rail: #DDD8CC; }
+.dark { --fg: #fff; --fg-2: #C6D6C4; --rail: #3D6146; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--bg); color: var(--ink); font: 400 34px/1.42 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; transition: background-color .45s ease; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+[hidden] { display: none !important; }
+
+#stage { position: fixed; left: 0; top: 0; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+#stage > section[data-dark] { color: #fff; }
+#stage > section.on { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+.view { position: absolute; inset: 0; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.grab, .grab .view canvas { cursor: grabbing; }
+.is-flat .view canvas { cursor: default; }
+.copy, .head, .twin { position: absolute; pointer-events: none; }
+
+h1, h2, h3 { font-weight: 750; letter-spacing: -.028em; line-height: 1; text-wrap: balance; }
+h2 { font-size: 92px; }
+b, strong { font-weight: 700; }
+.fine { font-size: 26px; line-height: 1.4; color: var(--ink-2); }
+
+/* Labels pinned to points in the 3D scene */
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.labels > div { position: absolute; left: 0; top: 0; width: 0; white-space: nowrap; font-size: 28px; line-height: 1.2; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; }
+.labels .top { font-weight: 700; font-size: 40px; color: var(--ink); justify-content: flex-end; height: 0; }
+.labels .on { color: var(--ink); font-weight: 750; font-size: 40px; }
+.labels .rate { font-size: 30px; }
+.labels .rate b { font-size: 46px; letter-spacing: -.02em; color: var(--ink); }
+.labels .name { font-size: 46px; font-weight: 750; color: #fff; }
+
+/* Slider with its play button and readout */
+.bar { position: absolute; left: 120px; right: max(440px, calc(270px / var(--k, 1))); bottom: 58px; display: flex; align-items: center; gap: 28px; }
+.bar output { flex: none; font-weight: 700; font-size: 38px; min-width: 150px; }
+.bar p { flex: none; font-size: 26px; color: var(--ink-2); }
+[data-dark] .bar p { color: #C6D6C4; }
+.play { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--mango); color: var(--ink); display: grid; place-items: center; }
+.play:hover { background: #FFA938; }
+.play svg { width: 38px; height: 38px; }
+input[type=range] { --at: 0; appearance: none; -webkit-appearance: none; flex: 1; min-width: 0; height: 64px; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(var(--mango), var(--mango)) 0 / calc(24px + (100% - 48px) * var(--at)) 100% no-repeat, var(--rail); }
+input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(var(--mango), var(--mango)) 0 / calc(24px + (100% - 48px) * var(--at)) 100% no-repeat, var(--rail); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 48px; margin-top: -18px; border-radius: 50%; background: #fff; border: 10px solid var(--mango); box-shadow: 0 3px 10px rgba(30, 27, 22, .25); }
+input[type=range]::-moz-range-thumb { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 10px solid var(--mango); box-shadow: 0 3px 10px rgba(30, 27, 22, .25); }
+#stage :focus-visible { outline: 5px solid currentColor; outline-offset: 5px; border-radius: 12px; }
+#stage .play:focus-visible { border-radius: 50%; }
+
+/* 1 Cover */
+#cover .copy { left: 120px; top: 300px; width: 1010px; }
+#cover h1 { font-size: 176px; font-weight: 800; letter-spacing: -.04em; line-height: .94; }
+#cover .copy p { margin-top: 48px; font-size: 44px; color: #DCE8DA; }
+#cover .logo { position: absolute; left: 114px; top: 84px; width: 230px; height: auto; }
+
+/* 2 Compound interest */
+#compound .view { left: 880px; }
+#compound .copy { left: 120px; top: 120px; width: 790px; display: grid; gap: 36px; }
+#compound .copy p:not(.fine) { font-size: 38px; }
+.legend { list-style: none; display: grid; gap: 14px; font-weight: 700; font-size: 38px; }
+.legend li { display: flex; align-items: center; gap: 22px; transition: opacity .3s; }
+.legend li::before { content: ''; flex: none; width: 46px; height: 46px; border-radius: 50%; border: 6px solid; }
+.legend .silver::before { background: #EFECE4; border-color: #BDB8AC; }
+.legend .mango::before { background: #FF9000; border-color: #D97400; }
+.legend .leaf::before { background: #79BF1F; border-color: #5C9812; }
+.legend .off { opacity: .28; }
+
+/* 3 Formula */
+#formula h2 { position: absolute; left: 120px; top: 120px; }
+#formula .eq { position: absolute; left: 100px; right: 120px; top: 300px; display: flex; align-items: center; font-size: 330px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+#formula .eq i { font-style: normal; }
+#formula .eq s { text-decoration: none; font-weight: 400; margin: 0 .1em; }
+#formula .frac { display: inline-grid; font-size: .62em; line-height: 1.05; text-align: center; padding: 0 .06em; }
+#formula .frac i:first-child { border-bottom: 14px solid; padding: 0 .16em .1em; }
+#formula .eq sup { font-size: .46em; align-self: flex-start; margin: -.06em 0 0 -.05em; letter-spacing: 0; }
+#formula dl { position: absolute; left: 120px; right: 120px; top: 760px; display: grid; grid-template-columns: .8fr .8fr 1fr 1.7fr .6fr; gap: 48px; }
+#formula dt { font-weight: 750; font-size: 64px; line-height: 1.1; }
+#formula dd { font-size: 34px; line-height: 1.3; }
+#formula dd i { font-weight: 700; font-style: normal; }
+
+/* 4 Rule of 72 */
+#rule .view { top: 380px; bottom: 150px; }
+#rule .copy { left: 120px; top: 120px; width: 700px; }
+#rule .copy p { margin-top: 28px; font-size: 38px; }
+#rule .sumline { position: absolute; left: 900px; right: 90px; top: 112px; }
+#rule .calc { display: flex; align-items: baseline; gap: 22px; font-size: 100px; line-height: 1; font-weight: 750; letter-spacing: -.04em; white-space: nowrap; }
+#rule .calc s { text-decoration: none; font-weight: 400; }
+#rates { display: flex; gap: 14px; margin-top: 36px; }
+#rates button { padding: 14px 32px; min-width: 128px; border-radius: 999px; border: 3px solid var(--field); font-weight: 700; font-size: 36px; }
+#rates button:hover { border-color: var(--ink); }
+#rates [aria-pressed=true] { background: var(--mango); border-color: var(--mango); }
+
+/* 5 Power of compounding */
+#power .view { top: 250px; bottom: 250px; }
+#power .copy { left: 700px; top: 96px; width: 1120px; }
+#power h2 { font-size: 84px; }
+#power .read { margin-top: 26px; font-size: 44px; line-height: 1.3; }
+#power .read strong { display: block; font-size: 144px; line-height: 1.06; font-weight: 800; letter-spacing: -.045em; }
+#power .fine { position: absolute; left: 670px; top: 196px; width: 450px; text-wrap: pretty; }
+#sums { position: absolute; left: 120px; right: 120px; bottom: 150px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; pointer-events: none; }
+#sums > div { border-top: 5px solid var(--line); padding-top: 10px; }
+#sums .on { border-color: var(--mango); }
+#sums dt { font-size: 27px; line-height: 1.3; color: var(--ink-2); }
+#sums dd { font-size: 48px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+#power .bar { bottom: 44px; }
+#power .bar output { min-width: 0; }
+
+/* 6 Ben & Arthur */
+#race .view { left: 480px; right: 480px; top: 250px; bottom: 150px; }
+#race .head { left: 120px; right: 120px; top: 100px; text-align: center; }
+#race .head p { margin-top: 20px; font-size: 38px; }
+#race .answer { display: none; font-weight: 750; }
+#race.done .ask { display: none; }
+#race.done .answer { display: block; }
+.twin { top: 330px; width: 460px; }
+.twin.ben { left: 120px; }
+.twin.arthur { right: 120px; }
+.twin h3 { font-size: 52px; }
+.twin ul { list-style: none; margin-top: 22px; min-height: 336px; align-content: start; font-size: 30px; line-height: 1.3; display: grid; gap: 12px; color: #DCE8DA; text-wrap: balance; }
+.twin .total { margin-top: 34px; font-size: 92px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.twin.ben .total { color: #FFA938; }
+.twin.arthur .total { color: #A5DD55; }
+.twin .now { font-size: 27px; color: #C6D6C4; }
+#race.done .now { visibility: hidden; }
+
+/* 7 Fund sheet. Group colors match the printed fund sheet, so students can find their place. */
+.risk { --g: #FFE27A; } .exp { --g: #DEDBD3; } .ret { --g: #BFE08C; } .rev { --g: #B4D3F2; } .fund { --g: #F3F0E9; }
+#fund h2 { position: absolute; left: 120px; top: 92px; }
+#fund .lead { position: absolute; left: 120px; top: 202px; }
+#sheet { position: absolute; left: 120px; right: 120px; top: 284px; }
+#sheet .groups, #sheet .cells { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; }
+#sheet .groups span { background: var(--g); font-weight: 700; font-size: 27px; padding: 7px 14px; border-radius: 12px 12px 0 0; }
+#sheet .cells { margin-top: 5px; }
+#sheet button { height: 150px; padding: 10px 11px; display: flex; flex-direction: column; text-align: left; background: color-mix(in srgb, var(--g) 38%, #fff); color: var(--ink-2); }
+#sheet button:hover { background: color-mix(in srgb, var(--g) 70%, #fff); }
+#sheet button.on { background: var(--g); color: var(--ink); box-shadow: inset 0 -12px var(--ink); }
+#sheet b { font-size: 40px; line-height: 1.1; }
+#sheet small { font-size: 20px; line-height: 1.18; hyphens: manual; }
+#fund .notes { position: absolute; left: 120px; right: 120px; top: 530px; }
+.note { display: grid; grid-template-columns: 620px 1fr; gap: 60px; }
+.note .who { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; align-items: center; align-content: start; }
+.note .letter { grid-row: span 1; min-width: 150px; height: 150px; padding: 0 24px; border-radius: 24px; background: var(--g); display: grid; place-items: center; font-weight: 800; font-size: 104px; line-height: 1; letter-spacing: -.03em; }
+.note .letter.wide { font-size: 80px; }
+.note h3 { font-size: 54px; }
+.note .scale { grid-column: 1 / -1; margin-top: 26px; font-size: 36px; font-weight: 700; line-height: 1.25; }
+.note .what { display: grid; gap: 18px; font-size: 30px; line-height: 1.4; }
+.note .act { font-weight: 700; font-size: 34px; line-height: 1.3; }
+.note .where { grid-column: 1 / -1; margin-top: 26px; display: grid; font-size: 30px; line-height: 1.35; color: var(--ink-2); }
+
+/* Controls */
+#controls { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px; color: var(--fg); transition: opacity .3s, color .3s; }
+#controls button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+#controls button:hover { background: color-mix(in srgb, var(--fg) 12%, transparent); }
+#controls button:disabled { opacity: .3; cursor: default; background: none; }
+#controls :focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+#controls svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#count { min-width: 48px; text-align: center; font-size: 15px; font-weight: 600; }
+#dots { display: flex; gap: 6px; margin-right: 8px; }
+#dots i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .25; }
+#dots .on { opacity: 1; }
+.in, .fs .out { display: none; } .fs .in { display: inline; }
+.fs.idle #controls { opacity: 0; } .fs.idle { cursor: none; }
+
+/* ---------- Tall windows (phones) ---------- */
+.tall #controls { left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); justify-content: center; }
+.tall h2 { font-size: 100px; }
+.tall body { font-size: 44px; }
+.tall .fine { font-size: 34px; }
+.tall .bar { left: 70px; right: 70px; bottom: 40px; flex-wrap: wrap; row-gap: 10px; }
+.tall .bar output { font-size: 48px; min-width: 190px; }
+.tall .bar p { width: 100%; font-size: 34px; }
+.tall .play { width: 120px; height: 120px; } .tall .play svg { width: 56px; height: 56px; }
+.tall input[type=range] { height: 110px; }
+.tall .labels > div { font-size: 34px; }
+.tall .labels .on, .tall .labels .top { font-size: 46px; }
+
+.tall #cover .view { top: 790px; }
+.tall #cover .copy { left: 70px; top: 230px; width: 940px; }
+.tall #cover h1 { font-size: 160px; }
+.tall #cover .copy p { margin-top: 32px; font-size: 48px; }
+.tall #cover .logo { left: 64px; top: 70px; width: 280px; }
+
+.tall #compound .view { left: 0; top: 930px; }
+.tall #compound .copy { left: 70px; top: 70px; width: 940px; gap: 28px; }
+.tall #compound .copy p:not(.fine) { font-size: 42px; line-height: 1.36; }
+.tall .legend { font-size: 46px; gap: 10px; }
+
+.tall #formula h2 { left: 70px; top: 70px; }
+.tall #formula .eq { left: 60px; right: 60px; top: 340px; font-size: 196px; }
+.tall #formula .eq s { margin: 0 .05em; }
+.tall #formula dl { left: 70px; right: 70px; top: 660px; grid-template-columns: 1fr; gap: 26px; }
+.tall #formula dl div { display: grid; grid-template-columns: 130px 1fr; align-items: baseline; }
+.tall #formula dt { font-size: 88px; } .tall #formula dd { font-size: 46px; }
+
+.tall #rule .view { top: 820px; bottom: 260px; }
+.tall #rule .copy { left: 70px; top: 70px; width: 940px; }
+.tall #rule .copy p { font-size: 48px; }
+.tall #rule .sumline { left: 70px; right: 70px; top: 440px; }
+.tall #rule .calc { font-size: 116px; }
+.tall #rates button { flex: 1; min-width: 0; padding: 18px 0; font-size: 46px; }
+.tall .labels .rate { font-size: 34px; } .tall .labels .rate b { font-size: 42px; }
+
+.tall #power .view { top: 840px; bottom: 560px; }
+.tall #power .copy { left: 70px; top: 70px; width: 940px; } .tall #power h2 { font-size: 100px; }
+.tall #power .read { font-size: 52px; margin-top: 30px; } .tall #power .read strong { font-size: 200px; }
+.tall #power .fine { position: static; width: auto; margin-top: 16px; }
+.tall #sums { left: 70px; right: 70px; bottom: 250px; gap: 24px; } .tall #sums dt { font-size: 33px; } .tall #sums dd { font-size: 50px; }
+
+.tall #race .head { left: 70px; right: 70px; top: 60px; text-align: left; } .tall #race .head p { font-size: 46px; line-height: 1.3; }
+.tall .twin { top: 350px; width: 450px; } .tall .twin.ben { left: 70px; } .tall .twin.arthur { right: 70px; }
+.tall .twin h3 { font-size: 54px; } .tall .twin ul { font-size: 36px; } .tall .twin .total { font-size: 84px; margin-top: 26px; } .tall .twin .now { font-size: 32px; line-height: 1.25; }
+.tall #race .view { left: 40px; right: 40px; top: 960px; bottom: 240px; }
+
+.tall #fund h2 { left: 70px; top: 60px; } .tall #fund .lead { left: 70px; right: 70px; top: 270px; font-size: 40px; }
+.tall #sheet { left: 60px; right: 60px; top: 410px; }
+.tall #sheet .groups span { font-size: 24px; padding: 6px 0; text-align: center; overflow: hidden; letter-spacing: -.03em; } .tall #sheet .cells button { height: 120px; padding: 0; align-items: center; justify-content: center; }
+.tall #sheet small { display: none; } .tall #sheet b { font-size: 46px; }
+.tall #fund .notes { left: 70px; right: 70px; top: 640px; }
+.tall .note { grid-template-columns: 1fr; gap: 30px; }
+.tall .note h3 { font-size: 66px; } .tall .note .scale { font-size: 44px; margin-top: 20px; }
+.tall .note .what { font-size: 41px; line-height: 1.36; gap: 20px; } .tall .note .act { font-size: 43px; }
+.tall .note .where { font-size: 40px; margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
