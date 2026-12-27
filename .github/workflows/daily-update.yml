@@ -86,6 +86,8 @@ jobs:
           # the slow one, so the snapshot is what keeps /posts instant.
           echo "::group::Ambassador Notes snapshot"
           node scripts/snapshot-posts.js
+          # The three newest writers go on the homepage
+          node scripts/sync-home-notes.js || true
           echo "::endgroup::"
 
           # Millionaire Mindset survey → data/reviews.js. Keeps the education
