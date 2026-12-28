@@ -7,7 +7,7 @@ const { chromium } = require('playwright'), fs = require('fs'), os = require('os
 const URL = 'http://localhost:8123/millionaire-mindset-deck.html?3d#1';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'deck-'));
 // slide:step, one PDF page each
-const PAGES = '1:0,2:2,3:0,4:1,5:0,6:0,7:0,7:1,8:0,8:1,8:2,9:0,10:1,11:0,11:1,12:1,13:0,14:0,15:0,15:1,16:0,16:1,16:2,16:3,16:4,16:5,16:6,16:7,16:8,16:9,16:10,17:2,18:2,19:0,19:1,20:0,21:0,22:1,23:1,23:2,23:4,24:0,24:1,25:0,26:0,26:1,27:0,27:1,27:2,28:0'.split(',').map(x => x.split(':').map(Number));
+const PAGES = '1:0,2:2,3:0,4:1,5:0,6:0,7:0,7:1,8:0,8:1,8:2,9:0,9:1,10:1,11:0,11:1,12:1,13:0,14:0,15:0,15:1,16:0,16:1,16:2,16:3,16:4,16:5,16:6,16:7,16:8,16:9,16:10,17:2,18:2,19:0,19:1,20:0,21:0,22:1,23:1,23:2,23:4,24:0,24:1,25:0,26:0,26:1,27:0,27:1,27:2,28:0'.split(',').map(x => x.split(':').map(Number));
 const STILLS = [['assets', 1], ['risk', 2], ['diversify', 2], ['vehicles', 2]];
 
 async function open(width, height, css, work) {

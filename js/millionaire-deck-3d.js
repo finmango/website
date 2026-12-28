@@ -9,7 +9,7 @@ export const THICK = 0.24;
 const MAX_COINS = 900;
 const COLORS = { gold: '#FFC233', pale: '#FFDA8A', mango: '#FF8A0A', leaf: '#6FB817', silver: '#F1EEE6', ash: '#8E8676' };
 // Matte colors for bars and buildings.
-const PAINT = { mango: '#FF8A0A', gold: '#FFB92E', pale: '#FFD992', leaf: '#6DB31A', leafpale: '#C3DDA0', red: '#D9432B', redpale: '#EDB3A6', cream: '#F4EFE4', sand: '#D9D1C0', ink: '#3A352C', sky: '#4E9BD1', line: '#5C7F63' };
+const PAINT = { mango: '#FF8A0A', gold: '#FFB92E', pale: '#FFD992', leaf: '#6DB31A', leafpale: '#C3DDA0', red: '#D9432B', redpale: '#EDB3A6', haze: '#F1EDE4', cream: '#F4EFE4', sand: '#D9D1C0', ink: '#3A352C', sky: '#4E9BD1', line: '#5C7F63' };
 
 /* Coin faces carry the mango from the FinMango logo, raised, inside a rim. */
 function coinFace(onReady) {
@@ -315,7 +315,8 @@ export function create(opts) {
   /* A slab whose top edge follows a line, drawn left to right so it can be revealed. */
   function ribbon(r) {
     const v = [], n = [], z0 = r.z + r.d / 2, z1 = r.z - r.d / 2;
-    const tri = (a, b, c, m) => { v.push(...a, ...b, ...c); n.push(...m, ...m, ...m); };
+    // A slab that hangs down is wound the other way, so its faces still point out.
+    const tri = (a, b, c, m) => { if (r.down) { v.push(...a, ...c, ...b); m = [m[0], -m[1], m[2]]; } else v.push(...a, ...b, ...c); n.push(...m, ...m, ...m); };
     const quad = (a, b, c, d, m) => { tri(a, b, c, m); tri(a, c, d, m); };
     r.pts.forEach(([x, y], i) => {
       if (!i) { quad([x, 0, z1], [x, 0, z0], [x, y, z0], [x, y, z1], [-1, 0, 0]); return; }
@@ -330,7 +331,7 @@ export function create(opts) {
     g.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3));
     g.setAttribute('normal', new T.BufferAttribute(new Float32Array(n), 3));
     const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: matte(r.c), roughness: 0.42, metalness: 0.08, side: T.DoubleSide }));
-    m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.userData.n = v.length / 3;
+    m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.userData = { n: v.length / 3, from: r.from || 0, to: r.to || 1 };
     return m;
   }
 
@@ -377,6 +378,7 @@ export function create(opts) {
     });
     if (m.boxes) { bars.instanceMatrix.needsUpdate = true; bars.instanceColor.needsUpdate = true; }
     if (ribbons.length && how === 'instant') reveal = 1;
+    if (viz.tint) ribbons.forEach((r, i) => r.material.color.copy(matte(viz.tint(i, state))));
     if (viz.place) {
       const to = viz.place(state); let k = 0;
       for (const n in to) {
@@ -446,7 +448,7 @@ export function create(opts) {
     if (ribbons.length && (reveal < 1 || dirty)) {
       if (reveal < 1) { reveal = Math.min(1, reveal + dt / 2.4); moving = true; }
       const e = reveal < 0.5 ? 2 * reveal * reveal : 1 - Math.pow(-2 * reveal + 2, 2) / 2;
-      for (const m of ribbons) m.geometry.setDrawRange(0, Math.floor(m.userData.n / 3 * e) * 3);
+      for (const m of ribbons) { const u = m.userData, q = Math.max(0, Math.min(1, (e - u.from) / (u.to - u.from))); m.geometry.setDrawRange(0, Math.floor(u.n / 3 * q) * 3); }
     }
     for (const n in things) {
       const t = things[n];

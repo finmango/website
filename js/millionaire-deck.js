@@ -43,8 +43,8 @@
     return v0 * Math.pow(v1 / v0, (y - y0) / (y1 - y0));
   }
 
-  // Bull and bear markets: years, how long, total return, return a year (original slide 11).
-  const CYCLES = [['1929 to 1932', 2.8, -83.4, -47], ['1932 to 1946', 13.9, 815.3, 17.2], ['1946', 0.5, -21.8], ['1946 to 1961', 15.1, 935.8, 16.8], ['1961 to 1962', 0.5, -22.3], ['1962 to 1968', 6.4, 143.7, 14.9], ['1968 to 1970', 1.6, -29.3, -19.7], ['1970 to 1973', 2.5, 75.6, 25.3], ['1973 to 1974', 1.8, -42.6, -27.7], ['1974 to 1987', 12.9, 845.2, 19], ['1987', 0.25, -29.6], ['1987 to 2000', 12.8, 816.5, 19], ['2000 to 2002', 2.1, -44.7, -24.8], ['2002 to 2007', 5.1, 108.4, 15.5], ['2007 to 2009', 1.3, -50.9, -41.4], ['2009 to 2018', 9.8, 319.3, 15.7]];
+  // Bull and bear markets: years, how long, total return, return a year (First Trust, to September 30, 2026).
+  const CYCLES = [['1942 to 1946', 4.1, 157.7, 26.1], ['1946 to 1947', 0.9667, -28.5], ['1947 to 1948', 1.1, 23.9, 22.1], ['1948 to 1949', 0.9917, -20.6], ['1949 to 1956', 7.1, 267.1, 20], ['1956 to 1957', 1.2, -21.6, -18.1], ['1957 to 1961', 4.1, 86.4, 16.2], ['1961 to 1962', 0.5333, -28], ['1962 to 1966', 3.6, 79.8, 17.6], ['1966', 0.6583, -22.2], ['1966 to 1968', 2.1, 48, 20.1], ['1968 to 1970', 1.5, -36.1, -26.1], ['1970 to 1973', 2.6, 73.5, 23.3], ['1973 to 1974', 1.7, -48.2, -31.7], ['1974 to 1980', 6.2, 125.6, 14.1], ['1980 to 1982', 1.7, -27.1, -16.9], ['1982 to 1987', 5, 228.8, 26.7], ['1987', 0.275, -33.5], ['1987 to 2000', 12.3, 582.1, 16.9], ['2000 to 2001', 1.5, -36.8, -26.5], ['2001 to 2002', 0.2833, 21.4], ['2002', 0.75, -33.8], ['2002 to 2007', 5, 101.5, 15], ['2007 to 2008', 1.1, -51.9, -48.2], ['2008 to 2009', 0.125, 24.2], ['2009', 0.1667, -27.6], ['2009 to 2020', 11, 400.5, 15.8], ['2020', 0.0917, -33.9], ['2020 to 2022', 1.8, 114.4, 53.5], ['2022', 0.7667, -25.4], ['2022 to September 2026', 4, 113.9, 21.1]];
 
   // Expense ratios: $10,000 gaining 10% a year, less the fee (original slide 35).
   const after = (fee, year) => 10000 * Math.pow(1.1 - fee / 100, year);
@@ -157,18 +157,18 @@
       model() { return { boxes: this.X.map((x, i) => ({ x, y: 0, z: 0, w: 8.4, h: this.Y[i], d: 5, c: ['pale', 'gold', 'mango'][i] })) }; },
       place() { const [a, b, c] = this.X, y = this.Y; return { bank: [a, y[0], 0, 1.05, 0.2, 0], capitol: [b, y[1], 0, 1, 0.1, 0], company: [c, y[2], 0, 0.9, -0.3, 0] }; },
       labels(st) {
-        return [['Savings account', '0.4%', '180 years'], ['Bonds', '4%', '18 years'], ['Stocks', '9%', '8 years']].map(([n, r, y], i) =>
+        return [['Savings account', '0.4%', '180 years'], ['Bonds', '4%', '18 years'], ['Stocks', '10%', 'about 7 years']].map(([n, r, y], i) =>
           ({ x: this.X[i], y: 0, z: 2.9, cls: 'base trio', html: '<b>' + n + '</b><span>' + r + ' average return</span><span class="dbl">' + (st.step ? 'Doubles in ' + y : 'Doubles in ?') + '</span>' }));
       },
       frame: tall => ({ az: 0.12, el: 0.2, pad: { l: tall ? 0.09 : 0.04, r: tall ? 0.08 : 0.04, t: 0.03, b: tall ? 0.24 : 0.23 }, also: [[10.2, 13.6, 0]] })
     },
     dow: {
       dark: true, full: {},
-      px: y => (y - 1790) / 236 * 62 - 31, py: v => (Math.log2(v) - 1) * 1.02,
+      px: y => (y - 1790) / 237 * 62 - 31, py: v => (Math.log2(v) - 1) * 1.02,
       model(st) {
         const boxes = [];
         for (let k = 1; k < 16; k++) { const x0 = k > 5 ? -5 : -31; boxes.push({ x: (x0 + 31) / 2, y: k * 1.02, z: -3.4, w: 31 - x0, h: 0.05, d: 0.05, c: 'line' }); }
-        const y = dowX(st.year || 2025), v = dowAt(y);
+        const y = dowX(st.year || 2026), v = dowAt(y);
         return { boxes, fruit: [this.px(y), this.py(v), 2.7, 0.72] };
       },
       ribbons() { return [{ pts: D.DOW.map(([y, v]) => [this.px(y), this.py(v)]), z: 0, d: 5, c: 'gold' }]; },
@@ -179,22 +179,39 @@
       frame: tall => ({ fov: 14, az: tall ? 0.36 : 0.16, el: 0.18, pad: { l: 0.05, r: tall ? 0.12 : 0.08, t: 0.08, b: 0.09 } })
     },
     bull: {
-      full: { i: -1 }, floor: -6, pace: 0.05,
-      model(st) {
-        let x = -26.5;
-        const boxes = CYCLES.map(([, dur, ret], i) => {
-          const w = Math.max(0.3, dur * 0.59), h = Math.abs(Math.log10(1 + ret / 100)) * 7, up = ret > 0, on = st.i === i || st.i < 0;
-          const b = { x: x + w / 2, y: up ? 0 : -h, z: 0, w: w - 0.08, h, d: 5, up, c: up ? (on ? 'leaf' : 'leafpale') : (on ? 'red' : 'redpale') };
-          x += w;
-          return b;
+      full: { i: -1 }, plain: true, pace: 0.03,
+      px: t => (t - 1942.33) / 84.42 * 62 - 31, get S() { return isTall() ? 26 : 12.4; },
+      // Recessions, from the National Bureau of Economic Research.
+      SLUMPS: [[1945.1, 1945.8], [1948.9, 1949.8], [1953.5, 1954.4], [1957.6, 1958.3], [1960.3, 1961.1], [1969.9, 1970.9], [1973.9, 1975.2], [1980, 1980.5], [1981.5, 1982.9], [1990.5, 1991.2], [2001.2, 2001.9], [2007.9, 2009.5], [2020.1, 2020.3]],
+      model() { return { boxes: this.SLUMPS.map(([a, b]) => ({ x: this.px((a + b) / 2), y: -this.S * 0.36, z: -1.4, w: (b - a) / 84.42 * 62, h: this.S * 1.24, d: 0.05, c: 'haze' })) }; },
+      ribbons() {
+        return D.BULLS.map(([a, b, v], i) => ({
+          pts: v.map((y, k) => [this.px(a + (b - a) * k / (v.length - 1)), y * this.S]), z: 0, d: 1.8, down: CYCLES[i][2] < 0,
+          c: CYCLES[i][2] > 0 ? 'leaf' : 'red', from: (a - 1942.33) / 84.42, to: (b - 1942.33) / 84.42
+        }));
+      },
+      tint: (i, st) => (CYCLES[i][2] > 0 ? 'leaf' : 'red') + (st.i < 0 || st.i === i ? '' : 'pale'),
+      // Where each market's label goes: clear of the curve and of the labels already placed.
+      spots() {
+        if (this.at && this.at.S === this.S) return this.at;
+        const wide = 2.8, edge = isTall() ? 26.5 : 29.5, put = Object.assign([], { S: this.S });
+        const curve = D.BULLS.map(([c, d, v]) => v.map((q, k) => [this.px(c + (d - c) * k / (v.length - 1)), q * this.S])).flat();
+        D.BULLS.forEach(([a, b], i) => {
+          const up = CYCLES[i][2] > 0, high = CYCLES[i][3] ? 2.85 : 2, x = Math.max(-edge, Math.min(edge, this.px((a + b) / 2))), pick = up ? Math.max : Math.min;
+          let y = curve.reduce((m, [q, h]) => Math.abs(q - x) < wide / 2 ? pick(m, h) : m, 0) + (up ? 0.35 : -0.35), hit;
+          while ((hit = put.find(p => p.up === up && Math.abs(p.x - x) < wide && (up ? y < p.y + p.high && p.y < y + high : y > p.y - p.high && p.y > y - high)))) y = hit.y + (up ? hit.high + 0.01 : -hit.high - 0.01);
+          put.push({ x, y, z: 0.9, up, high });
         });
-        return { boxes };
+        return (this.at = put);
       },
       labels(st) {
-        const b = this.model(st).boxes;
-        return [0, 3, 9, 11, 15].map(i => ({ x: b[i].x - b[i].w / 2, y: 0, z: 2.8, cls: 'base tick', html: CYCLES[i][0].slice(0, 4) }));
+        const tall = isTall();   // a phone has room for the picked one only
+        return this.spots().map((p, i) => {
+          const [, dur, ret, ann] = CYCLES[i], bare = v => signed(v).replace('+', '');
+          return Object.assign({ i, cls: 'mkt ' + (p.up ? 'up' : 'dn') + (st.i === i ? ' pick' : st.i < 0 ? '' : ' dim'), html: '<b>' + (dur < 1 ? +(dur * 12).toFixed(1) + ' mo' : dur + ' yr') + '</b><span>' + bare(ret) + '</span>' + (ann && !tall ? '<i>' + bare(ann) + '</i>' : '') }, p);
+        }).filter(l => !tall || l.i === st.i).concat([1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map(y => ({ x: this.px(y), y: isTall() ? -10.6 : -9.6, z: 0, cls: 'base tick', html: y })));
       },
-      frame: tall => ({ fov: 14, az: tall ? -0.4 : -0.24, el: 0.22, pad: { l: 0.05, r: 0.05, t: 0.05, b: 0.08 } })
+      frame: tall => ({ fov: 10, az: -0.06, el: 0.08, pad: { l: 0.02, r: 0.02, t: tall ? 0.09 : 0.03, b: 0.02 }, also: tall ? [[-31, -12, 0], [31, -12, 0]] : [[-31, -10.6, 0], [31, -10.6, 0], [31, 13.4, 0]] })
     },
     diversify: {
       props: 'basket', hop: 2.6, full: {}, model: () => ({}),
@@ -278,7 +295,7 @@
     reduce: {
       full: { step: 2 },
       M: [['100% stocks', ''], ['70% stocks', '30% bonds'], ['50% stocks', '50% bonds'], ['100% bonds', '']],
-      V: [[[9.8, 8.8], [8.5, 6.5], [7.6, 5.1], [5.5, 4]], [[11.2, 1.3], [9.5, 1.4], [8.3, 1.7], [5.5, 2.8]]],
+      V: [[[10.3, 8.4], [8.7, 6.1], [7.6, 4.8], [4.9, 4]], [[11, 1.3], [9.4, 1.3], [8.3, 1.6], [5.5, 2.6]]],
       model(st) {
         // Coins are 0.25% each. The full state holds the taller of the two pictures.
         const n = (k, j) => Math.round((st.step > 1 ? Math.max(this.V[0][k][j], this.V[1][k][j]) : this.V[st.step][k][j]) * 4), stacks = [];
@@ -288,7 +305,7 @@
       labels(st) {
         const v = this.V[st.step];
         return this.M.map((m, k) => ({ x: (k - 1.5) * 7, y: 0, z: 1.8, cls: 'base trio', html: '<b>' + m[0] + '</b><span>' + (m[1] || '&nbsp;') + '</span>' }))
-          .concat(...this.M.map((m, k) => [0, 1].map(j => ({ x: (k - 1.5) * 7 + (j ? 1.15 : -1.15), y: v[k][j] * 4 * 0.24 + 0.5, z: 0, cls: 'top', html: v[k][j] + '%' }))));
+          .concat(...this.M.map((m, k) => [0, 1].map(j => ({ x: (k - 1.5) * 7 + (j ? 1.15 : -1.15), y: v[k][j] * 4 * 0.24 + 0.5, z: 0, cls: 'top', html: v[k][j].toFixed(1) + '%' }))));
       },
       frame: () => ({ az: 0, el: 0.18, pad: { l: 0.06, r: 0.06, t: 0.09, b: 0.17 } })
     },
@@ -316,12 +333,12 @@
     },
     longterm: {
       full: {}, model: () => ({}),
-      L: [['small', 'Small stocks', '12.1%', 'mango'], ['large', 'Large stocks', '10.2%', 'gold'], ['bonds', 'Government bonds', '5.5%', 'sky'], ['bills', 'Treasury bills', '3.4%', 'leaf']],
+      L: [['small', 'Small stocks', '10.9%', 'mango'], ['large', 'Large stocks', '10.1%', 'gold'], ['bonds', 'Government bonds', '4.9%', 'sky'], ['bills', 'Treasury bills', '3.3%', 'leaf']],
       py: v => (Math.log10(v) + 0.75) * 3.3,
-      ribbons() { return this.L.map(([k, , , c], j) => ({ pts: D.SBBI[k].map((v, i) => [i / 92 * 42 - 21, this.py(v)]), z: j * 3.6 - 5.4, d: 2.6, c })); },
+      ribbons() { return this.L.map(([k, , , c], j) => ({ pts: D.SBBI[k].map((v, i) => [i / 100 * 42 - 21, this.py(v)]), z: j * 3.6 - 5.4, d: 2.6, c })); },
       labels() {
-        return this.L.map(([k, n, r], j) => ({ x: 22.4, y: this.py(D.SBBI[k][92]) - (j === 3 ? 1.2 : 0), z: j * 3.6 - 5.4, cls: 'right', html: '<b>' + usd(D.SBBI[k][92]) + '</b><span>' + n + '</span>' }))
-          .concat([1926, 1946, 1966, 1986, 2006].map(y => ({ x: (y - 1926) / 92 * 42 - 21, y: 0, z: 7.2, cls: 'base', html: y })));
+        return this.L.map(([k, n, r], j) => ({ x: 22.4, y: this.py(D.SBBI[k][100]) + [0.9, 0, 0, -1.2][j], z: j * 3.6 - 5.4, cls: 'right', html: '<b>' + usd(D.SBBI[k][100]) + '</b><span>' + n + '</span>' }))
+          .concat([1926, 1946, 1966, 1986, 2006].map(y => ({ x: (y - 1926) / 100 * 42 - 21, y: 0, z: 7.2, cls: 'base', html: y })));
       },
       frame: tall => ({ fov: 14, az: tall ? -0.45 : -0.3, el: 0.22, pad: { l: 0.04, r: tall ? 0.36 : 0.24, t: 0.06, b: 0.1 }, also: [[-21, 0, 7], [21, 0, 7], [21, 18.2, -5.4], [-21, 0, -7]] })
     },
@@ -343,7 +360,7 @@
     const canvas = document.createElement('canvas'), g = canvas.getContext('2d');
     canvas.setAttribute('aria-hidden', 'true');
     const TH = 0.24, C = { gold: ['#FFB52E', '#D98A08'], pale: ['#FFDC96', '#E0B45C'], mango: ['#FF9000', '#CF6A00'], leaf: ['#79BF1F', '#558D0E'], silver: ['#EFECE4', '#BDB8AC'], ash: ['#A39B8B', '#7D7566'] };
-    const B = { pale: '#FFD992', gold: '#FFB92E', mango: '#FF9000', leaf: '#79BF1F', leafpale: '#CFE3B4', red: '#D9432B', redpale: '#EDB3A6', sky: '#4E9BD1', line: '#5C7F63' };
+    const B = { pale: '#FFD992', gold: '#FFB92E', mango: '#FF9000', leaf: '#79BF1F', leafpale: '#CFE3B4', red: '#D9432B', redpale: '#EDB3A6', haze: '#FFFDF6', sky: '#4E9BD1', line: '#5C7F63' };
     const shade = (hex, k) => 'rgb(' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * k)).join() + ')';
     const img = new Image(); img.alt = ''; img.className = 'baked';
     let viz, view, state, W, H, k, ox, oy, A, E;
@@ -378,8 +395,8 @@
         poly([[l, b.y, f], [q, b.y, f], [q, t, f], [l, t, f]], shade(c, 0.88));
         poly([[l, t, f], [q, t, f], [q, t, k2], [l, t, k2]], c);
       });
-      (viz.ribbons ? viz.ribbons() : []).forEach(r => {
-        const f = r.z + r.d / 2, b = r.z - r.d / 2, c = B[r.c];
+      (viz.ribbons ? viz.ribbons() : []).forEach((r, ri) => {
+        const f = r.z + r.d / 2, b = r.z - r.d / 2, c = B[viz.tint ? viz.tint(ri, state) : r.c];
         for (let i = 1; i < r.pts.length; i++) { const [x0, y0] = r.pts[i - 1], [x1, y1] = r.pts[i]; poly([[x0, y0, f], [x1, y1, f], [x1, y1, b], [x0, y0, b]], y1 >= y0 ? c : shade(c, 0.8)); }
         poly([[r.pts[0][0], 0, f], ...r.pts.map(p => [p[0], p[1], f]), [r.pts[r.pts.length - 1][0], 0, f]], shade(c, 0.86));
       });
@@ -418,7 +435,7 @@
 
   /* ---------- Slides ---------- */
   const slides = $$('#stage > section').map(el => ({ el, id: el.id, bg: el.dataset.bg, dark: 'dark' in el.dataset, steps: +(el.dataset.steps || 1), viz: VIZ[el.id], view: $('.view', el) }));
-  const state = { cover: {}, compound: { step: 0 }, rule: { year: 0, rate: 6 }, power: { age: 15 }, race: { age: 19 }, assets: {}, risk: { step: 0 }, dow: { year: 2025 }, bull: { i: 15 }, diversify: { step: 0 }, swing: { sd: 1 }, caps: {}, vehicles: { step: 0 }, sp500: {}, fees: { year: 0 }, emotions: { i: 0 }, reduce: { step: 0 }, longterm: {}, years: { step: 0, year: 2008 }, benefits: {}, index: {} };
+  const state = { cover: {}, compound: { step: 0 }, rule: { year: 0, rate: 6 }, power: { age: 15 }, race: { age: 19 }, assets: {}, risk: { step: 0 }, dow: { year: 2026 }, bull: { i: -1 }, diversify: { step: 0 }, swing: { sd: 1 }, caps: {}, vehicles: { step: 0 }, sp500: {}, fees: { year: 0 }, emotions: { i: 0 }, reduce: { step: 0 }, longterm: {}, years: { step: 0, year: 2008 }, benefits: {}, index: {} };
   let cur = -1, step = 0, gfx = null, scale = 1, run = null, labels = [];
 
   const draw = how => { if (gfx && slides[cur].viz) gfx.update(Object.assign({}, state[slides[cur].id]), how || 'instant'); };
@@ -534,11 +551,14 @@
   const setDow = dial('dow', 'year', v => {
     // Levels before 2016 are read off a chart, so they are rounded, apart from the 1929 high and 1932 low.
     const x = dowAt(dowX(v)), known = v >= 2016 || v === 1929 || v === 1932, n = (known ? Math.round(x) : +x.toPrecision(2)).toLocaleString('en-US');
-    $('#dowYear').textContent = v + (known ? '' : ', about'); $('#dowSum').textContent = n;
+    $('#dowYear').textContent = v + (v === 2026 ? ', December 24' : known ? '' : ', about'); $('#dowSum').textContent = n;
     return v + ', the Dow at ' + n;
   });
+  $('#bull .bar input').addEventListener('input', e => { step = +e.target.value < 0 ? 0 : 1; chrome(); });
   const setBull = dial('bull', 'i', v => {
-    const [when, dur, ret, ann] = CYCLES[v], up = ret > 0, long = dur < 1 ? Math.round(dur * 12) + ' months' : dur + ' years';
+    $('#bull .means').hidden = v >= 0; $('#bull .read').hidden = v < 0;
+    if (v < 0) return 'All of them';
+    const [when, dur, ret, ann] = CYCLES[v], up = ret > 0, long = dur < 1 ? +(dur * 12).toFixed(1) + ' months' : dur + ' years';
     $('#bullWhen').textContent = when;
     $('#bullKind').textContent = up ? 'Bull market' : 'Bear market';
     $('#bullRet').textContent = signed(ret);
@@ -562,19 +582,21 @@
 
   /* Chasing sector performance: buy last year's winner, every year. */
   (function () {
-    const short = { 'Consumer Discretionary': 'Cons. disc.', 'Consumer Staples': 'Staples', 'Health Care': 'Health care', 'Real Estate': 'Real estate', 'Equal Sector': 'Equal mix' };
+    const short = { 'Consumer Discretionary': 'Cons. disc.', 'Consumer Staples': 'Staples', 'Health Care': 'Health', Technology: 'Tech', 'Real Estate': 'Real estate', Communication: 'Comms' };
     const f = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
-    let chase = 10000, hold = 10000;
-    $('#quilt').innerHTML = D.SECTORS.map(([y, rows], k) => {
-      const last = k ? D.SECTORS[k - 1][1][0][0] : '';
-      return '<div><b>' + (y === '2018' ? '2018*' : y) + '</b>' + rows.map(([n, v], i) => '<p class="' + (n === 'S&P 500' ? 'sp' : n === last ? 'then' : i ? '' : 'won') + (i === 0 && n === last ? ' won' : '') + '"><span>' + (short[n] || n).replace('&', '&amp;') + '</span><span>' + f(v) + '</span></p>').join('') + '</div>';
+    const at = D.SECTORS.length - 10;
+    $('#quilt').innerHTML = D.SECTORS.slice(at).map(([y, rows], k) => {
+      const last = D.SECTORS[at + k - 1][1][0][0];
+      return '<div><b>' + (y === '2026' ? '2026*' : y) + '</b>' + rows.map(([n, v], i) => '<p class="' + (n === 'S&P 500' ? 'sp' : n === last ? 'then' : i ? '' : 'won') + (i === 0 && n === last ? ' won' : '') + '"><span>' + (short[n] || n).replace('&', '&amp;') + '</span><span>' + f(v) + '</span></p>').join('') + '</div>';
     }).join('');
+    // $10,000 that always buys last year's winner, next to $10,000 left in the S&P 500, before and after the end of 2017.
+    const sums = [[10000, 10000], [10000, 10000]];
     $('#chase').innerHTML = D.SECTORS.slice(1).map(([y, rows], k) => {
-      const [w, v] = D.SECTORS[k][1][0], now = rows.find(r => r[0] === w)[1], sp = rows.find(r => r[0] === 'S&P 500')[1];
-      chase *= 1 + now / 100; hold *= 1 + sp / 100;
-      return '<tr><td>' + D.SECTORS[k][0] + '</td><td>' + (short[w] || w) + ' ' + f(v) + '</td><td>' + f(now) + '</td><td>' + f(sp) + '</td></tr>';
+      const [w, v] = D.SECTORS[k][1][0], now = rows.find(r => r[0] === w)[1], sp = rows.find(r => r[0] === 'S&P 500')[1], s = sums[y < 2018 ? 0 : 1];
+      s[0] *= 1 + now / 100; s[1] *= 1 + sp / 100;
+      return '<tr class="' + (now > sp ? 'beat' : '') + '"><td>' + D.SECTORS[k][0] + '</td><td>' + (short[w] || w) + ' ' + f(v) + '</td><td>' + f(now) + '</td><td>' + f(sp) + '</td></tr>';
     }).join('');
-    $('#chaseSum').textContent = usd(chase); $('#holdSum').textContent = usd(hold);
+    $$('#chaseSums > div').forEach((d, i) => $$('dd', d).forEach((e, j) => { e.innerHTML = '<b>' + usd(sums[i][j]) + '</b> ' + ['chasing the winner', 'holding the S&amp;P 500'][j]; }));
   })();
 
   // Lists that light up one part per step.
@@ -592,8 +614,8 @@
     race(n, how) { if (!n) { stop(); setRace(19, how); } else if (how === 'instant') setRace(65, how); else play(19, 65, 1, 11000, a => setRace(a, 'drop')); },
     fund: n => setFund(n),
     risk: (n, how) => setStep('risk', n, how),
-    dow: (n, how) => setDow([2025, 1929, 1932][n], how),
-    bull: (n, how) => setBull(15, how),
+    dow: (n, how) => setDow([2026, 1929, 1932][n], how),
+    bull: (n, how) => setBull(n ? 30 : -1, how),
     diversify: (n, how) => setStep('diversify', n, how),
     swing: (n, how) => setSwing([1, 10][n], how),
     vehicles: (n, how) => setStep('vehicles', n, how),
@@ -651,22 +673,28 @@
 
   function fit() {
     const w = innerWidth, h = innerHeight, tall = w < h * 0.85, fs = isFs();
+    const turned = root.classList.contains('tall') !== tall;
     root.classList.toggle('tall', tall);
     root.classList.toggle('fs', fs);
     full.setAttribute('aria-label', fs ? 'Exit full screen' : 'Full screen');
-    const sw = tall ? 1080 : 1920, sh = tall ? 1780 : 1080, room = tall ? h - 64 : h;
+    const sw = tall ? 1080 : 1920, sh = tall ? 1780 : 1080, small = Math.min(w / 1920, h / 1080) < 0.5, room = tall ? h - 64 : small ? h - 44 : h;   // small slides keep clear of the buttons
     scale = Math.min(w / sw, room / sh);
     root.style.setProperty('--k', scale);
     stage.style.width = sw + 'px'; stage.style.height = sh + 'px';
     stage.style.transform = 'translate(' + (w - sw * scale) / 2 + 'px,' + (room - sh * scale) / 2 + 'px) scale(' + scale + ')';
-    if (gfx && slides[cur] && slides[cur].viz) gfx.resize();
+    const s = slides[cur];
+    if (gfx && s && s.viz) { if (turned && s.viz.ribbons) gfx.show(s.viz, s.view, Object.assign({}, state[s.id]), 'instant'); else gfx.resize(); }
   }
 
   /* Full screen uses the browser's own mode where it exists. Where it does not (iPhone Safari)
-     there is nothing to do: the deck already fills the window. */
-  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
-  if (!(root.requestFullscreen || root.webkitRequestFullscreen)) full.hidden = true;
+     there is nothing to do: the deck already fills the window. Inside education.html the page
+     around the deck does it, so its buttons and ours always agree. */
+  let host = null;
+  try { if (frameElement && frameElement.dataset.deck !== undefined) host = frameElement; } catch (e) { /* another site's page */ }
+  function isFs() { return host ? host.dataset.deck === 'full' : !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  if (!host && !(root.requestFullscreen || root.webkitRequestFullscreen)) full.hidden = true;
   function toggleFull() {
+    if (host) { host.dispatchEvent(new Event('deckfull')); return; }
     if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     else { const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root); if (p && p.catch) p.catch(() => {}); }
   }
@@ -680,7 +708,7 @@
   $('#menuClose').addEventListener('click', () => menu.close());
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, () => { fit(); wake(); }));
   document.addEventListener('pointermove', wake);
-  addEventListener('resize', fit);
+  addEventListener('resize', () => { fit(); if (host) wake(); });
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
 
   document.addEventListener('keydown', e => {
@@ -694,6 +722,7 @@
     else if (!range && k === 'End') show(slides.length - 1);
     else if (k === 'm' || k === 'M') $('#count').click();
     else if ((k === 'f' || k === 'F') && !full.hidden) toggleFull();
+    else if (k === 'Escape' && host && isFs()) toggleFull();
   });
   // After a slider is moved by hand, give the arrow keys back to the slides.
   $$('input[type=range]').forEach(r => { r.addEventListener('pointerup', () => setTimeout(() => r.blur())); paint(r); });
@@ -725,7 +754,7 @@
   fit();
   show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   if (params.has('flat')) useFlat();
-  else import('./millionaire-deck-3d.js?v=2').then(m => start(m.create(shared), reduce ? 'instant' : 'drop')).catch(useFlat);
+  else import('./millionaire-deck-3d.js?v=3').then(m => start(m.create(shared), reduce ? 'instant' : 'drop')).catch(useFlat);
   (function loop(ts) { if (run) run(performance.now()); if (gfx) gfx.tick(ts || 0); requestAnimationFrame(loop); })();
   window.__deck = { slides, settled: () => !run && !!gfx && gfx.settled(), show, go };   // for screenshots and tests
 })();
