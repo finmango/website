@@ -7,7 +7,7 @@
  *   node scripts/share-images.js about      just these pages
  *   python3 tools/stamp_share_tags.py       then point the pages at their pictures
  *
- * The homepage, Barometer, Affordability Lab and Barrier Breakers have their own.
+ * The homepage, Barometer, Affordability Lab, Barrier Breakers and the class slides have their own.
  * Needs Playwright with Chromium.
  */
 const fs = require('fs');
@@ -19,7 +19,7 @@ const OUT = path.join(ROOT, 'images', 'share');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const url = f => 'file://' + path.join(ROOT, f).split('/').map(encodeURIComponent).join('/');
 
-const OWN = new Set(['index', 'barometer', 'affordability-lab', 'kristina-schilt']);
+const OWN = new Set(['index', 'barometer', 'affordability-lab', 'kristina-schilt', 'millionaire-mindset-deck']);
 
 // Main pages: a photo beside the headline. [file, focal point]
 const PHOTO = {

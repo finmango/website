@@ -45,6 +45,21 @@
   <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=e3c49733">
   <link rel="stylesheet" href="css/pages.css?v=f1459c52">
+  <style>
+    .fm #slides { scroll-margin-top: 104px; }
+    /* Never taller than the window, so the slide and its buttons are in view together. */
+    .fm .deck { position: relative; width: 100%; height: min(100vw * 9 / 16, 100vh - 120px); height: min(100vw * 9 / 16, 100svh - 120px); min-height: 300px; scroll-margin: 96px 0 20px; border-radius: 18px; overflow: hidden; background: #143A1E; }
+    .fm .deck .start, .fm .deck picture, .fm .deck img, .fm .deck iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+    .fm .deck img { object-fit: contain; }
+    .fm .deck .start[hidden] { display: none; }
+    .fm .deck .start span { position: absolute; right: 4%; bottom: 6%; padding: 15px 26px; border-radius: 12px; background: var(--mango); color: var(--ink); font-weight: 650; font-size: 19px; line-height: 1.3; }
+    .fm .deck .start:hover span { background: var(--mango-soft); }
+    .fm .deck .start:focus-visible { outline: 4px solid var(--mango); outline-offset: -4px; border-radius: 18px; }
+    .fm .deck.big { position: fixed; inset: 0; z-index: 3000; width: 100%; height: 100%; border-radius: 0; }
+    .fm .deck:fullscreen { width: 100%; height: 100%; border-radius: 0; }
+    .fm .deck:-webkit-full-screen { width: 100%; height: 100%; border-radius: 0; }
+    @media (max-width: 860px) and (orientation: portrait) { .fm .deck:not(.big, :fullscreen) { height: min(100vw * 16 / 9, 100vh - 110px); height: min(100vw * 16 / 9, 100svh - 110px); min-height: 420px; border-radius: 14px; } .fm .deck .start span { padding: 12px 20px; font-size: 17px; } }
+  </style>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Millionaire Mindset - FinMango | Our Flagship Financial Literacy Program">
@@ -145,11 +160,20 @@
       <ul class="cells"><li><b>Compound interest</b></li><li><b>Reading a fund</b></li><li><b>Beating the usual mistakes</b></li><li><b>Opening an account</b></li><li><b>Comparing to the market</b></li><li><b>Investing tax-free</b></li></ul>
     </section>
 
+    <section id="slides" class="sec" style="padding-top: 0" aria-labelledby="slidesTitle">
+      <h2 class="h2" id="slidesTitle" style="margin-bottom: clamp(24px, 2.8vw, 42px)">Flip through the class.</h2>
+      <div class="deck" id="deck">
+        <a class="start" id="deckStart" href="millionaire-mindset-deck.html"><picture><source media="(max-width: 860px) and (orientation: portrait)" srcset="images/millionaire-deck/poster-tall.webp"><img src="images/millionaire-deck/poster.webp" alt="First slide: How To Become A Millionaire! Bob Gillingham’s Investment Program" width="1600" height="900" loading="lazy"></picture><span>Start the slides</span></a>
+      </div>
+      <div class="acts"><button type="button" class="btn" id="deckFull">Full screen</button><button type="button" class="btn line" id="deckShare">Share</button><a class="link" id="deckTab" href="millionaire-mindset-deck.html" target="_blank" rel="noopener">Open in a new tab</a><a class="link" href="millionaire-mindset-slides.pdf" target="_blank" rel="noopener">Print them (PDF)</a></div>
+      <p class="small" id="deckSaid" role="status" style="margin-top: 14px" hidden></p>
+    </section>
+
     <section id="materials" class="wash sec" aria-labelledby="took">
       <h2 class="h2" id="took" style="margin-bottom: clamp(22px, 2.2vw, 32px)">Just took the class?</h2>
       <div class="help">
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQBBUATzlsxrX8IM7b1pHnc-am2Ih-CMR9iPgHvqzf7YF07A/viewform?usp=header" target="_blank" rel="noopener noreferrer"><b>Take the survey</b></a>
-        <a href="https://docs.google.com/presentation/d/1okY0F2LsYg2dpM3EJLOxk6BAur69czWq/edit?usp=sharing&amp;ouid=109184555845167300309&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer"><b>Get the slides</b></a>
+        <a href="#slides"><b>See the slides</b></a>
         <a href="https://docs.google.com/spreadsheets/d/1wMyneVtSAn-NIeymRUNbxpwZEZIi5Vhm/edit?usp=sharing&amp;ouid=109184555845167300309&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer"><b>Get the fund sheet</b></a>
         <a href="https://docs.google.com/spreadsheets/d/1s6Cme1fAsFG-XFtyo9c1MSoLzafpK9MmASopbEvPBMA/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Read every review</b></a>
       </div>
@@ -170,7 +194,7 @@
     <section class="wash sec">
       <h2 class="h2">We’ll teach it. Or you can.</h2>
       <p class="lede">We can run all five days at your school for free. Or take the slides and teach it yourself. No permission needed.</p>
-      <div class="acts"><a href="mailto:hello@finmango.org?subject=Millionaire%20Mindset%20at%20our%20school" class="btn">Book the week</a><a href="https://docs.google.com/presentation/d/1okY0F2LsYg2dpM3EJLOxk6BAur69czWq/edit?usp=sharing&amp;ouid=109184555845167300309&amp;rtpof=true&amp;sd=true" class="btn line" target="_blank" rel="noopener noreferrer">Take the slides</a><a href="https://docs.google.com/presentation/d/19CRK01XMCSc5iEFIkBQFTgtHohTqthXi/edit?usp=sharing&amp;ouid=109184555845167300309&amp;rtpof=true&amp;sd=true" class="link" target="_blank" rel="noopener noreferrer">Try the new slides (beta)</a></div>
+      <div class="acts"><a href="mailto:hello@finmango.org?subject=Millionaire%20Mindset%20at%20our%20school" class="btn">Book the week</a><a href="millionaire-mindset-deck.html" class="btn line" target="_blank" rel="noopener">Take the slides</a></div>
     </section>
 
     <section class="show" style="padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px)">
@@ -263,6 +287,66 @@
   </script>
   <!-- /chrome:script -->
 
+
+  <!-- The class slides, played in the page -->
+  <script>
+    (function () {
+      var box = document.getElementById('deck'), start = document.getElementById('deckStart'), full = document.getElementById('deckFull'),
+          share = document.getElementById('deckShare'), tab = document.getElementById('deckTab'), said = document.getElementById('deckSaid');
+      if (!box || !start) return;
+      var page = 'millionaire-mindset-deck.html', frame = null;
+
+      // The slides load when someone asks for them, so the page itself stays light.
+      function open() {
+        if (frame) return;
+        frame = document.createElement('iframe');
+        frame.dataset.deck = '';
+        frame.title = 'Millionaire Mindset class slides';
+        frame.allow = 'fullscreen';
+        frame.addEventListener('load', function () { start.hidden = true; frame.focus(); });
+        frame.addEventListener('deckfull', toggle);     // the full screen button inside the slides
+        frame.src = page;
+        box.appendChild(frame);
+        inView();
+      }
+      function inView() { box.scrollIntoView({ block: 'nearest' }); }
+      function isFull() { return box.classList.contains('big') || (document.fullscreenElement || document.webkitFullscreenElement) === box; }
+      function sync() {
+        if (frame) { frame.dataset.deck = isFull() ? 'full' : ''; try { frame.contentWindow.dispatchEvent(new Event('resize')); } catch (e) { /* still loading */ } }
+        if (!isFull()) inView();
+      }
+      // iPhones have no full screen for pages, so there the slides cover the window instead.
+      function cover(on) { box.classList.toggle('big', on); document.documentElement.style.overflow = on ? 'hidden' : ''; sync(); }
+      function toggle() {
+        if (box.classList.contains('big')) { cover(false); full.focus(); return; }
+        if (isFull()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+        open();
+        var ask = box.requestFullscreen || box.webkitRequestFullscreen;
+        if (!ask) { cover(true); return; }
+        var p = ask.call(box);
+        if (p && p.catch) p.catch(function () { cover(true); });
+      }
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (e) { document.addEventListener(e, sync); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('big')) toggle(); });
+
+      start.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(); });
+      full.addEventListener('click', toggle);
+      // A new tab opens on the slide being shown here.
+      tab.addEventListener('click', function () { var at = ''; try { at = frame ? frame.contentWindow.location.hash : ''; } catch (e) { /* start at the beginning */ } tab.href = page + at; });
+
+      function say(text) { said.textContent = text; said.hidden = false; }
+      function copy(url) {
+        var p = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject();
+        p.then(function () { say('Link copied. Paste it anywhere to share the slides.'); }, function () { say('Copy this link to share the slides: ' + url); });
+      }
+      share.addEventListener('click', function () {
+        var url = new URL(page, location.href).href;
+        if (!navigator.share) { copy(url); return; }
+        navigator.share({ title: 'How To Become A Millionaire: the Millionaire Mindset class slides', url: url })
+          .catch(function (e) { if (e.name !== 'AbortError') copy(url); });
+      });
+    })();
+  </script>
 
   <!-- Bob Notes feed (page-specific) -->
   <script>
