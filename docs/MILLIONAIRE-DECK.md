@@ -72,6 +72,7 @@ Slide numbers on the left are the original deck's.
 | 37 and 38 | Return and risk, older period | 1926 to 2025 (Fisher Investments) |
 | 41 | $1 invested in 1926, to 2017 | To the end of 2025: $32,425, $14,751, $117 and $25. The small-stock and bond series differ from the older chart's |
 | 29 | MarketWatch comparison steps | Morningstar steps. MarketWatch's fund comparison could not be confirmed to still work for mutual funds |
+| 24 and 28 | Columns M to O: category ranking, Lipper ratings and standard deviation, from U.S. News | Alpha, beta and Lipper scores, from MarketWatch (Bob's corrections, December 2026) |
 | 46 | No IRA limits | $7,500 for 2026 and 2027, $8,600 from age 50. Update each year |
 
 ### Added
@@ -94,6 +95,11 @@ Slide numbers on the left are the original deck's.
 ### Still to check
 
 - The steps on U.S. News and Morningstar follow the tabs those sites show, but nobody has clicked through them all.
+- MarketWatch blocks automated reading, so columns M to O have not been checked against its fund pages. The
+  Lipper order on the slide (total return, consistent return, preservation, tax efficiency, expense) is from memory.
+- "Alpha 0 = 9%" and "beta 1 = the standard deviation of the S&P 500" are Bob's shorthand. MarketWatch's alpha is
+  against a benchmark, not a fixed 9%, and beta is how much a fund moves with the market.
+- The student fund sheet linked from the Education page still has the old columns M to O.
 - The two-ways-to-reduce-risk figures came from a search copy of Fisher's page; the page itself could not be opened.
 - 2025 S&P 500 return: 17.9%. Sources differ by a few tenths.
 - Only technology, financials, health care, consumer discretionary and communication weights were
