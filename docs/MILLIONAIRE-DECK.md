@@ -97,8 +97,8 @@ Slide numbers on the left are the original deck's.
 - The steps on U.S. News and Morningstar follow the tabs those sites show, but nobody has clicked through them all.
 - MarketWatch blocks automated reading, so columns M to O have not been checked against its fund pages. The
   Lipper order on the slide (total return, consistent return, preservation, tax efficiency, expense) is from memory.
-- "Alpha 0 = 9%" and "beta 1 = the standard deviation of the S&P 500" are Bob's shorthand. MarketWatch's alpha is
-  against a benchmark, not a fixed 9%, and beta is how much a fund moves with the market.
+- "Alpha 0 = 10%" (Bob wrote 9%; changed to match the rest of the deck) and "beta 1 = the standard deviation of the S&P 500" are Bob's shorthand. MarketWatch's alpha is
+  against a benchmark, not a fixed 10%, and beta is how much a fund moves with the market.
 - The student fund sheet linked from the Education page still has the old columns M to O.
 - The two-ways-to-reduce-risk figures came from a search copy of Fisher's page; the page itself could not be opened.
 - 2025 S&P 500 return: 17.9%. Sources differ by a few tenths.
