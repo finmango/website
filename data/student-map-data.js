@@ -1,10 +1,10 @@
 // Young Adult Financial Health Map Data
-// Auto-generated: 2026-12-31T05:11:41.947Z
+// Auto-generated: 2027-01-01T05:11:57.971Z
 // Sources: TICAS, Dept. of Education, BLS, Census ACS, Federal Reserve, JCHS, Zillow
 
 const YOUNG_ADULT_DATA = {
     "meta": {
-        "generated": "2026-12-31T05:11:41.945Z",
+        "generated": "2027-01-01T05:11:57.970Z",
         "version": "3.2",
         "source": "Education Data Initiative, Experian, Census ACS, BLS (Young Adult Specific)",
         "update_frequency": "annual",
@@ -60,7 +60,7 @@ const YOUNG_ADULT_DATA = {
         },
         "unemployment": {
             "value": 7.7,
-            "change": -0.6,
+            "change": 0,
             "label": "Youth Unemployment Rate",
             "unit": "%",
             "trend": "up",
